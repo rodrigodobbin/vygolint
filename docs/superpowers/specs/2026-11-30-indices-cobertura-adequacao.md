@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: levantamento (nada implementado; aguarda decisões da seção 5)
+Status: levantamento (nada implementado; as cinco pendências da seção 5 foram decididas com a orientadora em 2026-11-30; restam os pontos da seção 5.7)
 Branch: `feat/indices-cobertura`
 
 ## 1. Origem
@@ -109,7 +109,7 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 | Falta de evidência | `nao_avaliado`, conta como não atendido para o nível | baixa a cobertura, não mexe no índice |
 | Resultado do jogo | nível A, AA, AAA ou sem conformidade | perfil das 12 categorias, sem nível e sem nota única |
 | Ordenação entre diretrizes | matriz essencialidade × viabilidade | nenhuma; pesos por Delphi no futuro |
-| Diretrizes "pode" | nunca geram critério A | entram no perfil sem baixar a média |
+| Diretrizes "pode" | nunca geram critério A | entram no perfil sem baixar a média (revisto em 5.4: contam como as demais) |
 | D22 fora de sala de aula | `fora_do_contexto` | igual |
 
 ## 4. Lista de adequação
@@ -120,7 +120,9 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 - Trocar a seção 2 (graus) por: índice por indicador, os três tipos (P, E, T) e a cobertura ao lado.
 - Escrever a regra única da falta de evidência; remover "não avaliado conta como não atendido".
 - Escrever a agregação: índice da categoria como média dos índices; cobertura da categoria como média das coberturas.
-- Escrever a regra de D20 e D21 e manter a de D22.
+- D20 e D21 contam como qualquer indicador (decisão 5.4); sai a regra "pode nunca gera A"; manter a regra de D22.
+- Índice 0 quando a cobertura é 0 (decisão 5.2).
+- Fontes em conflito: vídeo prevalece sobre documentação para o índice, e toda divergência vai para a seção do relatório (decisão 5.5).
 - Escrever a leitura em quadrante índice × cobertura.
 - Ajustar a cláusula: mantém "não classifica o jogo como sociointeracionista"; sai a menção a níveis.
 
@@ -133,8 +135,9 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
   - **Já universais ("cada", "todo"), viram proporção sem mudar de sentido (11):** D01, D02, D04, D05, D17, D18, D28, D29, D31, D37, D38.
   - **Hoje existenciais ("ao menos um"), mudam de sentido (14):** D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39. A exigência sobe de "existe um" para "fração do total".
   - **Fórmula nova (5):** D03 (média de três razões), D15 (ferramentas ÷ 4), D19 (média de funções ÷ 5), D30 (pontos ÷ 3), D40 (modalidades ÷ 3 × informa).
-  - **D10:** o limite de 120 segundos por trecho passivo vira tempo ativo ÷ tempo total (ver 5.3).
-  - **D22:** proporção mais escala; falta a regra de combinação.
+  - **D10:** o limite de 120 segundos por trecho passivo vira tempo ativo ÷ tempo total (decisão 5.3); tempo ativo é o tempo total menos a soma dos trechos passivos.
+  - **D22:** proporção mais escala; falta a regra de combinação (5.7).
+- `modalidade` fica só como registro da redação de Carvalho (2020), sem efeito no cálculo (decisão 5.4).
 - Reescrever procedimentos e indicadores por fonte para contar unidades, e não para classificar grau.
 - `depende_de`: perde a função de rebaixar grau. Decidir se vira só checagem de consistência (por exemplo, D13 > 0 com D06 = 0 e D07 = 0 gera aviso) ou se sai.
 - `recomendacao`: manter o texto; o gatilho passa a ser índice menor que 1.
@@ -147,17 +150,17 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 
 ### 4.4 Arquivos da avaliação
 
-- `avaliacao.yaml`: por indicador, a lista de unidades (identificador, atende ou não, prova) ou o degrau da escala. O agente continua sem calcular; o script calcula índice e cobertura.
+- `avaliacao.yaml`: por indicador, a lista de unidades (identificador e, por fonte usada, atende ou não e a prova) ou o degrau da escala por fonte. O agente continua sem calcular; o script calcula índice e cobertura e detecta as divergências entre fontes (decisão 5.5).
 - Saem os valores `atendido`, `parcial`, `nao_atendido` e `nao_avaliado`; fica `fora_do_contexto` (D22).
 - `inventario.md`: hoje lista missões, minijogos, cenários jogáveis e objetivos de aprendizagem; passa a listar toda unidade usada como denominador.
-- `resultado.yaml`: numerador, denominador, índice e cobertura por indicador; índice e cobertura por categoria.
+- `resultado.yaml`: numerador, denominador, índice e cobertura por indicador; índice e cobertura por categoria; lista de conflitos entre fontes.
 
 ### 4.5 Scripts (`scripts/vygolint_catalog/`)
 
 - `levels.py`: remover.
 - `validate.py`, `lint.py`, `build.py`, `render.py`: schema novo; regenerar `docs/catalogo.md` e `docs/catalogo.tex`.
-- `report.py`: cálculo de índice, cobertura e média por categoria; regra das diretrizes "pode"; denominador zero.
-- `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta) e "falta fonte" (cobertura baixa).
+- `report.py`: cálculo de índice, cobertura e média por categoria; índice 0 com cobertura 0; denominador zero; resolução de conflito por unidade (vídeo prevalece sobre documentação) e seção "Fontes em conflito".
+- `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta), "falta fonte" (cobertura baixa) e "Fontes em conflito" (fontes envolvidas e o que divergiu).
 - `scaffold.py`, `status.py`, `merge.py`: 40 entradas e inventário ampliado.
 - `diff.py`: comparar por diferença de índice e de cobertura, e não por grau.
 - Novo: concordância entre avaliadores (kappa ou ICC) a partir de dois ou mais `resultado.yaml`.
@@ -174,38 +177,73 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 
 - Recalcular os 40 índices da Corrida Antártica com vídeo, GDD e código e comparar com o relatório atual, só com vídeo.
 
-## 5. Pendências a decidir com a orientadora
+## 5. Decisões tomadas com a orientadora (2026-11-30)
 
-Além das três decisões da seção 2.5, a comparação com o vygolint mostrou cinco pontos sem os quais não dá para implementar.
+Além das três decisões da seção 2.5, a comparação com o vygolint mostrou cinco pontos sem os quais não dava para implementar. Cada um está abaixo com a pergunta, a decisão e a consequência para a implementação.
 
 ### 5.1 Definição operacional de cobertura
 
-O slide diz "quanto das unidades as fontes mostraram". Só com vídeo, o total de unidades do jogo é desconhecido. A cobertura é um número (unidades observadas ÷ unidades existentes) ou uma faixa (alta, baixa)? Para índice do tipo E, a cobertura depende de quais fontes conseguem mostrar a ausência do recurso (vídeo não prova ausência; código prova).
+**Pergunta.** O slide diz "quanto das unidades as fontes mostraram". A cobertura é um número (unidades observadas ÷ unidades existentes) ou uma faixa (alta, baixa)?
+
+**Decisão.** Número: unidades observadas ÷ unidades existentes.
+
+**Consequência.** A cobertura da categoria é a média das coberturas dos seus indicadores, como no slide 12. "Alta" e "baixa" no quadrante da seção 2.2 passam a ser leitura do número, com corte a definir (5.7). Falta a regra para quando o total de unidades é desconhecido, como na avaliação só por vídeo, e para os índices do tipo E (5.7).
 
 ### 5.2 Índice com cobertura zero
 
-Quando nenhuma fonte mostra nenhuma unidade, o índice vale 0 ou fica indefinido? A escolha muda a média da categoria.
+**Pergunta.** Quando nenhuma fonte mostra nenhuma unidade, o índice vale 0 ou fica indefinido?
+
+**Decisão.** Vale 0.
+
+**Consequência.** O indicador sem evidência entra na média da categoria com índice 0 e cobertura 0. A média da categoria de uma avaliação com poucas fontes fica mais baixa, e é a cobertura ao lado que diz ao leitor que o motivo é falta de fonte (quadrante "quase não vimos"). O relatório não pode apresentar índice sem a cobertura.
 
 ### 5.3 D10 por fração de tempo
 
-O catálogo atual rejeita a fração de propósito (`catalog/D10.yaml`, `nivel_justificativa`): uma fração depende da duração da sessão gravada e do ritmo do jogador gravado, de modo que o mesmo jogo receberia índices diferentes conforme a gravação. A proposta precisa de uma regra de medida que não dependa da gravação, por exemplo usando o comprimento integral dos trechos passivos já definido no catálogo.
+**Pergunta.** O catálogo atual usa um limite absoluto de 120 segundos por trecho passivo; a proposta usa tempo ativo ÷ tempo total. A fração é aceita?
+
+**Decisão.** Sim. O índice vai de 0 a 1 e a fração é a medida natural: 0 é 0% do tempo ativo e 1 é 100%.
+
+**Consequência.** D10 passa a tempo ativo ÷ tempo total da sessão. A definição local de "trecho passivo" do catálogo continua servindo: tempo ativo é o tempo total menos a soma dos trechos passivos. O texto de `catalog/D10.yaml` que justificava o limite absoluto sai. Limitação a registrar no catálogo, como já se faz hoje com o trecho pulado: medida só por vídeo, a fração depende da gravação (duração da sessão e ritmo do jogador gravado), e duas gravações do mesmo jogo podem dar índices diferentes; código ou GDD com a duração dos trechos reduzem essa diferença.
 
 ### 5.4 Regra das diretrizes "pode"
 
-"Entram no perfil sem baixar a média de quem não as tem" precisa de fórmula. Exemplo: D20 e D21 entram na média de Mediação só quando o índice é maior que 0.
+**Pergunta.** D20 e D21 entram na média de Mediação quando o jogo não tem pista nem simulação?
+
+**Decisão.** Entram e baixam a média. D20 e D21 são diretrizes: se o jogo não tem o recurso, o índice é 0, e 0 conta na média. Esta decisão revê o item 4 do slide 12 (seção 2.4).
+
+**Consequência.** Não há regra especial para a modalidade "pode" no cálculo. `modalidade` continua no catálogo só como registro da redação de Carvalho (2020). As fórmulas de D20 e D21 ficam como na seção 2.3 (÷ desafios).
 
 ### 5.5 Fontes em conflito
 
-A regra atual ("vale o pior grau; vídeo prevalece sobre documentação") não se aplica à contagem de unidades. Falta dizer qual fonte decide cada unidade quando código, GDD e vídeo divergem.
+**Pergunta.** Qual fonte decide cada unidade quando código, GDD e vídeo divergem?
+
+**Decisão.** Duas partes:
+
+1. O relatório ganha uma seção **Fontes em conflito**, que lista cada divergência com as fontes envolvidas (GDD e vídeo, código e GDD, código e vídeo) e o que divergiu, para que o usuário ajuste o jogo ou a documentação.
+2. Para gerar o índice vale o critério de hoje: o vídeo prevalece sobre a documentação.
+
+**Consequência.** `avaliacao.yaml` registra, por unidade, o resultado em cada fonte usada, para o script detectar a divergência. A regra de hoje (`docs/conformidade.md`, seção 2) tem duas partes: vídeo prevalece sobre documentação e, nos demais casos, vale o pior resultado, salvo justificativa escrita. Aplicada por unidade: GDD e vídeo divergem, vale o vídeo; código diverge de vídeo ou de GDD, a unidade conta como não atendendo, salvo `justificativa_conflito`. A segunda parte é leitura da regra atual e precisa de confirmação (5.7). D10 mantém o desempate próprio para a duração de um trecho (código, depois GDD, depois vídeo).
 
 ### 5.6 Observação para a discussão de pesos
 
 - Cinco das 12 categorias têm um único indicador (D36, D37, D38, D39, D40). No perfil, cada um pesa o mesmo que a categoria Interação inteira, com 15 indicadores.
 - As diretrizes sociais D06, D07, D13, D14 e D15 estão em Interação e D16 em Mediação, não em Socialização (D26, D27). Um jogo de um jogador só zera Socialização, mas ainda alcança cerca de 0,67 em Interação (10 de 15 indicadores não dependem de outro jogador).
 
+### 5.7 Pontos que restam
+
+Detalhes que as cinco decisões não fecham:
+
+1. **Cobertura com total desconhecido.** Só com vídeo não se sabe quantas unidades existem. Proposta: o denominador é o total de unidades do inventário quando código ou GDD o fornecem; sem essas fontes, o relatório registra "total desconhecido" no indicador e não calcula a cobertura dele. Falta decidir como esse indicador entra na cobertura média da categoria.
+2. **Cobertura dos índices do tipo E.** Não há unidades para contar. Proposta: 1 quando uma fonte capaz de mostrar a ausência do recurso (código ou GDD) foi usada, ou quando o vídeo mostra o recurso; 0 quando só há vídeo e ele não mostra o recurso.
+3. **Corte entre cobertura alta e baixa** para a leitura em quadrante.
+4. **Código contra vídeo e código contra GDD.** Confirmar a leitura de 5.5 (vale o pior resultado, salvo justificativa).
+5. **D22.** Regra de combinação entre a proporção e a escala (média das duas?).
+6. **`depende_de`.** Sai do catálogo ou vira aviso de consistência.
+7. **Decisões da seção 2.5.** Denominador zero (a sugestão dela, índice 0 com motivo registrado, é coerente com 5.2 e 5.4), pesos e validação.
+
 ## 6. Ordem sugerida
 
-1. Levar as pendências da seção 5 à orientadora.
+1. Fechar os pontos da seção 5.7 que bloqueiam o cálculo (1, 2, 4 e 5).
 2. Regras (4.1).
 3. Definições das unidades (4.3).
 4. Catálogo (4.2).
