@@ -122,7 +122,7 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 - Escrever a agregação: índice da categoria como média dos índices; cobertura da categoria como média das coberturas.
 - D20 e D21 contam como qualquer indicador (decisão 5.4); sai a regra "pode nunca gera A"; manter a regra de D22.
 - Índice 0 quando a cobertura é 0 (decisão 5.2).
-- Fontes em conflito: código vale mais que vídeo e GDD; entre vídeo e GDD vale o pior resultado; toda divergência vai para a seção do relatório (decisões 5.5 e 5.7, item 4).
+- Fontes em conflito: código vale mais que vídeo e GDD; entre vídeo e GDD vale o pior resultado, salvo justificativa do avaliador, que é obrigatória nos dois casos; toda divergência vai para a seção do relatório (decisões 5.5 e 5.7, item 4).
 - Cobertura: total de unidades mostrado por qualquer fonte com prova; total desconhecido conta 0; índice do tipo E tem cobertura binária (5.7, itens 1 e 2).
 - Corte de 0,5 para índice e cobertura na leitura em quadrante, como convenção provisória (5.7, item 3).
 - Denominador zero dá índice 0 com motivo registrado (5.7, item 7).
@@ -156,16 +156,16 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 
 - `avaliacao.yaml`: por indicador, a lista de unidades (identificador e, por fonte usada, atende ou não e a prova) ou o degrau da escala por fonte. O agente continua sem calcular; o script calcula índice e cobertura e detecta as divergências entre fontes (decisão 5.5).
 - Saem os valores `atendido`, `parcial`, `nao_atendido` e `nao_avaliado`; fica `fora_do_contexto` (D22).
-- Sai `justificativa_conflito`: a ordem entre as fontes é fixa (5.7, item 4).
+- `justificativa_conflito` passa a ser por unidade e obrigatória quando vídeo e GDD divergem e não há código que decida; vem junto com o resultado adotado para a unidade, que por padrão é o pior e pode ser o outro quando a justificativa o sustenta (5.7, item 4).
 - Entra, por indicador, o total de unidades com a prova da fonte que o mostra, ou a marca de total desconhecido (5.7, item 1).
 - `inventario.md`: hoje lista missões, minijogos, cenários jogáveis e objetivos de aprendizagem; passa a listar toda unidade usada como denominador.
-- `resultado.yaml`: numerador, denominador, índice e cobertura por indicador; índice e cobertura por categoria; lista de conflitos entre fontes.
+- `resultado.yaml`: numerador, denominador, índice e cobertura por indicador; índice e cobertura por categoria; lista de conflitos entre fontes, com a marca das unidades decididas por justificativa.
 
 ### 4.5 Scripts (`scripts/vygolint_catalog/`)
 
 - `levels.py`: remover.
 - `validate.py`, `lint.py`, `build.py`, `render.py`: schema novo; regenerar `docs/catalogo.md` e `docs/catalogo.tex`.
-- `report.py`: cálculo de índice, cobertura e média por categoria; índice 0 com cobertura 0; denominador zero; total desconhecido; cobertura binária do tipo E; média das duas partes de D22; resolução de conflito por unidade (código primeiro; entre vídeo e GDD, o pior resultado) e seção "Fontes em conflito"; aviso de consistência de `depende_de`.
+- `report.py`: cálculo de índice, cobertura e média por categoria; índice 0 com cobertura 0; denominador zero; total desconhecido; cobertura binária do tipo E; média das duas partes de D22; resolução de conflito por unidade (código primeiro; entre vídeo e GDD, o resultado adotado pelo avaliador com `justificativa_conflito` obrigatória, e o pior resultado como padrão) e seção "Fontes em conflito", que traz o resultado adotado e a justificativa; aviso de consistência de `depende_de`.
 - `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta), "Fontes em conflito" (fontes envolvidas e o que divergiu), o rótulo "sem evidência" e o bloco "Para avaliar" por indicador com cobertura abaixo de 1, no lugar da tabela "fontes a entregar" (decisão 5.8). O `relatorio.md` traz o mesmo conteúdo.
 - `scaffold.py`, `status.py`, `merge.py`: 40 entradas e inventário ampliado.
 - `diff.py`: comparar por diferença de índice e de cobertura, e não por grau.
@@ -244,9 +244,9 @@ Detalhes que as cinco decisões não fechavam. Decididos pelo autor depois da co
 3. **Corte entre alto e baixo.** 0,5 para o índice e para a cobertura, declarado como convenção provisória do vygolint, a rever depois do piloto.
 4. **Ordem entre as fontes em conflito.** Por unidade:
    - código diverge de vídeo ou de GDD: vale o código, porque é o que está escrito no jogo;
-   - vídeo diverge de GDD, sem código que decida: vale o pior resultado (a unidade conta como não atendendo).
+   - vídeo diverge de GDD, sem código que decida: o avaliador é obrigado a escrever a `justificativa_conflito` da unidade (o que o vídeo mostra, o que o GDD diz e a causa provável da divergência, por exemplo GDD desatualizado, recurso cortado ou gravação de outra versão) e a declarar o resultado adotado para a unidade. O padrão é o pior resultado (a unidade conta como não atendendo); a justificativa pode sustentar o outro resultado, e nesse caso diz por que a fonte favorável vale.
 
-   Toda divergência continua indo para a seção "Fontes em conflito" (5.5). A regra é determinística e dispensa `justificativa_conflito`. O segundo caso revê a parte 2 da decisão 5.5, que dizia "vídeo prevalece sobre a documentação"; a revisão foi confirmada pelo autor em 2026-11-30. As duas regras só diferem quando o vídeo mostra a unidade atendendo e o GDD diz que não atende: pela regra de 5.5 a unidade contava, por esta não conta, e o usuário vê a divergência na seção "Fontes em conflito" para corrigir o GDD.
+   Toda divergência continua indo para a seção "Fontes em conflito" (5.5), que diz que as fontes divergiram, quais são e, no caso de vídeo contra GDD, o resultado adotado e a justificativa. O script recusa a avaliação que tem divergência entre vídeo e GDD, sem código, e não traz a justificativa. Como o resultado dessas unidades passa a depender do juízo do avaliador, `resultado.yaml` marca cada unidade decidida por justificativa, para que a análise de concordância (2.5, item 3) possa separá-las. O segundo caso revê a parte 2 da decisão 5.5, que dizia "vídeo prevalece sobre a documentação"; a revisão foi confirmada pelo autor em 2026-11-30. As duas regras só diferem quando o vídeo mostra a unidade atendendo e o GDD diz que não atende: pela regra de 5.5 a unidade contava sempre; por esta, só conta quando a justificativa do avaliador sustenta o vídeo. É a regra do vygolint 0.4.0 ("vale o pior grau, salvo justificativa escrita") aplicada por unidade.
 5. **D22.** Média simples da proporção e da escala; a cobertura de D22 é a média das duas coberturas. O total continua em 40 indicadores.
 6. **`depende_de`.** Vira aviso de consistência: indicador dependente com índice maior que 0 e todos os pré-requisitos de um grupo com índice 0 gera aviso, sem mudar índice. A dependência de D40 em D17 sai, porque uma resposta a erro pode informar sobre o erro sem orientar a próxima ação. Ficam: D13, D15 e D16 em D06 ou D07; D27 em D13; D35 em D07.
 7. **Decisões da seção 2.5.**
