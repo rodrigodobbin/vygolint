@@ -1,0 +1,214 @@
+# vygolint — Adequação à proposta "Diretrizes como indicadores"
+
+Data: 2026-11-30
+Status: levantamento (nada implementado; aguarda decisões da seção 5)
+Branch: `feat/indices-cobertura`
+
+## 1. Origem
+
+A orientadora enviou, em novembro de 2026, a proposta de trabalho "Diretrizes como indicadores: índices para medir quanto um jogo educacional segue as 40 diretrizes sociointeracionistas de Carvalho (2020)" (INTERA, UFABC; 14 slides, para discussão com o grupo). Este documento registra o que a proposta diz, o que ela muda no vygolint 0.4.0 e o que falta decidir antes de implementar.
+
+## 2. O que a proposta diz
+
+### 2.1 Críticas ao instrumento atual
+
+1. **Atendido, parcial e não atendido escondem o quanto.** Dois jogos com 10 missões, avaliados em D17: no jogo A, 1 dos 10 erros recebe orientação; no jogo B, 9 dos 10. Os dois saem "parcial". Com índice, A teria 0,1 e B teria 0,9.
+2. **A falta de evidência muda de regra.** A Corrida Antártica foi avaliada só por vídeo. O vídeo não mostra o jogador digitando e o relatório diz "não avaliado" (D09); o vídeo também não mostra mensagens para outros jogadores e o relatório diz "não atendido" (D07). O mesmo caso recebeu dois tratamentos.
+3. **Os níveis invertem a teoria.** Comunicação síncrona (D06), missões em grupo (D13), competição (D26) e colaboração (D27) estão no AAA; um jogo sem interação entre pessoas chega ao AA.
+
+### 2.2 Modelo proposto
+
+Diretriz → indicador (a propriedade que se observa) → índice (número de 0 a 1) → cobertura (quanto das unidades as fontes mostraram). Todo índice é publicado com a sua cobertura.
+
+Três tipos de índice, 40 indicadores no total:
+
+| Tipo | Quantos | Definição |
+|---|---|---|
+| P, proporção | 29 | unidades que atendem ÷ total de unidades; a unidade muda por indicador (missão, cenário, erro, transição, objetivo de aprendizagem) |
+| E, escala | 9 | 0, 0,5 ou 1 para recurso que o jogo tem ou não como um todo |
+| T, tempo | 1 | D10: tempo ativo ÷ tempo total da sessão |
+| P+E | 1 | D22: proporção de desafios com mediação documentada, junto com escala do painel do professor |
+
+Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice. O quadrante "índice baixo, cobertura baixa" substitui o "não avaliado".
+
+| | Cobertura alta | Cobertura baixa |
+|---|---|---|
+| Índice alto | o jogo faz (conclusão firme) | faz no que vimos (confirmar com GDD, código ou mais partidas) |
+| Índice baixo | o jogo não faz (é o que mudar no design) | quase não vimos (falta fonte, não necessariamente recurso) |
+
+### 2.3 Os 40 índices
+
+| Dir. | Indicador | Índice | Tipo |
+|---|---|---|---|
+| D01 | Resolução de problemas | missões cuja conclusão exige decisão do jogador ÷ missões | P |
+| D02 | Transposição de conceitos | objetivos cobrados em situação com estrutura diferente da introdução ÷ objetivos listados | P |
+| D03 | Autorregulação | média de três partes: escolhas entre atividades ÷ pontos de seleção; transições pelo jogador ÷ transições; atividades sem tempo obrigatório ÷ atividades | P |
+| D04 | Interação com objetos | cenários com objeto interativo ligado a um objetivo ÷ cenários | P |
+| D05 | Exploração livre | cenários com áreas ou objetos fora do caminho acessíveis ÷ cenários jogáveis | P |
+| D06 | Comunicação síncrona | 0 não há · 0,5 só mensagens prontas ou emotes · 1 mensagem livre | E |
+| D07 | Comunicação assíncrona | 0 não há · 0,5 só lê ou só deixa mensagem · 1 lê e deixa | E |
+| D08 | Troca com mecanismos | situações em que a entrada do jogador muda a saída ÷ situações de troca | P |
+| D09 | Linguagem escrita | 0 não escreve · 0,5 compõe mensagem por seleção · 1 digita texto livre | E |
+| D10 | Comportamento ativo | tempo ativo ÷ tempo total da sessão | T |
+| D11 | Coleta de informações | informações coletadas e usadas depois ÷ informações coletáveis | P |
+| D12 | Construção | 0 não há · 0,5 combina sem o resultado persistir · 1 gera artefato persistente | E |
+| D13 | Missões em grupo | missões que exigem ação de 2 ou mais jogadores ÷ missões | P |
+| D14 | Comentários para outros | 0 não há · 0,5 comentário solto · 1 comentário ligado a um local ou objeto | E |
+| D15 | Ferramentas de comunicação | ferramentas distintas ÷ 4 (síncrona por texto, síncrona por voz, assíncrona, sinais) | P |
+| D16 | Pedir ajuda a jogadores | 0 não há · 0,5 a ajuda vem só do sistema · 1 o pedido chega a outro jogador | E |
+| D17 | Feedback construtivo | erros com mensagem que orienta a próxima ação ÷ erros | P |
+| D18 | Feedback individualizado | pontos de feedback com mensagem que depende da ação ou do histórico ÷ pontos de feedback | P |
+| D19 | Ferramentas mentais | média, por desafio, das funções psicológicas superiores exigidas ÷ 5 | P |
+| D20 | Pistas (diretriz "pode") | desafios com pista que não entrega a solução ÷ desafios | P |
+| D21 | Simulações (diretriz "pode") | desafios com demonstração que não substitui o jogador ÷ desafios | P |
+| D22 | Professor como mediador | só em sala de aula: desafios com momento de mediação documentado ÷ desafios, junto com o painel do professor (0, 0,5 ou 1) | P+E |
+| D23 | Reflexão crítica | objetivos com ao menos um dilema que tem consequência narrativa ÷ objetivos | P |
+| D24 | Escolha de recursos | desafios com 2 ou mais recursos alternativos válidos ÷ desafios | P |
+| D25 | Escolha de conteúdo | objetivos com conteúdo opcional acessível por escolha do jogador ÷ objetivos | P |
+| D26 | Competição | 0 não há · 0,5 compara sem mostrar · 1 comparação visível aos jogadores | E |
+| D27 | Colaboração | missões com objetivo compartilhado e ações interdependentes ÷ missões | P |
+| D28 | Curiosidade | missões cuja abertura tem pergunta ou ameaça resolvida só depois da ação ÷ missões | P |
+| D29 | Incentivo à exploração | cenários com recompensa fora do caminho obrigatório ÷ cenários | P |
+| D30 | Situação realística | pontos ÷ 3: referente real nomeado, correspondência com a premissa indicada, fonte citada | E |
+| D31 | Contexto real do conteúdo | objetivos apresentados em situação real ÷ objetivos | P |
+| D32 | Objetos do cotidiano | objetos interativos do cotidiano do público-alvo ÷ objetos interativos | P |
+| D33 | Adaptação ao desempenho | desafios com parâmetro ajustado por métrica de desempenho ÷ desafios, sem contar o primeiro | P |
+| D34 | Adaptação às ações | desafios com parâmetro ajustado por ação anterior do jogador ÷ desafios, sem contar o primeiro | P |
+| D35 | Criação de desafios | 0 não há · 0,5 só o autor joga · 1 outro jogador joga | E |
+| D36 | Organização de informações | informações que o jogador organiza, com resultado guardado e consultado depois ÷ informações coletadas | P |
+| D37 | Situação-problema explícita | missões e minijogos com estado inicial e objetivo declarados na abertura ÷ missões e minijogos | P |
+| D38 | Informação escrita | instruções, diálogos e descrições com texto na tela ÷ instruções, diálogos e descrições | P |
+| D39 | Percepção de detalhes | desafios que exigem um detalhe do cenário não sinalizado ÷ desafios | P |
+| D40 | Aprender com o erro | média, por resposta a erro, de (modalidades usadas ÷ 3) × (1 se informa sobre o erro, 0 se não) | P |
+
+### 2.4 Agregação
+
+1. Índice da categoria: média dos índices dos seus indicadores, com a cobertura média ao lado.
+2. Resultado do jogo: perfil das 12 categorias (por exemplo, gráfico radar), sempre com a cobertura.
+3. Sem índice geral nem níveis por enquanto; número único ou níveis A, AA e AAA só depois de validar os pesos entre categorias.
+4. D20 e D21 ("pode") entram no perfil sem baixar a média de quem não as tem. D22 só conta com uso declarado em sala de aula.
+
+### 2.5 Decisões que a proposta deixa para o grupo
+
+1. **Denominador zero.** Sem objetivos de aprendizagem listados, D02, D23, D25 e D31 não têm denominador. Sugestão dela: índice 0, com o motivo registrado.
+2. **Pesos.** Entre indicadores e categorias, por Delphi com especialistas.
+3. **Validação.** Concordância entre avaliadores humanos (kappa ou ICC) e entre humanos e o avaliador automático.
+
+### 2.6 Próximos passos da proposta
+
+1. Definir as unidades (missão, cenário, desafio, erro, transição, ponto de feedback), com exemplos e contraexemplos.
+2. Pilotar na Corrida Antártica: recalcular os 40 índices com vídeo, GDD e código e comparar com o relatório atual, só com vídeo.
+3. Ajustar o vygolint: trocar graus e níveis por índice e cobertura e gerar o perfil por categoria no relatório.
+
+## 3. Diferença para o vygolint 0.4.0
+
+| Aspecto | 0.4.0 | Proposta |
+|---|---|---|
+| Unidade de avaliação | 43 critérios (D03 tem 3, D22 tem 2) | 40 indicadores, um por diretriz |
+| Resultado por unidade | grau: atendido, parcial, não atendido | índice de 0 a 1, com cobertura |
+| Falta de evidência | `nao_avaliado`, conta como não atendido para o nível | baixa a cobertura, não mexe no índice |
+| Resultado do jogo | nível A, AA, AAA ou sem conformidade | perfil das 12 categorias, sem nível e sem nota única |
+| Ordenação entre diretrizes | matriz essencialidade × viabilidade | nenhuma; pesos por Delphi no futuro |
+| Diretrizes "pode" | nunca geram critério A | entram no perfil sem baixar a média |
+| D22 fora de sala de aula | `fora_do_contexto` | igual |
+
+## 4. Lista de adequação
+
+### 4.1 Regras (`docs/conformidade.md`)
+
+- Remover as seções 1 (nível de cada critério), 3 (diretriz) e 4 (jogo).
+- Trocar a seção 2 (graus) por: índice por indicador, os três tipos (P, E, T) e a cobertura ao lado.
+- Escrever a regra única da falta de evidência; remover "não avaliado conta como não atendido".
+- Escrever a agregação: índice da categoria como média dos índices; cobertura da categoria como média das coberturas.
+- Escrever a regra de D20 e D21 e manter a de D22.
+- Escrever a leitura em quadrante índice × cobertura.
+- Ajustar a cláusula: mantém "não classifica o jogo como sociointeracionista"; sai a menção a níveis.
+
+### 4.2 Catálogo (`catalog/D01.yaml` … `D40.yaml`, `catalog/schema.yaml`)
+
+- Fundir D03.1, D03.2 e D03.3 em um indicador (média de três partes) e D22.1 e D22.2 em um indicador (P+E).
+- Schema: saem `nivel`, `nivel_justificativa` e a `escala` de três descritores; entram `tipo` (P, E, T), `unidade`, `numerador` e `denominador`, ou os degraus 0, 0,5 e 1.
+- Reescrita por grupo:
+  - **Escala, com mapeamento direto da `escala` atual (8):** D06, D07, D09, D12, D14, D16, D26, D35.
+  - **Já universais ("cada", "todo"), viram proporção sem mudar de sentido (11):** D01, D02, D04, D05, D17, D18, D28, D29, D31, D37, D38.
+  - **Hoje existenciais ("ao menos um"), mudam de sentido (14):** D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39. A exigência sobe de "existe um" para "fração do total".
+  - **Fórmula nova (5):** D03 (média de três razões), D15 (ferramentas ÷ 4), D19 (média de funções ÷ 5), D30 (pontos ÷ 3), D40 (modalidades ÷ 3 × informa).
+  - **D10:** o limite de 120 segundos por trecho passivo vira tempo ativo ÷ tempo total (ver 5.3).
+  - **D22:** proporção mais escala; falta a regra de combinação.
+- Reescrever procedimentos e indicadores por fonte para contar unidades, e não para classificar grau.
+- `depende_de`: perde a função de rebaixar grau. Decidir se vira só checagem de consistência (por exemplo, D13 > 0 com D06 = 0 e D07 = 0 gera aviso) ou se sai.
+- `recomendacao`: manter o texto; o gatilho passa a ser índice menor que 1.
+
+### 4.3 Definições (`catalog/definicoes.yaml`)
+
+- Já existem como termo compartilhado: missão, minijogo, desafio, cenário jogável, caminho obrigatório, situação-problema, objetivo de aprendizagem, sessão de jogo.
+- Faltam como termo compartilhado: erro, transição, ponto de feedback, ponto de seleção, situação de troca, informação coletável, objeto interativo, resposta a erro, atividade.
+- Acrescentar `exemplos` e `contraexemplos` a cada termo que serve de unidade.
+
+### 4.4 Arquivos da avaliação
+
+- `avaliacao.yaml`: por indicador, a lista de unidades (identificador, atende ou não, prova) ou o degrau da escala. O agente continua sem calcular; o script calcula índice e cobertura.
+- Saem os valores `atendido`, `parcial`, `nao_atendido` e `nao_avaliado`; fica `fora_do_contexto` (D22).
+- `inventario.md`: hoje lista missões, minijogos, cenários jogáveis e objetivos de aprendizagem; passa a listar toda unidade usada como denominador.
+- `resultado.yaml`: numerador, denominador, índice e cobertura por indicador; índice e cobertura por categoria.
+
+### 4.5 Scripts (`scripts/vygolint_catalog/`)
+
+- `levels.py`: remover.
+- `validate.py`, `lint.py`, `build.py`, `render.py`: schema novo; regenerar `docs/catalogo.md` e `docs/catalogo.tex`.
+- `report.py`: cálculo de índice, cobertura e média por categoria; regra das diretrizes "pode"; denominador zero.
+- `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta) e "falta fonte" (cobertura baixa).
+- `scaffold.py`, `status.py`, `merge.py`: 40 entradas e inventário ampliado.
+- `diff.py`: comparar por diferença de índice e de cobertura, e não por grau.
+- Novo: concordância entre avaliadores (kappa ou ICC) a partir de dois ou mais `resultado.yaml`.
+- Atualizar todos os testes em `tests/` e o exemplo em `docs/exemplo/`.
+
+### 4.6 Skills e textos
+
+- `using-vygolint`, `vygolint-avaliar`, `vygolint-criterio`: trocar "graduar" por "contar unidades e registrar a prova de cada uma".
+- `vygolint-video`: `registro_video.yaml` passa a registrar as unidades contáveis e o tempo ativo (D10).
+- `README.md`, manifestos de plugin, `CITATION.cff`, `GEMINI.md`: tirar "43 critérios" e "níveis A, AA, AAA".
+- `CHANGELOG.md` e versão: mudança incompatível com 0.4.0.
+
+### 4.7 Piloto
+
+- Recalcular os 40 índices da Corrida Antártica com vídeo, GDD e código e comparar com o relatório atual, só com vídeo.
+
+## 5. Pendências a decidir com a orientadora
+
+Além das três decisões da seção 2.5, a comparação com o vygolint mostrou cinco pontos sem os quais não dá para implementar.
+
+### 5.1 Definição operacional de cobertura
+
+O slide diz "quanto das unidades as fontes mostraram". Só com vídeo, o total de unidades do jogo é desconhecido. A cobertura é um número (unidades observadas ÷ unidades existentes) ou uma faixa (alta, baixa)? Para índice do tipo E, a cobertura depende de quais fontes conseguem mostrar a ausência do recurso (vídeo não prova ausência; código prova).
+
+### 5.2 Índice com cobertura zero
+
+Quando nenhuma fonte mostra nenhuma unidade, o índice vale 0 ou fica indefinido? A escolha muda a média da categoria.
+
+### 5.3 D10 por fração de tempo
+
+O catálogo atual rejeita a fração de propósito (`catalog/D10.yaml`, `nivel_justificativa`): uma fração depende da duração da sessão gravada e do ritmo do jogador gravado, de modo que o mesmo jogo receberia índices diferentes conforme a gravação. A proposta precisa de uma regra de medida que não dependa da gravação, por exemplo usando o comprimento integral dos trechos passivos já definido no catálogo.
+
+### 5.4 Regra das diretrizes "pode"
+
+"Entram no perfil sem baixar a média de quem não as tem" precisa de fórmula. Exemplo: D20 e D21 entram na média de Mediação só quando o índice é maior que 0.
+
+### 5.5 Fontes em conflito
+
+A regra atual ("vale o pior grau; vídeo prevalece sobre documentação") não se aplica à contagem de unidades. Falta dizer qual fonte decide cada unidade quando código, GDD e vídeo divergem.
+
+### 5.6 Observação para a discussão de pesos
+
+- Cinco das 12 categorias têm um único indicador (D36, D37, D38, D39, D40). No perfil, cada um pesa o mesmo que a categoria Interação inteira, com 15 indicadores.
+- As diretrizes sociais D06, D07, D13, D14 e D15 estão em Interação e D16 em Mediação, não em Socialização (D26, D27). Um jogo de um jogador só zera Socialização, mas ainda alcança cerca de 0,67 em Interação (10 de 15 indicadores não dependem de outro jogador).
+
+## 6. Ordem sugerida
+
+1. Levar as pendências da seção 5 à orientadora.
+2. Regras (4.1).
+3. Definições das unidades (4.3).
+4. Catálogo (4.2).
+5. Arquivos e scripts (4.4, 4.5).
+6. Skills e textos (4.6).
+7. Piloto (4.7).
