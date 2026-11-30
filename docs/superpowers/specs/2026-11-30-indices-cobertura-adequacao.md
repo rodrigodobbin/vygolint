@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: levantamento (nada implementado; as cinco pendências da seção 5 foram decididas com a orientadora em 2026-11-30; restam os pontos da seção 5.7)
+Status: levantamento (nada implementado; as cinco pendências da seção 5 foram decididas com a orientadora em 2026-11-30, mais a decisão 5.8; restam os pontos da seção 5.7)
 Branch: `feat/indices-cobertura`
 
 ## 1. Origem
@@ -123,6 +123,7 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 - D20 e D21 contam como qualquer indicador (decisão 5.4); sai a regra "pode nunca gera A"; manter a regra de D22.
 - Índice 0 quando a cobertura é 0 (decisão 5.2).
 - Fontes em conflito: vídeo prevalece sobre documentação para o índice, e toda divergência vai para a seção do relatório (decisão 5.5).
+- Rótulo "sem evidência" e bloco "Para avaliar" para todo indicador com cobertura abaixo de 1 (decisão 5.8).
 - Escrever a leitura em quadrante índice × cobertura.
 - Ajustar a cláusula: mantém "não classifica o jogo como sociointeracionista"; sai a menção a níveis.
 
@@ -138,7 +139,7 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
   - **D10:** o limite de 120 segundos por trecho passivo vira tempo ativo ÷ tempo total (decisão 5.3); tempo ativo é o tempo total menos a soma dos trechos passivos.
   - **D22:** proporção mais escala; falta a regra de combinação (5.7).
 - `modalidade` fica só como registro da redação de Carvalho (2020), sem efeito no cálculo (decisão 5.4).
-- Reescrever procedimentos e indicadores por fonte para contar unidades, e não para classificar grau.
+- Reescrever procedimentos e indicadores por fonte para contar unidades, e não para classificar grau. O procedimento é reproduzido no bloco "Para avaliar" do relatório (decisão 5.8) e precisa ser legível para quem não é avaliador.
 - `depende_de`: perde a função de rebaixar grau. Decidir se vira só checagem de consistência (por exemplo, D13 > 0 com D06 = 0 e D07 = 0 gera aviso) ou se sai.
 - `recomendacao`: manter o texto; o gatilho passa a ser índice menor que 1.
 
@@ -160,7 +161,7 @@ Regra única para a falta de evidência: ela baixa a cobertura, nunca o índice.
 - `levels.py`: remover.
 - `validate.py`, `lint.py`, `build.py`, `render.py`: schema novo; regenerar `docs/catalogo.md` e `docs/catalogo.tex`.
 - `report.py`: cálculo de índice, cobertura e média por categoria; índice 0 com cobertura 0; denominador zero; resolução de conflito por unidade (vídeo prevalece sobre documentação) e seção "Fontes em conflito".
-- `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta), "falta fonte" (cobertura baixa) e "Fontes em conflito" (fontes envolvidas e o que divergiu).
+- `html.py` e `relatorio_template.html`: radar das 12 categorias com a cobertura; saem nível, bloqueios e parciais; entram "o que mudar" (índice baixo, cobertura alta), "Fontes em conflito" (fontes envolvidas e o que divergiu), o rótulo "sem evidência" e o bloco "Para avaliar" por indicador com cobertura abaixo de 1, no lugar da tabela "fontes a entregar" (decisão 5.8). O `relatorio.md` traz o mesmo conteúdo.
 - `scaffold.py`, `status.py`, `merge.py`: 40 entradas e inventário ampliado.
 - `diff.py`: comparar por diferença de índice e de cobertura, e não por grau.
 - Novo: concordância entre avaliadores (kappa ou ICC) a partir de dois ou mais `resultado.yaml`.
@@ -233,13 +234,38 @@ Além das três decisões da seção 2.5, a comparação com o vygolint mostrou 
 
 Detalhes que as cinco decisões não fecham:
 
-1. **Cobertura com total desconhecido.** Só com vídeo não se sabe quantas unidades existem. Proposta: o denominador é o total de unidades do inventário quando código ou GDD o fornecem; sem essas fontes, o relatório registra "total desconhecido" no indicador e não calcula a cobertura dele. Falta decidir como esse indicador entra na cobertura média da categoria.
+1. **Cobertura com total desconhecido.** Só com vídeo não se sabe quantas unidades existem. Resolvido em parte por 5.8: o denominador é o total de unidades do inventário quando código ou GDD o fornecem; sem essas fontes, o indicador sai como sem evidência suficiente, sem cobertura calculada, com o bloco "Para avaliar". Falta decidir como esse indicador entra na cobertura média da categoria.
 2. **Cobertura dos índices do tipo E.** Não há unidades para contar. Proposta: 1 quando uma fonte capaz de mostrar a ausência do recurso (código ou GDD) foi usada, ou quando o vídeo mostra o recurso; 0 quando só há vídeo e ele não mostra o recurso.
 3. **Corte entre cobertura alta e baixa** para a leitura em quadrante.
 4. **Código contra vídeo e código contra GDD.** Confirmar a leitura de 5.5 (vale o pior resultado, salvo justificativa).
 5. **D22.** Regra de combinação entre a proporção e a escala (média das duas?).
 6. **`depende_de`.** Sai do catálogo ou vira aviso de consistência.
 7. **Decisões da seção 2.5.** Denominador zero (a sugestão dela, índice 0 com motivo registrado, é coerente com 5.2 e 5.4), pesos e validação.
+
+### 5.8 Indicador sem evidência e bloco "Para avaliar"
+
+Decisão adicional, de 2026-11-30, tomada depois das cinco anteriores.
+
+**Pergunta.** Sem o grau `nao_avaliado`, ainda existe o caso "não avaliado"? E o relatório diz o que falta para avaliar?
+
+**Decisão.** O grau some, a situação continua, e o relatório passa a tratá-la de modo explícito:
+
+1. Indicador cujo índice 0 vem de falta de evidência leva o rótulo textual **sem evidência** ao lado do número, para que o leitor não leia o 0 como "o jogo não faz". O rótulo não é grau e não entra em cálculo.
+2. Todo indicador com cobertura abaixo de 1 ganha um bloco **Para avaliar**, com:
+   - a fonte que falta, entre as que o indicador aceita e que não foram usadas;
+   - o que essa fonte precisa mostrar, reproduzido de `evidencia.<fonte>.procedimento` do catálogo (o relatório não inventa texto, como já ocorre com as recomendações);
+   - as unidades não vistas, quando o total é conhecido.
+
+Os quatro casos e o que o bloco traz em cada um:
+
+| Caso | Exemplo | Bloco "Para avaliar" |
+|---|---|---|
+| Cobertura 0 | nenhuma fonte mostrou nenhuma unidade | fonte que falta e o que ela precisa mostrar |
+| Cobertura parcial | o vídeo mostrou 2 de 10 erros | unidades não vistas e a fonte que as mostraria |
+| Total desconhecido | só vídeo, não se sabe quantas unidades existem | entregar código ou GDD para contar as unidades |
+| Denominador zero | GDD sem lista de objetivos de aprendizagem (D02, D23, D25, D31) | listar os objetivos de aprendizagem no GDD ou documento equivalente |
+
+**Consequência.** A tabela "fontes a entregar" do `relatorio.html` atual (`scripts/vygolint_catalog/html.py`), que hoje só nomeia a fonte, é substituída por esse bloco. O indicador com total desconhecido não recebe cobertura inventada: sai como sem evidência suficiente, com a instrução do que entregar. Os procedimentos do catálogo passam a ser lidos pelo usuário do relatório, e não só pelo avaliador; a reescrita de 4.2 precisa deixá-los legíveis fora de contexto.
 
 ## 6. Ordem sugerida
 
