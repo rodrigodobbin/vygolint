@@ -15,6 +15,9 @@ class LoadCatalogTest(unittest.TestCase):
         self.assertEqual(cat["criterios"]["D17.1"]["diretriz"]["id"], "D17")
         self.assertEqual(cat["criterios"]["D17.1"]["criterio"]["nivel"], "A")
         self.assertIn("missao", cat["glossario"])
+        self.assertIn("ponto_de_feedback", cat["glossario"])
+        self.assertEqual(cat["vocabulario"][0]["termo"], "Diretriz")
+        self.assertEqual(len(cat["vocabulario"]), 11)
         self.assertEqual([d["id"] for d in cat["diretrizes"]][:2], ["D01", "D02"])
 
     def test_missing_glossary_is_error(self):

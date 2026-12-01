@@ -1,30 +1,96 @@
-# Glossário do catálogo vygolint. Cada definição compartilhada existe uma vez aqui.
-# Um critério a referencia em `definicoes.glossario` (lista de chaves); o build
-# imprime o texto uma vez por critério e falha se o texto do critério usa um
-# gatilho sem listar a chave. `ancora` é a diretriz de onde a redação veio, com
-# «(texto novo)» quando a etapa 1 não tinha essa redação em nenhum critério.
-# Lido por scripts/vygolint_catalog/validate.py.
+# Definições do catálogo vygolint. Lido por scripts/vygolint_catalog/validate.py.
+#
+# `vocabulario`: os termos do método (docs/regras.md, seção 1). Não têm gatilho e não
+# são referenciados pelos critérios; o texto é o mesmo de docs/regras.md, e
+# tests/test_validate.py confere que os dois são iguais.
+#
+# `termos`: o glossário. Cada definição compartilhada existe uma vez aqui. Um critério
+# a referencia em `definicoes.glossario` (lista de chaves); o build imprime o texto uma
+# vez por critério e falha se o texto do critério usa um gatilho sem listar a chave.
+#   ancora          diretriz de onde a redação veio, com «(texto novo)» quando nenhum
+#                   critério tinha essa redação.
+#   unidade         true quando o termo serve de denominador de algum indicador
+#                   (docs/regras.md, seção 5); exige `exemplos` e `contraexemplos`.
+#   exemplos        casos que contam como o termo.
+#   contraexemplos  casos que não contam, com o motivo.
+#   em_transicao    true nos termos do modelo de indicadores que os critérios 0.4.0
+#                   ainda não referenciam: o build não exige a chave no critério que usa
+#                   o gatilho. A marca sai quando o catálogo for reescrito (spec
+#                   2026-11-30, seção 4.2).
+vocabulario:
+  - termo: Diretriz
+    texto: "Enunciado normativo de Carvalho (2020) sobre o que o jogo deve fazer. São 40. A diretriz não é mensurável; ela é operacionalizada por um indicador."
+  - termo: Indicador
+    texto: "Medida que operacionaliza uma diretriz. Tem uma propriedade observada, um numerador, um denominador e um valor. Um por diretriz, 40 no total."
+  - termo: Valor do indicador
+    texto: "Numerador ÷ denominador, de 0 a 1, sempre calculado. Apresentado em percentual."
+  - termo: Unidade
+    texto: "Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, ponto de feedback, objetivo de aprendizagem e os demais de `catalog/definicoes.yaml`."
+  - termo: Componente
+    texto: "Item de uma lista fixa, definida no catálogo, que serve de denominador quando a diretriz trata de um recurso do jogo como um todo."
+  - termo: Índice
+    texto: "Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo."
+  - termo: Cobertura
+    texto: "Quanto do denominador as fontes mostraram. Acompanha todo indicador e todo índice."
+  - termo: Perfil
+    texto: "O resultado do jogo: os 12 índices de categoria, cada um com a sua cobertura."
+  - termo: Aderência
+    texto: "O que a avaliação mede: quanto o jogo segue as diretrizes, expresso pelos indicadores e pelos índices."
+  - termo: Sinal
+    texto: "O que o avaliador procura em uma fonte para decidir se uma unidade atende ou se um componente está presente (`evidencia.<fonte>.sinais`)."
+  - termo: Fonte
+    texto: "De onde vem a evidência: código, documentação (GDD ou documento equivalente) ou vídeo."
 termos:
   - chave: missao
     termo: missão
     gatilhos: [missão, missões]
     ancora: D28
     texto: "uma unidade do jogo com objetivo e condição de conclusão próprios (fase, capítulo ou nível, quando têm objetivo e condição de conclusão próprios), e o jogo sem divisão em missões conta como uma única missão"
+    unidade: true
+    exemplos:
+      - "cada fase de um jogo de plataforma, que termina quando o jogador alcança a saída"
+      - "o capítulo de uma aventura que se encerra quando o jogador entrega o item pedido"
+      - "o jogo inteiro, quando não há divisão em fases e existe um só objetivo final"
+    contraexemplos:
+      - "a tela de menu ou de seleção de fases: não tem objetivo nem condição de conclusão"
+      - "a cutscene entre duas fases: o jogador não tem objetivo a cumprir"
+      - "o trecho de fase entre dois pontos de salvamento: não tem objetivo e condição de conclusão próprios, e faz parte da missão em que está"
   - chave: minijogo
     termo: minijogo
     gatilhos: [minijogo]
     ancora: D37
     texto: "uma atividade com regras, objetivo e condição de conclusão próprios, jogada dentro de uma missão ou à parte dela"
+    unidade: true
+    exemplos:
+      - "o jogo da memória aberto dentro de uma fase, com regras próprias, que termina quando todos os pares são achados"
+      - "o quiz acessado pelo menu, à parte das missões, que termina depois da última pergunta"
+    contraexemplos:
+      - "a pergunta isolada que um personagem faz durante a missão: não tem regras nem condição de conclusão próprias, e é parte da missão"
+      - "o tutorial que só mostra os controles, sem objetivo a cumprir"
   - chave: desafio
     termo: desafio
     gatilhos: [desafio]
     ancora: D19
     texto: "cada missão ou minijogo"
+    unidade: true
+    exemplos:
+      - "o jogo com 4 fases e 2 minijogos tem 6 desafios"
+    contraexemplos:
+      - "o obstáculo, o inimigo ou a pergunta dentro de uma fase: é parte de uma missão, e não um desafio contado à parte"
+      - "a mesma fase jogada em outro grau de dificuldade (fácil, médio, difícil): é a mesma missão com outro parâmetro, e não outro desafio"
   - chave: cenario_jogavel
     termo: cenário jogável
     gatilhos: [cenário]
     ancora: D29
     texto: "cada espaço do jogo (mapa, sala ou fase) em que o jogador executa ações e em que há uma missão em curso; cenário em que nenhuma missão está em curso (hub, sandbox) não tem caminho obrigatório e não é cenário jogável"
+    unidade: true
+    exemplos:
+      - "a sala do laboratório em que o jogador cumpre a missão de montar o circuito"
+      - "o mapa de uma fase, do ponto de partida até a saída"
+    contraexemplos:
+      - "o hub em que o jogador só escolhe a próxima missão: nenhuma missão está em curso"
+      - "o espaço mostrado em uma cutscene: o jogador não executa ações nele"
+      - "a tela de inventário ou de menu: é interface, e não espaço do jogo"
   - chave: caminho_obrigatorio
     termo: caminho obrigatório (caminho da missão)
     gatilhos: [caminho obrigatório, caminho da missão]
@@ -45,8 +111,168 @@ termos:
     gatilhos: [objetivo de aprendizagem, objetivos de aprendizagem]
     ancora: D31
     texto: "cada conceito, fato ou procedimento listado como conteúdo a ser aprendido no GDD ou documento equivalente, e só essa lista define os objetivos avaliados"
+    unidade: true
+    exemplos:
+      - "«identificar as fases da Lua», listado na seção de conteúdos do GDD"
+      - "«somar frações de mesmo denominador», listado no guia do professor"
+    contraexemplos:
+      - "«chegar ao fim da fase em 2 minutos»: é objetivo de jogo, e não conteúdo a ser aprendido"
+      - "o conteúdo que aparece no jogo e não está na lista do GDD ou documento equivalente: só a lista define os objetivos avaliados"
   - chave: sessao_de_jogo
     termo: sessão de jogo
     gatilhos: [sessão de jogo]
     ancora: "D36 (texto novo)"
     texto: "o período contínuo entre o jogador iniciar o jogo, ou carregar um estado salvo, e encerrá-lo (fechar o jogo ou voltar ao menu inicial)"
+  - chave: erro
+    termo: erro
+    gatilhos: [erro]
+    ancora: D40
+    texto: "uma ação do jogador que o jogo avalia como incorreta em relação ao objetivo da missão ou do desafio (resposta errada, objeto ou ordem errados, violação de regra) e à qual responde, e não são erro a inação do jogador nem o esgotamento do tempo sem ação incorreta"
+    em_transicao: true
+    exemplos:
+      - "o jogador escolhe a alternativa errada de uma pergunta, e o jogo exibe «Resposta incorreta»"
+      - "o jogador encaixa a peça no lugar errado, e o jogo a devolve à bandeja"
+      - "o jogador toca o obstáculo que a regra da fase proíbe, e o jogo tira uma vida"
+    contraexemplos:
+      - "o tempo da fase acaba sem o jogador ter feito ação incorreta"
+      - "o jogador fica parado, sem agir"
+      - "o jogador segue um caminho mais longo, que o jogo aceita: o jogo não avalia a ação como incorreta"
+      - "o jogador clica em um objeto sem função, e nada acontece: o jogo não avalia a ação nem responde a ela"
+  - chave: resposta_a_erro
+    termo: resposta a erro
+    gatilhos: [resposta a erro, respostas a erro, resposta ao erro]
+    ancora: D40
+    texto: "tudo o que o jogo exibe ou toca em consequência de um erro, do momento em que o avalia até o jogador poder agir de novo; conta-se uma resposta por tipo de erro, isto é, por ramo ou condição que o jogo avalia como incorreta em cada missão, minijogo ou tipo de interação"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "depois da alternativa errada, o jogo toca um som, treme a tela e exibe «Essa é a Lua cheia; procure a minguante»: o conjunto é uma resposta a erro"
+      - "depois da peça fora do lugar, a peça volta à bandeja com uma animação: a animação é a resposta a erro"
+    contraexemplos:
+      - "a mensagem exibida quando o tempo acaba sem ação incorreta: o esgotamento do tempo não é erro"
+      - "a mensagem de acerto"
+      - "a dica que o jogador abre no menu depois de já poder agir de novo: está fora da resposta"
+  - chave: ponto_de_feedback
+    termo: ponto de feedback
+    gatilhos: [ponto de feedback, pontos de feedback]
+    ancora: D18
+    texto: "cada missão, minijogo ou tipo de interação em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "as perguntas feitas por personagens, quando o jogo responde a cada resposta com uma frase"
+      - "o quebra-cabeça de encaixe, quando o jogo comenta cada peça colocada"
+      - "a coleta de amostras, quando o jogo diz «Muito bem!» a cada amostra"
+    contraexemplos:
+      - "a interação a que o jogo responde só com som, cor ou ícone, sem texto nem fala: não há mensagem"
+      - "a instrução exibida na abertura da missão: não responde a uma ação do jogador"
+  - chave: mensagem_de_feedback
+    termo: mensagem de feedback
+    gatilhos: [mensagem de feedback, mensagens de feedback]
+    ancora: "D17 (texto novo)"
+    texto: "cada texto ou fala que o jogo exibe em um ponto de feedback em resposta a uma ação do jogador, tanto quando a ação é correta quanto quando é incorreta; duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só diferem em valor que o jogo insere em um mesmo modelo de frase (nome do jogador, pontuação, número da tentativa, item citado)"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "«Correto!», exibido quando o jogador acerta a pergunta"
+      - "«Releia a placa da entrada», exibido quando o jogador erra a pergunta"
+      - "«Tentativa 2 de 3» e «Tentativa 3 de 3»: uma só mensagem, porque só o número muda"
+    contraexemplos:
+      - "a buzina ou o X vermelho, sem texto nem fala"
+      - "a instrução da missão, exibida antes de qualquer ação do jogador"
+      - "a mesma frase exibida de novo em outra tentativa: não é outra mensagem"
+  - chave: transicao
+    termo: transição
+    gatilhos: [transição, transições]
+    ancora: "D03 (texto novo)"
+    texto: "a passagem de uma missão ou minijogo para outra missão ou minijogo: o momento em que o jogo deixa um e inicia ou retoma o outro, com ou sem tela intermediária (menu, mapa ou cena não jogável); a mesma passagem (mesma origem e mesmo destino) conta uma vez, ainda que ocorra várias vezes, e não são transição o primeiro início depois de abrir o jogo nem o reinício da mesma missão ou minijogo depois de uma falha"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "ao fim da fase 1, o jogador aperta «Continuar», e a fase 2 começa"
+      - "ao fim da fase 1, o jogo carrega a fase 2 sozinho, depois de uma contagem regressiva"
+      - "o jogador termina uma missão, volta ao mapa e escolhe outra: a passagem da primeira para a segunda é uma transição, com o mapa como tela intermediária"
+      - "no meio da missão, o jogo abre um minijogo"
+    contraexemplos:
+      - "o jogador aperta «Jogar» no menu inicial, e a primeira fase começa: não há missão ou minijogo anterior"
+      - "o jogador perde e reinicia a mesma fase"
+      - "o jogador passa de uma sala a outra dentro da mesma missão: a missão em curso não mudou"
+      - "a cutscene no meio da missão, que volta à mesma missão"
+  - chave: ponto_de_selecao
+    termo: ponto de seleção
+    gatilhos: [ponto de seleção, pontos de seleção]
+    ancora: "D03 (texto novo)"
+    texto: "cada tela, menu, mapa ou hub que mostra ao jogador missões ou minijogos (pelo nome, pelo ícone ou pelo lugar no mapa) e em que ele inicia um deles; a mesma tela conta uma vez, ainda que o jogador volte a ela, e o início de uma missão ou minijogo sem tela que os mostre não é ponto de seleção"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "o mapa em que três fases aparecem desbloqueadas e o jogador entra em uma delas"
+      - "o menu de minijogos acessado pela tela inicial"
+      - "a tela de seleção de fases com uma só fase liberada por vez: é ponto de seleção, ainda que com uma opção"
+    contraexemplos:
+      - "a passagem automática da fase 1 para a fase 2: o jogo não mostra missões nem minijogos"
+      - "a tela «Fase concluída» com o botão «Continuar»: mostra o botão de seguir, e não as missões ou minijogos"
+      - "o menu de opções (som, idioma, dificuldade)"
+      - "a escolha entre dois caminhos dentro de uma fase: é escolha dentro da missão, e não entre missões"
+  - chave: situacao_de_troca
+    termo: situação de troca
+    gatilhos: [situação de troca, situações de troca]
+    ancora: "D08 (texto novo)"
+    texto: "cada diálogo, quadro de pergunta ou mecanismo de entrega e recebimento de itens em que um personagem não jogável ou mecanismo do jogo entrega informação ao jogador e em seguida recebe dele uma entrada (resposta, escolha ou item); a mesma situação, repetida, conta uma vez, e a fala ou o painel que só emite informação, sem receber entrada do jogador, não é situação de troca"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "o personagem pergunta qual ferramenta usar, e o jogador escolhe uma entre três"
+      - "a máquina mostra a receita, e o jogador entrega os ingredientes pedidos"
+      - "o terminal exibe um enigma, e o jogador digita a resposta"
+    contraexemplos:
+      - "o personagem conta a história da missão, e o jogador só aperta «Avançar»: avançar a fala não é resposta, escolha nem item"
+      - "a placa que o jogador lê: só emite informação"
+      - "o jogador pega um item do chão: nenhum personagem ou mecanismo entregou informação antes"
+  - chave: ponto_de_entrada_de_linguagem
+    termo: ponto de entrada de linguagem
+    gatilhos: [ponto de entrada de linguagem, pontos de entrada de linguagem]
+    ancora: "D09 (texto novo)"
+    texto: "cada campo, tela, diálogo ou ferramenta do jogo em que o jogador produz linguagem escrita que o jogo recebe, digitando texto ou compondo mensagem por seleção de palavras ou frases prontas que o jogo exibe ou envia como mensagem do jogador sem avaliá-las como certas ou erradas; o mesmo ponto conta uma vez, ainda que usado várias vezes, e a escolha de opção que o jogo avalia como certa ou errada não é ponto de entrada de linguagem"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "o campo em que o jogador digita o nome do personagem"
+      - "o chat entre jogadores"
+      - "a pergunta de resposta aberta, em que o jogador digita a resposta"
+      - "o caderno de anotações em que o jogador escreve"
+      - "o diálogo em que o jogador escolhe uma entre três falas prontas, que o jogo exibe como fala dele sem avaliar: é ponto de entrada, com mensagem composta por seleção"
+    contraexemplos:
+      - "a pergunta de múltipla escolha: o jogo avalia a opção como certa ou errada"
+      - "a montagem de frase por palavras com correção: o jogo avalia a frase como certa ou errada"
+      - "o botão ou o ícone que o jogador aperta, sem texto composto por ele"
+  - chave: informacao_coletavel
+    termo: informação coletável
+    gatilhos: [informação coletável, informações coletáveis]
+    ancora: D11
+    texto: "cada item, dado, texto, imagem ou medida, relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente, que o jogador pode obter por ação própria e que o jogo guarda (inventário, diário, caderno ou painel) para consulta ou uso posterior; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "a ficha do animal que o jogador fotografa e que vai para o diário de campo, em jogo cujo GDD lista o objetivo «reconhecer espécies da fauna local»"
+      - "a medida de temperatura que o jogador registra no painel e que o GDD associa ao objetivo «ler um termômetro»"
+    contraexemplos:
+      - "a moeda ou o ponto de experiência: o jogo guarda, mas não é relativo a objetivo de aprendizagem"
+      - "o texto da placa que o jogador lê e que o jogo não guarda"
+      - "a pista que o jogo põe sozinho no diário, sem ação do jogador"
+      - "o item guardado que nem o GDD ou documento equivalente nem o código associam a um objetivo de aprendizagem"
+  - chave: objeto_interativo
+    termo: objeto interativo
+    gatilhos: [objeto interativo, objetos interativos]
+    ancora: D32
+    texto: "um objeto do jogo sobre o qual o jogador executa ao menos uma ação (examinar, pegar, usar, abrir, mover, combinar ou selecionar) e ao qual o jogo responde com mudança de estado ou com mensagem; objetos iguais (mesmo nome e mesma função) contam uma vez, e não são objeto interativo o objeto que o jogador apenas vê, sem ação possível, nem o elemento de interface (botão, menu, barra)"
+    unidade: true
+    em_transicao: true
+    exemplos:
+      - "a alavanca que o jogador puxa e que abre a porta"
+      - "o livro que o jogador examina e que exibe um texto"
+      - "a chave que o jogador pega e que vai para o inventário"
+    contraexemplos:
+      - "a árvore do fundo, que o jogador só vê"
+      - "o botão «Pausar» e a barra de vida: são interface"
+      - "o personagem não jogável com quem o jogador conversa: é personagem, e não objeto"

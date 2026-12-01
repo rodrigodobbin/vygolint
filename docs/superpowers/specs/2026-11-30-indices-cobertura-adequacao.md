@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: em implementação (regras escritas em `docs/regras.md`; catálogo, scripts e skills ainda no modelo 0.4.0; decisões registradas na seção 5)
+Status: em implementação (regras escritas em `docs/regras.md`; definições das unidades e vocabulário em `catalog/definicoes.yaml`; critérios do catálogo, scripts e skills ainda no modelo 0.4.0; decisões registradas na seção 5)
 Branch: `feat/indices-cobertura`
 Vocabulário: seção 7. Base metodológica: seção 8.
 
@@ -164,10 +164,13 @@ Feito em 2026-12-01: as regras novas estão em `docs/regras.md` (5.11). `docs/co
 
 ### 4.3 Definições (`catalog/definicoes.yaml`)
 
-- Já existem como termo compartilhado: missão, minijogo, desafio, cenário jogável, caminho obrigatório, situação-problema, objetivo de aprendizagem, sessão de jogo.
-- Faltam como termo compartilhado: erro, transição, ponto de feedback, ponto de seleção, situação de troca, informação coletável, objeto interativo, resposta a erro, atividade, ponto de entrada de linguagem (D09), mensagem de feedback (D17).
-- Acrescentar `exemplos` e `contraexemplos` a cada termo que serve de unidade.
-- Acrescentar os termos do vocabulário (seção 7): diretriz, indicador, índice, cobertura, unidade, componente, sinal.
+Feito em 2026-12-01 (decisões em 5.12). A lista abaixo é o que o arquivo passou a ter.
+
+- Já existiam como termo compartilhado: missão, minijogo, desafio, cenário jogável, caminho obrigatório, situação-problema, GDD ou documento equivalente, objetivo de aprendizagem, sessão de jogo.
+- Termos novos (10): erro, resposta a erro, ponto de feedback, mensagem de feedback (D17), transição, ponto de seleção, situação de troca, ponto de entrada de linguagem (D09), informação coletável, objeto interativo. "Atividade", que estava nesta lista, não foi criado: D03 usa "desafio" (5.12, item 1).
+- `unidade: true` marca o termo que serve de denominador de algum indicador (14 termos); o build exige `exemplos` e `contraexemplos` nesses termos. "Erro" não é mais denominador (5.9, item 7), mas traz exemplos e contraexemplos, porque define "resposta a erro".
+- Vocabulário do método na lista `vocabulario` do mesmo arquivo, sem gatilhos, com o texto de `docs/regras.md`, seção 1 (5.12, item 2).
+- Ficam como definição local, para a etapa do catálogo: a unidade de D38 (instrução de missão, diálogo com NPC e descrição de objeto interativo) e a informação coletada ou organizada de D36.
 
 ### 4.4 Arquivos da avaliação
 
@@ -389,6 +392,7 @@ Registro do que este documento decide de modo diferente dos slides, para a reda�
 | Níveis A, AA e AAA | suspensos até a validação dos pesos | descartados em definitivo (5.9, item 4) |
 | Apresentação | número de 0 a 1 | percentual, com numerador e denominador (5.9, item 3) |
 | D17 | erros com mensagem que orienta ÷ erros | média, por ponto de feedback, de mensagens que orientam ÷ mensagens do ponto, contando também a mensagem de acerto (5.9, item 7) |
+| D03, terceira razão | atividades sem tempo obrigatório ÷ atividades | desafios sem limite de tempo obrigatório ÷ desafios; "atividade" não é termo definido (5.12, item 1) |
 
 ### 5.11 Decisões tomadas ao escrever as regras (2026-12-01)
 
@@ -401,10 +405,24 @@ Lacunas que a redação de `docs/regras.md` obrigou a fechar. A primeira foi con
 5. **Formato campo a campo de `avaliacao.yaml`.** `docs/regras.md` diz o que o arquivo registra e remete ao esqueleto de `vygolint_scaffold.py`; o desenho das chaves é feito na etapa dos scripts (4.4, 4.5).
 6. **`docs/regras.md` foi criado ao lado de `docs/conformidade.md`, e não por renomeação.** Enquanto os scripts, o catálogo e as skills aplicam as regras 0.4.0, o arquivo antigo continua descrevendo o que o código faz, e as referências a ele continuam verdadeiras. Ele sai na etapa de remoção do modelo de níveis (4.8). O resultado final é o de 5.9, item 5.
 
+### 5.12 Decisões tomadas ao escrever as definições (2026-12-01)
+
+Os itens 1 e 2 foram decididos pelo autor, avisado de que a sugestão contrariava a seção 4.3. Os demais foram informados a ele junto com o arquivo.
+
+1. **"Atividade" não vira termo; D03 usa "desafio".** No catálogo 0.4.0, "atividade" em D03 é só missão ou minijogo, a mesma extensão de "desafio" ("cada missão ou minijogo"). Criar o termo daria dois nomes para a mesma definição, e o gatilho "atividade" obrigaria 19 arquivos do catálogo a declarar sentido corrente, porque a palavra aparece neles no sentido de Vigotski (atividade do sujeito). A terceira razão de D03 passa a ser desafios sem limite de tempo obrigatório ÷ desafios. Revê a lista de 4.3.
+2. **Vocabulário do método também em `catalog/definicoes.yaml`.** Fica em uma lista separada, `vocabulario`, sem gatilhos, impressa no começo de `docs/catalogo.md`. O texto é o de `docs/regras.md`, seção 1, e um teste confere que os dois são iguais. A lista traz os 11 termos da tabela de regras (os 7 de 4.3 mais valor do indicador, perfil, aderência e fonte), para que a conferência seja de tabela inteira.
+3. **Marca `em_transicao`.** Os dez termos novos entram no glossário com `em_transicao: true`: enquanto os critérios 0.4.0 não são reescritos, o build não exige a chave no critério que usa o gatilho (sem isso, "erro" sozinho quebraria 11 arquivos). `docs/catalogo.md` marca esses termos com †. A marca sai na etapa do catálogo (4.2), quando cada indicador passa a listar os termos que usa. É o mesmo arranjo de 5.11, item 6.
+4. **O que conta uma vez.** Para que código, documentação e vídeo contem a mesma coisa, as definições dizem quando duas ocorrências são a mesma unidade: a mesma transição (mesma origem e mesmo destino), a mesma tela de seleção, a mesma situação de troca, o mesmo ponto de entrada de linguagem e os objetos iguais (mesmo nome e mesma função) contam uma vez; resposta a erro conta uma por tipo de erro, como no critério D40 do catálogo 0.4.0.
+5. **Transição.** É a passagem de uma missão ou minijogo para outra missão ou minijogo, com ou sem tela intermediária. O primeiro início depois de abrir o jogo e o reinício depois de uma falha não são transição. O jogo com uma só missão não tem transição: a segunda razão de D03 cai na regra do denominador zero.
+6. **Ponto de seleção.** É a tela, o menu, o mapa ou o hub que mostra missões ou minijogos e em que o jogador inicia um deles, ainda que só haja uma opção. A tela "Continuar" e a passagem automática não são ponto de seleção. O jogo linear sem tela de seleção não tem ponto de seleção: a primeira razão de D03 cai na regra do denominador zero.
+7. **Objeto interativo.** As duas definições locais do catálogo 0.4.0 (D32, mais completa, e D38) foram unificadas na redação de D32, com "examinar" entre as ações. O elemento de interface (botão, menu, barra) fica fora, para não entrar no denominador de D32.
+8. **Mensagem de feedback.** Duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só muda um valor que o jogo insere em um mesmo modelo de frase (nome, pontuação, número da tentativa, item citado). A regra serve à contagem de D17; em D18, a variação por número da tentativa continua contando como individualização, porque D18 compara o conteúdo e não conta mensagens.
+9. **Situação de troca e ponto de entrada de linguagem.** A fala que só emite informação, em que o jogador apenas avança, não é situação de troca. A escolha de opção avaliada como certa ou errada não é ponto de entrada de linguagem, como já dizem as definições locais de D09. Nos dois casos, o jogo sem nenhuma unidade cai na regra do denominador zero.
+
 ## 6. Ordem sugerida
 
 1. Regras e vocabulário (4.1, seção 7). Feito: `docs/regras.md`.
-2. Definições das unidades (4.3).
+2. Definições das unidades (4.3). Feito: `catalog/definicoes.yaml`.
 3. Catálogo (4.2), com a ficha de cada indicador; antes, conferir no Quadro 1 de Jannuzzi (2005) os nomes das 12 propriedades.
 4. Arquivos e scripts (4.4, 4.5).
 5. Remoção do que resta do modelo de níveis (4.8).
@@ -420,7 +438,7 @@ Adotado na decisão 5.9, item 2, a partir de Jannuzzi (2005) e do manual OCDE/JR
 | Diretriz | Enunciado normativo de Carvalho (2020) sobre o que o jogo deve fazer. São 40. A diretriz não é mensurável; ela é operacionalizada por um indicador. |
 | Indicador | Medida que operacionaliza uma diretriz. Tem uma propriedade observada, um numerador, um denominador e um valor. Um por diretriz, 40 no total. |
 | Valor do indicador | Numerador ÷ denominador, de 0 a 1, sempre calculado. Apresentado em percentual. |
-| Unidade | Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, erro, transição, ponto de feedback, objetivo de aprendizagem e outros de `catalog/definicoes.yaml`. |
+| Unidade | Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, ponto de feedback, objetivo de aprendizagem e os demais de `catalog/definicoes.yaml`. |
 | Componente | Item de uma lista fixa, definida no catálogo, que serve de denominador quando a diretriz trata de um recurso do jogo como um todo. |
 | Índice | Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo. |
 | Cobertura | Quanto do denominador as fontes mostraram: unidades observadas ÷ unidades existentes, ou componentes decididos ÷ componentes. Acompanha todo indicador; a cobertura da categoria é a média das coberturas dos seus indicadores. |

@@ -30,7 +30,8 @@ aplicar as regras daqui.
 | Fonte | De onde vem a evidência: código, documentação (GDD ou documento equivalente) ou vídeo. |
 
 O vocabulário segue a literatura de indicadores: o indicador é a medida individual e o
-índice é a síntese de indicadores (Jannuzzi, 2005; Nardo et al., 2008).
+índice é a síntese de indicadores (Jannuzzi, 2005; Nardo et al., 2008). A mesma tabela está
+em `catalog/definicoes.yaml` (`vocabulario`) e é impressa em `docs/catalogo.md`.
 
 ## 2. Indicador
 
@@ -154,9 +155,10 @@ documentação; sem ambos, a medida do vídeo.
 Todo termo que decide se um item atende, ou o que conta como unidade, tem definição
 apontável. As compartilhadas existem uma vez em `catalog/definicoes.yaml` e aparecem no
 bloco **Definições** de cada indicador que as usa; as específicas de um indicador ficam em
-`definicoes.locais`. O termo que serve de unidade traz exemplos e contraexemplos. O
-avaliador aplica a definição impressa no indicador, igual para código, documentação e
-vídeo. Uma palavra marcada como "sentido corrente" não carrega a definição do glossário.
+`definicoes.locais`. O termo que serve de unidade é marcado com `unidade: true` e traz
+exemplos (o que conta) e contraexemplos (o que não conta, com o motivo); a definição diz
+também quando duas ocorrências são a mesma unidade e contam uma vez. O avaliador aplica a
+definição impressa no indicador, igual para código, documentação e vídeo. Uma palavra marcada como "sentido corrente" não carrega a definição do glossário.
 
 ## 6. Ficha e recomendações
 

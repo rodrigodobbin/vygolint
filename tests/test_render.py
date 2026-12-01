@@ -71,6 +71,36 @@ class RenderMarkdownTest(unittest.TestCase):
         self.assertLess(out.index("## Glossário"), out.index("## Resumo"))
         self.assertNotIn("## Glossário", render_markdown([diretriz_valida()], self.cats))
 
+    def test_glossary_prints_examples_and_marks_transitional_terms(self):
+        g = {
+            "ponto_de_feedback": {
+                "chave": "ponto_de_feedback", "termo": "ponto de feedback", "gatilhos": ["ponto de feedback"],
+                "ancora": "D18", "texto": "cada missão em que o jogo exibe mensagem", "unidade": True,
+                "em_transicao": True, "exemplos": ["as perguntas"], "contraexemplos": ["o som: não há mensagem"],
+            },
+            "missao": {"chave": "missao", "termo": "missão", "gatilhos": ["missão"], "ancora": "D28", "texto": "uma fase"},
+        }
+        out = render_markdown([diretriz_valida()], self.cats, g)
+        self.assertIn(
+            "- **ponto de feedback** † (âncora D18; gatilhos: ponto de feedback): cada missão em que o jogo exibe mensagem\n"
+            "  - Conta:\n    - as perguntas\n  - Não conta:\n    - o som: não há mensagem\n"
+            "- **missão** (âncora D28; gatilhos: missão): uma fase\n",
+            out,
+        )
+        self.assertIn("Os termos marcados com †", out)
+        del g["ponto_de_feedback"]["em_transicao"]
+        self.assertNotIn("†", render_markdown([diretriz_valida()], self.cats, g))
+
+    def test_vocabulary_section_comes_before_glossary(self):
+        from helpers import REPO
+        from vygolint_catalog.validate import load_definicoes
+        g = load_definicoes(REPO / "catalog" / "definicoes.yaml")
+        voc = [{"termo": "Indicador", "texto": "Medida que operacionaliza uma diretriz."}]
+        out = render_markdown([diretriz_valida()], self.cats, g, voc)
+        self.assertIn("| Termo | Definição |\n|---|---|\n| Indicador | Medida que operacionaliza uma diretriz. |\n", out)
+        self.assertLess(out.index("## Vocabulário"), out.index("## Glossário"))
+        self.assertNotIn("## Vocabulário", render_markdown([diretriz_valida()], self.cats, g))
+
     def test_depende_de_rendering(self):
         d = diretriz_valida()
         d["criterios"][0]["depende_de"] = [["D06.1", "D07.1"], ["D09.1"]]

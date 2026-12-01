@@ -48,6 +48,79 @@ class GlossarioTest(unittest.TestCase):
         self.assertTrue(validate_definicoes(["x"]))
         self.assertTrue(validate_definicoes({"termos": "x"}))
 
+    def _termo(self, doc, chave):
+        return next(e for e in doc["termos"] if e["chave"] == chave)
+
+    def test_unit_term_requires_examples_and_counterexamples(self):
+        doc = glossario_valido()
+        del self._termo(doc, "missao")["contraexemplos"]
+        errors = validate_definicoes(doc)
+        self.assertTrue(any("missao" in e and "vêm juntos" in e for e in errors), errors)
+        self.assertTrue(any("missao" in e and "unidade exige" in e for e in errors), errors)
+        doc = glossario_valido()
+        self._termo(doc, "caminho_obrigatorio")["unidade"] = True
+        self.assertTrue(any("caminho_obrigatorio" in e and "unidade exige" in e for e in validate_definicoes(doc)))
+
+    def test_examples_shape_and_flags(self):
+        doc = glossario_valido()
+        self._termo(doc, "missao")["exemplos"] = []
+        self.assertTrue(any("missao" in e and "exemplos" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        self._termo(doc, "missao")["contraexemplos"] = ["ok", ""]
+        self.assertTrue(any("missao" in e and "contraexemplos" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        self._termo(doc, "missao")["unidade"] = "sim"
+        self.assertTrue(any("missao" in e and "unidade deve ser" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        self._termo(doc, "erro")["em_transicao"] = 1
+        self.assertTrue(any("erro" in e and "em_transicao deve ser" in e for e in validate_definicoes(doc)))
+
+    def test_unknown_fields_are_errors(self):
+        doc = glossario_valido()
+        self._termo(doc, "missao")["contra_exemplos"] = ["x"]
+        self.assertTrue(any("missao" in e and "contra_exemplos" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        doc["vocabulário"] = []
+        self.assertTrue(any("chaves desconhecidas" in e for e in validate_definicoes(doc)))
+
+    def test_every_unit_of_the_repo_glossary_has_examples(self):
+        doc = glossario_valido()
+        unidades = [e for e in doc["termos"] if e.get("unidade")]
+        self.assertGreaterEqual(len(unidades), 14)
+        for e in unidades:
+            with self.subTest(chave=e["chave"]):
+                self.assertTrue(e["exemplos"])
+                self.assertTrue(e["contraexemplos"])
+
+    def test_vocabulary_shape(self):
+        doc = glossario_valido()
+        doc["vocabulario"] = []
+        self.assertTrue(any("vocabulario" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        doc["vocabulario"][0]["gatilhos"] = ["diretriz"]
+        self.assertTrue(any("vocabulario[0]" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        doc["vocabulario"][1]["texto"] = " "
+        self.assertTrue(any("vocabulario[1]" in e and "texto" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        doc["vocabulario"].append(dict(doc["vocabulario"][0]))
+        self.assertTrue(any("duplicado" in e for e in validate_definicoes(doc)))
+        doc = glossario_valido()
+        del doc["vocabulario"]
+        self.assertEqual(validate_definicoes(doc), [])
+
+    def test_vocabulary_matches_the_rules_document(self):
+        linhas = (REPO / "docs" / "regras.md").read_text(encoding="utf-8").splitlines()
+        inicio = linhas.index("## 1. Vocabulário")
+        tabela = []
+        for linha in linhas[inicio + 1:]:
+            if linha.startswith("## "):
+                break
+            if linha.startswith("|") and not linha.startswith("|---") and not linha.startswith("| Termo |"):
+                termo, texto = [c.strip() for c in linha.strip("|").split("|")]
+                tabela.append({"termo": termo, "texto": texto})
+        self.assertEqual(glossario_valido()["vocabulario"], tabela)
+
 
 class ValidateDiretrizTest(unittest.TestCase):
     def setUp(self):
@@ -270,6 +343,20 @@ class DefinicoesCriterioTest(unittest.TestCase):
 
     def test_valid_reference_passes(self):
         self.assertEqual(self.check(self._com_missao()), [])
+
+    def test_transitional_term_is_not_enforced_nor_referenceable(self):
+        # helpers' D17 criterion says "erro"; the glossary term `erro` is marked em_transicao.
+        self.assertTrue(self.g["erro"]["em_transicao"])
+        d = self._com_missao()
+        self.assertIn("erro", " ".join(d["criterios"][0]["evidencia"]["codigo"]["indicadores"]).lower()
+                      + d["criterios"][0]["evidencia"]["codigo"]["procedimento"].lower())
+        self.assertEqual(self.check(d), [])
+        d["criterios"][0]["definicoes"]["glossario"].append("erro")
+        self.assertTrue(any("chave inexistente: erro" in e for e in self.check(d)))
+        g = {k: dict(e) for k, e in self.g.items()}
+        del g["erro"]["em_transicao"]
+        errors = validate_diretriz(self._com_missao(), self.schema, self.categorias, g)
+        self.assertTrue(any('não lista "erro"' in e for e in errors), errors)
 
     def test_without_glossary_param_nothing_is_checked(self):
         d = self._com_missao()

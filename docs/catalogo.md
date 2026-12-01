@@ -7,19 +7,165 @@ Fonte das diretrizes: CARVALHO, Diego Marques. *Diretrizes para o desenvolviment
 
 > Carvalho (2020, seção 4.4) suprimiu as categorias na apresentação final das diretrizes por considerar que rotular, classificar e ordenar requisitos pode gerar a falsa impressão de que a teoria de Vigotski também pode ser classificada assim. O vygolint usa as categorias apenas como instrumento de organização e de relatório, não como taxonomia da teoria.
 
+## Vocabulário
+
+Termos do método, com o mesmo texto de `docs/regras.md` (seção 1). Pertencem ao modelo de indicadores, índices e cobertura; os critérios deste catálogo ainda seguem o modelo de graus e níveis.
+
+| Termo | Definição |
+|---|---|
+| Diretriz | Enunciado normativo de Carvalho (2020) sobre o que o jogo deve fazer. São 40. A diretriz não é mensurável; ela é operacionalizada por um indicador. |
+| Indicador | Medida que operacionaliza uma diretriz. Tem uma propriedade observada, um numerador, um denominador e um valor. Um por diretriz, 40 no total. |
+| Valor do indicador | Numerador ÷ denominador, de 0 a 1, sempre calculado. Apresentado em percentual. |
+| Unidade | Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, ponto de feedback, objetivo de aprendizagem e os demais de `catalog/definicoes.yaml`. |
+| Componente | Item de uma lista fixa, definida no catálogo, que serve de denominador quando a diretriz trata de um recurso do jogo como um todo. |
+| Índice | Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo. |
+| Cobertura | Quanto do denominador as fontes mostraram. Acompanha todo indicador e todo índice. |
+| Perfil | O resultado do jogo: os 12 índices de categoria, cada um com a sua cobertura. |
+| Aderência | O que a avaliação mede: quanto o jogo segue as diretrizes, expresso pelos indicadores e pelos índices. |
+| Sinal | O que o avaliador procura em uma fonte para decidir se uma unidade atende ou se um componente está presente (`evidencia.<fonte>.sinais`). |
+| Fonte | De onde vem a evidência: código, documentação (GDD ou documento equivalente) ou vídeo. |
+
 ## Glossário
 
 Definições compartilhadas, referenciadas pelos critérios em `definicoes.glossario`.
 
+Os termos marcados com † pertencem ao modelo de indicadores (`docs/regras.md`) e ainda não são referenciados pelos critérios deste catálogo.
+
 - **missão** (âncora D28; gatilhos: missão, missões): uma unidade do jogo com objetivo e condição de conclusão próprios (fase, capítulo ou nível, quando têm objetivo e condição de conclusão próprios), e o jogo sem divisão em missões conta como uma única missão
+  - Conta:
+    - cada fase de um jogo de plataforma, que termina quando o jogador alcança a saída
+    - o capítulo de uma aventura que se encerra quando o jogador entrega o item pedido
+    - o jogo inteiro, quando não há divisão em fases e existe um só objetivo final
+  - Não conta:
+    - a tela de menu ou de seleção de fases: não tem objetivo nem condição de conclusão
+    - a cutscene entre duas fases: o jogador não tem objetivo a cumprir
+    - o trecho de fase entre dois pontos de salvamento: não tem objetivo e condição de conclusão próprios, e faz parte da missão em que está
 - **minijogo** (âncora D37; gatilhos: minijogo): uma atividade com regras, objetivo e condição de conclusão próprios, jogada dentro de uma missão ou à parte dela
+  - Conta:
+    - o jogo da memória aberto dentro de uma fase, com regras próprias, que termina quando todos os pares são achados
+    - o quiz acessado pelo menu, à parte das missões, que termina depois da última pergunta
+  - Não conta:
+    - a pergunta isolada que um personagem faz durante a missão: não tem regras nem condição de conclusão próprias, e é parte da missão
+    - o tutorial que só mostra os controles, sem objetivo a cumprir
 - **desafio** (âncora D19; gatilhos: desafio): cada missão ou minijogo
+  - Conta:
+    - o jogo com 4 fases e 2 minijogos tem 6 desafios
+  - Não conta:
+    - o obstáculo, o inimigo ou a pergunta dentro de uma fase: é parte de uma missão, e não um desafio contado à parte
+    - a mesma fase jogada em outro grau de dificuldade (fácil, médio, difícil): é a mesma missão com outro parâmetro, e não outro desafio
 - **cenário jogável** (âncora D29; gatilhos: cenário): cada espaço do jogo (mapa, sala ou fase) em que o jogador executa ações e em que há uma missão em curso; cenário em que nenhuma missão está em curso (hub, sandbox) não tem caminho obrigatório e não é cenário jogável
+  - Conta:
+    - a sala do laboratório em que o jogador cumpre a missão de montar o circuito
+    - o mapa de uma fase, do ponto de partida até a saída
+  - Não conta:
+    - o hub em que o jogador só escolhe a próxima missão: nenhuma missão está em curso
+    - o espaço mostrado em uma cutscene: o jogador não executa ações nele
+    - a tela de inventário ou de menu: é interface, e não espaço do jogo
 - **caminho obrigatório (caminho da missão)** (âncora D05; gatilhos: caminho obrigatório, caminho da missão): a sequência de objetivos exigidos para completar a missão em curso, e fora do caminho obrigatório é tudo o que nenhum desses objetivos exige
 - **situação-problema** (âncora D01; gatilhos: situação-problema): uma situação com estado inicial, objetivo e mais de uma ação possível, cuja resolução exige uma decisão do jogador, e não apenas a repetição de uma mesma ação; escolher entre alternativas prontas, sem estado inicial a ser transformado pelas ações do jogador, não conta como situação-problema
 - **GDD ou documento equivalente** (âncora D22 (texto novo); gatilhos: GDD, documento equivalente): o documento de design do jogo (GDD) ou outro documento de projeto que acompanha o jogo e descreve seu conteúdo (roteiro, guia do professor, plano de aula, mapa de nível ou especificação); material de divulgação ou de loja não conta
 - **objetivo de aprendizagem** (âncora D31; gatilhos: objetivo de aprendizagem, objetivos de aprendizagem): cada conceito, fato ou procedimento listado como conteúdo a ser aprendido no GDD ou documento equivalente, e só essa lista define os objetivos avaliados
+  - Conta:
+    - «identificar as fases da Lua», listado na seção de conteúdos do GDD
+    - «somar frações de mesmo denominador», listado no guia do professor
+  - Não conta:
+    - «chegar ao fim da fase em 2 minutos»: é objetivo de jogo, e não conteúdo a ser aprendido
+    - o conteúdo que aparece no jogo e não está na lista do GDD ou documento equivalente: só a lista define os objetivos avaliados
 - **sessão de jogo** (âncora D36 (texto novo); gatilhos: sessão de jogo): o período contínuo entre o jogador iniciar o jogo, ou carregar um estado salvo, e encerrá-lo (fechar o jogo ou voltar ao menu inicial)
+- **erro** † (âncora D40; gatilhos: erro): uma ação do jogador que o jogo avalia como incorreta em relação ao objetivo da missão ou do desafio (resposta errada, objeto ou ordem errados, violação de regra) e à qual responde, e não são erro a inação do jogador nem o esgotamento do tempo sem ação incorreta
+  - Conta:
+    - o jogador escolhe a alternativa errada de uma pergunta, e o jogo exibe «Resposta incorreta»
+    - o jogador encaixa a peça no lugar errado, e o jogo a devolve à bandeja
+    - o jogador toca o obstáculo que a regra da fase proíbe, e o jogo tira uma vida
+  - Não conta:
+    - o tempo da fase acaba sem o jogador ter feito ação incorreta
+    - o jogador fica parado, sem agir
+    - o jogador segue um caminho mais longo, que o jogo aceita: o jogo não avalia a ação como incorreta
+    - o jogador clica em um objeto sem função, e nada acontece: o jogo não avalia a ação nem responde a ela
+- **resposta a erro** † (âncora D40; gatilhos: resposta a erro, respostas a erro, resposta ao erro): tudo o que o jogo exibe ou toca em consequência de um erro, do momento em que o avalia até o jogador poder agir de novo; conta-se uma resposta por tipo de erro, isto é, por ramo ou condição que o jogo avalia como incorreta em cada missão, minijogo ou tipo de interação
+  - Conta:
+    - depois da alternativa errada, o jogo toca um som, treme a tela e exibe «Essa é a Lua cheia; procure a minguante»: o conjunto é uma resposta a erro
+    - depois da peça fora do lugar, a peça volta à bandeja com uma animação: a animação é a resposta a erro
+  - Não conta:
+    - a mensagem exibida quando o tempo acaba sem ação incorreta: o esgotamento do tempo não é erro
+    - a mensagem de acerto
+    - a dica que o jogador abre no menu depois de já poder agir de novo: está fora da resposta
+- **ponto de feedback** † (âncora D18; gatilhos: ponto de feedback, pontos de feedback): cada missão, minijogo ou tipo de interação em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador
+  - Conta:
+    - as perguntas feitas por personagens, quando o jogo responde a cada resposta com uma frase
+    - o quebra-cabeça de encaixe, quando o jogo comenta cada peça colocada
+    - a coleta de amostras, quando o jogo diz «Muito bem!» a cada amostra
+  - Não conta:
+    - a interação a que o jogo responde só com som, cor ou ícone, sem texto nem fala: não há mensagem
+    - a instrução exibida na abertura da missão: não responde a uma ação do jogador
+- **mensagem de feedback** † (âncora D17 (texto novo); gatilhos: mensagem de feedback, mensagens de feedback): cada texto ou fala que o jogo exibe em um ponto de feedback em resposta a uma ação do jogador, tanto quando a ação é correta quanto quando é incorreta; duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só diferem em valor que o jogo insere em um mesmo modelo de frase (nome do jogador, pontuação, número da tentativa, item citado)
+  - Conta:
+    - «Correto!», exibido quando o jogador acerta a pergunta
+    - «Releia a placa da entrada», exibido quando o jogador erra a pergunta
+    - «Tentativa 2 de 3» e «Tentativa 3 de 3»: uma só mensagem, porque só o número muda
+  - Não conta:
+    - a buzina ou o X vermelho, sem texto nem fala
+    - a instrução da missão, exibida antes de qualquer ação do jogador
+    - a mesma frase exibida de novo em outra tentativa: não é outra mensagem
+- **transição** † (âncora D03 (texto novo); gatilhos: transição, transições): a passagem de uma missão ou minijogo para outra missão ou minijogo: o momento em que o jogo deixa um e inicia ou retoma o outro, com ou sem tela intermediária (menu, mapa ou cena não jogável); a mesma passagem (mesma origem e mesmo destino) conta uma vez, ainda que ocorra várias vezes, e não são transição o primeiro início depois de abrir o jogo nem o reinício da mesma missão ou minijogo depois de uma falha
+  - Conta:
+    - ao fim da fase 1, o jogador aperta «Continuar», e a fase 2 começa
+    - ao fim da fase 1, o jogo carrega a fase 2 sozinho, depois de uma contagem regressiva
+    - o jogador termina uma missão, volta ao mapa e escolhe outra: a passagem da primeira para a segunda é uma transição, com o mapa como tela intermediária
+    - no meio da missão, o jogo abre um minijogo
+  - Não conta:
+    - o jogador aperta «Jogar» no menu inicial, e a primeira fase começa: não há missão ou minijogo anterior
+    - o jogador perde e reinicia a mesma fase
+    - o jogador passa de uma sala a outra dentro da mesma missão: a missão em curso não mudou
+    - a cutscene no meio da missão, que volta à mesma missão
+- **ponto de seleção** † (âncora D03 (texto novo); gatilhos: ponto de seleção, pontos de seleção): cada tela, menu, mapa ou hub que mostra ao jogador missões ou minijogos (pelo nome, pelo ícone ou pelo lugar no mapa) e em que ele inicia um deles; a mesma tela conta uma vez, ainda que o jogador volte a ela, e o início de uma missão ou minijogo sem tela que os mostre não é ponto de seleção
+  - Conta:
+    - o mapa em que três fases aparecem desbloqueadas e o jogador entra em uma delas
+    - o menu de minijogos acessado pela tela inicial
+    - a tela de seleção de fases com uma só fase liberada por vez: é ponto de seleção, ainda que com uma opção
+  - Não conta:
+    - a passagem automática da fase 1 para a fase 2: o jogo não mostra missões nem minijogos
+    - a tela «Fase concluída» com o botão «Continuar»: mostra o botão de seguir, e não as missões ou minijogos
+    - o menu de opções (som, idioma, dificuldade)
+    - a escolha entre dois caminhos dentro de uma fase: é escolha dentro da missão, e não entre missões
+- **situação de troca** † (âncora D08 (texto novo); gatilhos: situação de troca, situações de troca): cada diálogo, quadro de pergunta ou mecanismo de entrega e recebimento de itens em que um personagem não jogável ou mecanismo do jogo entrega informação ao jogador e em seguida recebe dele uma entrada (resposta, escolha ou item); a mesma situação, repetida, conta uma vez, e a fala ou o painel que só emite informação, sem receber entrada do jogador, não é situação de troca
+  - Conta:
+    - o personagem pergunta qual ferramenta usar, e o jogador escolhe uma entre três
+    - a máquina mostra a receita, e o jogador entrega os ingredientes pedidos
+    - o terminal exibe um enigma, e o jogador digita a resposta
+  - Não conta:
+    - o personagem conta a história da missão, e o jogador só aperta «Avançar»: avançar a fala não é resposta, escolha nem item
+    - a placa que o jogador lê: só emite informação
+    - o jogador pega um item do chão: nenhum personagem ou mecanismo entregou informação antes
+- **ponto de entrada de linguagem** † (âncora D09 (texto novo); gatilhos: ponto de entrada de linguagem, pontos de entrada de linguagem): cada campo, tela, diálogo ou ferramenta do jogo em que o jogador produz linguagem escrita que o jogo recebe, digitando texto ou compondo mensagem por seleção de palavras ou frases prontas que o jogo exibe ou envia como mensagem do jogador sem avaliá-las como certas ou erradas; o mesmo ponto conta uma vez, ainda que usado várias vezes, e a escolha de opção que o jogo avalia como certa ou errada não é ponto de entrada de linguagem
+  - Conta:
+    - o campo em que o jogador digita o nome do personagem
+    - o chat entre jogadores
+    - a pergunta de resposta aberta, em que o jogador digita a resposta
+    - o caderno de anotações em que o jogador escreve
+    - o diálogo em que o jogador escolhe uma entre três falas prontas, que o jogo exibe como fala dele sem avaliar: é ponto de entrada, com mensagem composta por seleção
+  - Não conta:
+    - a pergunta de múltipla escolha: o jogo avalia a opção como certa ou errada
+    - a montagem de frase por palavras com correção: o jogo avalia a frase como certa ou errada
+    - o botão ou o ícone que o jogador aperta, sem texto composto por ele
+- **informação coletável** † (âncora D11; gatilhos: informação coletável, informações coletáveis): cada item, dado, texto, imagem ou medida, relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente, que o jogador pode obter por ação própria e que o jogo guarda (inventário, diário, caderno ou painel) para consulta ou uso posterior; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo
+  - Conta:
+    - a ficha do animal que o jogador fotografa e que vai para o diário de campo, em jogo cujo GDD lista o objetivo «reconhecer espécies da fauna local»
+    - a medida de temperatura que o jogador registra no painel e que o GDD associa ao objetivo «ler um termômetro»
+  - Não conta:
+    - a moeda ou o ponto de experiência: o jogo guarda, mas não é relativo a objetivo de aprendizagem
+    - o texto da placa que o jogador lê e que o jogo não guarda
+    - a pista que o jogo põe sozinho no diário, sem ação do jogador
+    - o item guardado que nem o GDD ou documento equivalente nem o código associam a um objetivo de aprendizagem
+- **objeto interativo** † (âncora D32; gatilhos: objeto interativo, objetos interativos): um objeto do jogo sobre o qual o jogador executa ao menos uma ação (examinar, pegar, usar, abrir, mover, combinar ou selecionar) e ao qual o jogo responde com mudança de estado ou com mensagem; objetos iguais (mesmo nome e mesma função) contam uma vez, e não são objeto interativo o objeto que o jogador apenas vê, sem ação possível, nem o elemento de interface (botão, menu, barra)
+  - Conta:
+    - a alavanca que o jogador puxa e que abre a porta
+    - o livro que o jogador examina e que exibe um texto
+    - a chave que o jogador pega e que vai para o inventário
+  - Não conta:
+    - a árvore do fundo, que o jogador só vê
+    - o botão «Pausar» e a barra de vida: são interface
+    - o personagem não jogável com quem o jogador conversa: é personagem, e não objeto
 
 ## Resumo
 

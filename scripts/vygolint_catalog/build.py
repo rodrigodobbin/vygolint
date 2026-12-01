@@ -15,7 +15,8 @@ def build(catalog_dir, docs_dir):
         return errors
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "catalogo.md").write_text(
-        render_markdown(catalog["diretrizes"], catalog["categorias"], catalog["glossario"]), encoding="utf-8"
+        render_markdown(catalog["diretrizes"], catalog["categorias"], catalog["glossario"], catalog["vocabulario"]),
+        encoding="utf-8",
     )
     (docs_dir / "catalogo.tex").write_text(render_latex(catalog["diretrizes"], catalog["categorias"]), encoding="utf-8")
     return []

@@ -10,7 +10,7 @@ from .validate import load_yaml, validate_catalogo, validate_definicoes, validat
 def load_catalog(catalog_dir):
     """Return (catalog, errors). catalog is None when errors is non-empty.
 
-    catalog = {"schema", "categorias", "glossario", "diretrizes" (sorted by id),
+    catalog = {"schema", "categorias", "glossario", "vocabulario", "diretrizes" (sorted by id),
                "criterios": {criterio_id: {"diretriz": d, "criterio": c}}}
     """
     catalog_dir = Path(catalog_dir)
@@ -55,6 +55,7 @@ def load_catalog(catalog_dir):
         "schema": schema,
         "categorias": categorias,
         "glossario": glossario,
+        "vocabulario": doc.get("vocabulario") or [],
         "diretrizes": diretrizes,
         "criterios": criterios,
     }, []

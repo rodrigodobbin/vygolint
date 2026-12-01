@@ -76,6 +76,8 @@ def _validate_definicoes_criterio(c, prefix, schema, glossario, errors):
     if not isinstance(defs, dict):
         errors.append(f"{prefix}: definicoes deve ser mapa")
         return
+    # Terms marked em_transicao belong to the indicator model; 0.4.0 criteria do not reference them yet.
+    glossario = {k: e for k, e in glossario.items() if not e.get("em_transicao")}
     permitidas = set(schema["criterio"]["definicoes"]["chaves"])
     extras = set(defs) - permitidas
     if extras:
@@ -330,11 +332,42 @@ def _ciclos_depende_de(diretrizes):
 _CHAVE_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
+_CAMPOS_TERMO = {"chave", "termo", "gatilhos", "ancora", "texto", "unidade", "exemplos", "contraexemplos", "em_transicao"}
+
+
+def _lista_de_textos(valor):
+    return isinstance(valor, list) and bool(valor) and all(_is_text(v) for v in valor)
+
+
+def _validate_vocabulario(vocabulario, errors):
+    if not isinstance(vocabulario, list) or not vocabulario:
+        errors.append("definicoes.yaml: vocabulario deve ser lista não vazia")
+        return
+    vistos = set()
+    for i, e in enumerate(vocabulario):
+        prefix = f"definicoes.yaml/vocabulario[{i}]"
+        if not isinstance(e, dict) or set(e) != {"termo", "texto"}:
+            errors.append(f"{prefix}: entrada deve ser mapa com termo e texto")
+            continue
+        for campo in ("termo", "texto"):
+            if not _is_text(e[campo]):
+                errors.append(f"{prefix}: {campo} vazio")
+        if _is_text(e["termo"]):
+            if e["termo"].lower() in vistos:
+                errors.append(f"{prefix}: termo duplicado: {e['termo']}")
+            vistos.add(e["termo"].lower())
+
+
 def validate_definicoes(doc):
     """Return a list of error strings for the glossary document (catalog/definicoes.yaml)."""
     errors = []
     if not isinstance(doc, dict) or not isinstance(doc.get("termos"), list):
         return ["definicoes.yaml: documento deve ser mapa com lista `termos`"]
+    extras = set(doc) - {"termos", "vocabulario"}
+    if extras:
+        errors.append(f"definicoes.yaml: chaves desconhecidas: {sorted(extras)}")
+    if "vocabulario" in doc:
+        _validate_vocabulario(doc["vocabulario"], errors)
     chaves = set()
     gatilhos = {}
     for i, e in enumerate(doc["termos"]):
@@ -345,6 +378,9 @@ def validate_definicoes(doc):
         for campo in ("chave", "termo", "gatilhos", "ancora", "texto"):
             if campo not in e:
                 errors.append(f"{prefix}: campo obrigatório ausente: {campo}")
+        extras = set(e) - _CAMPOS_TERMO
+        if extras:
+            errors.append(f"{prefix}: campos desconhecidos: {sorted(extras)}")
         chave = e.get("chave")
         if not isinstance(chave, str) or not _CHAVE_RE.fullmatch(chave):
             errors.append(f"{prefix}: chave fora do padrão [a-z][a-z0-9_]*")
@@ -363,6 +399,16 @@ def validate_definicoes(doc):
                 if g.lower() in gatilhos:
                     errors.append(f"{prefix}: gatilho {g!r} já usado por {gatilhos[g.lower()]}")
                 gatilhos[g.lower()] = chave
+        for campo in ("unidade", "em_transicao"):
+            if campo in e and not isinstance(e[campo], bool):
+                errors.append(f"{prefix}: {campo} deve ser true ou false")
+        for campo in ("exemplos", "contraexemplos"):
+            if campo in e and not _lista_de_textos(e[campo]):
+                errors.append(f"{prefix}: {campo} deve ser lista não vazia de textos")
+        if ("exemplos" in e) != ("contraexemplos" in e):
+            errors.append(f"{prefix}: exemplos e contraexemplos vêm juntos")
+        if e.get("unidade") is True and not ("exemplos" in e and "contraexemplos" in e):
+            errors.append(f"{prefix}: termo que serve de unidade exige exemplos e contraexemplos")
     return errors
 
 

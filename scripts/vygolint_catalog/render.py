@@ -58,16 +58,45 @@ def _bloco_definicoes(c, glossario):
     return ["**Definições.**", ""] + itens + [""]
 
 
+def _secao_vocabulario(vocabulario):
+    if not vocabulario:
+        return []
+    linhas = [
+        "## Vocabulário",
+        "",
+        "Termos do método, com o mesmo texto de `docs/regras.md` (seção 1). Pertencem ao modelo de "
+        "indicadores, índices e cobertura; os critérios deste catálogo ainda seguem o modelo de graus e níveis.",
+        "",
+        "| Termo | Definição |",
+        "|---|---|",
+    ]
+    linhas += [f"| {e['termo']} | {e['texto']} |" for e in vocabulario]
+    return linhas + [""]
+
+
 def _secao_glossario(glossario):
     if not glossario:
         return []
     linhas = ["## Glossário", "", "Definições compartilhadas, referenciadas pelos critérios em `definicoes.glossario`.", ""]
+    if any(e.get("em_transicao") for e in glossario.values()):
+        linhas += [
+            "Os termos marcados com † pertencem ao modelo de indicadores (`docs/regras.md`) e ainda não são "
+            "referenciados pelos critérios deste catálogo.",
+            "",
+        ]
     for e in glossario.values():
-        linhas.append(f"- **{e['termo']}** (âncora {e['ancora']}; gatilhos: {', '.join(e['gatilhos'])}): {e['texto']}")
+        marca = " †" if e.get("em_transicao") else ""
+        linhas.append(
+            f"- **{e['termo']}**{marca} (âncora {e['ancora']}; gatilhos: {', '.join(e['gatilhos'])}): {e['texto']}"
+        )
+        for rotulo, campo in (("Conta", "exemplos"), ("Não conta", "contraexemplos")):
+            if e.get(campo):
+                linhas.append(f"  - {rotulo}:")
+                linhas += [f"    - {item}" for item in e[campo]]
     return linhas + [""]
 
 
-def render_markdown(diretrizes, categorias, glossario=None):
+def render_markdown(diretrizes, categorias, glossario=None, vocabulario=None):
     glossario = glossario or {}
     linhas = [
         GENERATED_MD,
@@ -82,6 +111,7 @@ def render_markdown(diretrizes, categorias, glossario=None):
         "> " + categorias["ressalva"].strip().replace("\n", " "),
         "",
     ]
+    linhas += _secao_vocabulario(vocabulario)
     linhas += _secao_glossario(glossario)
     linhas += [
         "## Resumo",
