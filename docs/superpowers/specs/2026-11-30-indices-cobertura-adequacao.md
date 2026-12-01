@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: levantamento (nada implementado; decisões registradas na seção 5; nenhum ponto em aberto impede a implementação)
+Status: em implementação (regras escritas em `docs/regras.md`; catálogo, scripts e skills ainda no modelo 0.4.0; decisões registradas na seção 5)
 Branch: `feat/indices-cobertura`
 Vocabulário: seção 7. Base metodológica: seção 8.
 
@@ -125,6 +125,8 @@ A escala de três degraus (tipo E) foi substituída por cálculo na decisão 5.9
 
 ### 4.1 Regras (`docs/conformidade.md`)
 
+Feito em 2026-12-01: as regras novas estão em `docs/regras.md` (5.11). `docs/conformidade.md` ficou com uma nota de transição e sai em 4.8. A lista abaixo é o que o documento novo cobre.
+
 - Remover as seções 1 (nível de cada critério), 3 (diretriz) e 4 (jogo).
 - Trocar a seção 2 (graus) por: indicador por diretriz, calculado como razão, com as três formas de denominador (unidades do jogo, componentes de uma lista fixa, tempo) e a cobertura ao lado.
 - Incluir o vocabulário da seção 7.
@@ -207,7 +209,7 @@ Os níveis A, AA e AAA foram descartados em definitivo. Tudo o que se apoia nele
 
 - **Origem declarada do modelo:** `NOTICE` (item 2, "WCAG") e `README.md` (item "Níveis" da seção de fontes) dizem que a divisão em níveis segue as WCAG; os dois trechos saem. `tests/test_manifests.py` exige a palavra "WCAG" no `NOTICE` e precisa mudar junto.
 - **Catálogo:** `nivel` e, dentro de `nivel_justificativa`, a essencialidade, a viabilidade e as frases sobre nível, nos 40 arquivos `catalog/D*.yaml` (a parte teórica do texto fica, em `ficha.validade`); `catalog/schema.yaml`; `docs/catalogo.md` e `docs/catalogo.tex` gerados.
-- **Regras:** `docs/conformidade.md`, seções 1, 3 e 4 e a cláusula inicial.
+- **Regras:** `docs/conformidade.md` inteiro, substituído por `docs/regras.md` (5.11, item 6); junto com ele, as 14 referências ao arquivo em `README.md`, `report.py`, três skills e dois arquivos de teste.
 - **Scripts:** `levels.py` inteiro; trechos de `validate.py`, `report.py`, `render.py`, `html.py`, `diff.py`, `scaffold.py` e `relatorio_template.html`.
 - **Testes:** `tests/test_levels.py` inteiro; trechos de `test_report.py`, `test_validate.py`, `test_diff.py`, `test_render.py`, `helpers.py` e outros.
 - **Exemplo:** `docs/exemplo/` (avaliação, relatórios e `resultado.yaml`), a regenerar.
@@ -322,7 +324,7 @@ Quatro decisões tomadas depois de comparar o modelo com a literatura de indicad
 
 1. **"Indicadores" do catálogo vira "sinais".** A palavra já estava em uso no catálogo para os sinais de evidência que o avaliador confere por fonte (`evidencia.<fonte>.indicadores`, 112 blocos). O campo passa a `sinais`, e "indicador" fica reservado à medida por diretriz.
 2. **Vocabulário alinhado à literatura.** Indicador é a medida individual, uma por diretriz; índice é a síntese de vários indicadores, um por categoria. Os slides usavam "indicador" para a propriedade e "índice" para o número por diretriz; a troca muda os nomes e não muda o cálculo. Definições na seção 7. Este documento não mantém os termos dos slides em nenhuma seção.
-3. **Todo indicador é calculado, e o valor é qualquer número de 0 a 1.** Nenhum valor é atribuído pelo avaliador. A escala de três degraus (0, 0,5 ou 1) da proposta sai: os oito indicadores de recurso e a parte de escala de D22 passam a ser calculados como componentes atendidos ÷ componentes de uma lista fixa, a mesma forma que a proposta já usa em D15 (÷ 4) e D30 (÷ 3). O valor é guardado de 0 a 1 e apresentado em percentual (0,72 aparece como 72%), sempre com numerador e denominador ao lado; o mesmo vale para o índice da categoria e para a cobertura.
+3. **Todo indicador é calculado, e o valor é qualquer número de 0 a 1.** Nenhum valor é atribuído pelo avaliador. A escala de três degraus (0, 0,5 ou 1) da proposta sai: os oito indicadores de recurso e a parte de escala de D22 passam a ser calculados a partir de componentes de uma lista fixa (componentes presentes ÷ componentes decididos; ver 5.11, item 1), a mesma forma que a proposta já usa em D15 (÷ 4) e D30 (÷ 3). O valor é guardado de 0 a 1 e apresentado em percentual (0,72 aparece como 72%), sempre com numerador e denominador ao lado; o mesmo vale para o índice da categoria e para a cobertura.
 
    Compatibilidade com a base metodológica (seção 8): a mudança não a contraria e a reforça. Com todos os indicadores em razão, a média da categoria deixa de misturar uma escala ordinal de três degraus com proporções; os valores já nascem no intervalo de 0 a 1, que é o resultado esperado do passo de normalização; e o percentual é só mudança de escala na apresentação.
 
@@ -388,9 +390,20 @@ Registro do que este documento decide de modo diferente dos slides, para a reda�
 | Apresentação | número de 0 a 1 | percentual, com numerador e denominador (5.9, item 3) |
 | D17 | erros com mensagem que orienta ÷ erros | média, por ponto de feedback, de mensagens que orientam ÷ mensagens do ponto, contando também a mensagem de acerto (5.9, item 7) |
 
+### 5.11 Decisões tomadas ao escrever as regras (2026-12-01)
+
+Lacunas que a redação de `docs/regras.md` obrigou a fechar. A primeira foi confirmada pelo autor; as demais foram informadas a ele junto com o documento.
+
+1. **O valor divide pelos itens observados, e não pelo total existente.** Valor = itens observados que atendem ÷ itens observados; cobertura = itens observados ÷ itens existentes. Com 10 pontos de feedback, 2 vistos e 1 atendendo, o valor é 50% e a cobertura é 20%. É o exemplo da proposta ("1 de 2 = 0,5") e a aplicação direta de "a falta de evidência baixa a cobertura, nunca o valor". Vale também para componentes: o valor é componentes presentes ÷ componentes decididos, o que corrige a redação de 5.9, item 3, que dividia pela lista inteira. Em D07, só com vídeo que mostra o jogador lendo mensagem, o valor é 100% com cobertura 50% ("faz no que vimos"), e não 50%.
+2. **Cobertura de D10.** Tempo observado ÷ tempo total do jogo, quando alguma fonte mostra o total; sem isso, vale a regra do total desconhecido (5.7, item 1).
+3. **O valor 0,5 conta como alto** na leitura em quadrante (5.7, item 3).
+4. **Recomendação só para indicador com alguma evidência.** O indicador sem evidência recebe o bloco "Para avaliar" (5.8), e não recomendação.
+5. **Formato campo a campo de `avaliacao.yaml`.** `docs/regras.md` diz o que o arquivo registra e remete ao esqueleto de `vygolint_scaffold.py`; o desenho das chaves é feito na etapa dos scripts (4.4, 4.5).
+6. **`docs/regras.md` foi criado ao lado de `docs/conformidade.md`, e não por renomeação.** Enquanto os scripts, o catálogo e as skills aplicam as regras 0.4.0, o arquivo antigo continua descrevendo o que o código faz, e as referências a ele continuam verdadeiras. Ele sai na etapa de remoção do modelo de níveis (4.8). O resultado final é o de 5.9, item 5.
+
 ## 6. Ordem sugerida
 
-1. Regras e vocabulário (4.1, seção 7).
+1. Regras e vocabulário (4.1, seção 7). Feito: `docs/regras.md`.
 2. Definições das unidades (4.3).
 3. Catálogo (4.2), com a ficha de cada indicador; antes, conferir no Quadro 1 de Jannuzzi (2005) os nomes das 12 propriedades.
 4. Arquivos e scripts (4.4, 4.5).

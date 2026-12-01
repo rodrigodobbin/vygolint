@@ -7,6 +7,11 @@
 > distorcer a teoria de Vigotski. Os níveis abaixo ordenam critérios de verificação, não
 > a teoria.
 
+**Nota de transição.** Este documento descreve as regras da versão 0.4.0 (graus e níveis),
+que o catálogo, os scripts e as skills ainda aplicam. O modelo que as substitui
+(indicadores, índices e cobertura) está em `docs/regras.md`. Este arquivo sai quando os
+scripts passarem a aplicar as regras de lá.
+
 ## 1. Nível de cada critério
 
 O nível é derivado de dois eixos declarados no catálogo, pela tabela:
