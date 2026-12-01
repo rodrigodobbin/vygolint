@@ -149,7 +149,7 @@ A escala de três degraus (tipo E) foi substituída por cálculo na decisão 5.9
 - Reescrita por grupo:
   - **Indicadores de recurso, antes escala de três degraus (8):** D09, D12 e D26 passam a ser contados no jogo; D06, D07, D14, D16 e D35 viram proporção de dois componentes, com a justificativa de por que o recurso não é contável no jogo registrada no indicador (5.9, item 3).
   - **Já universais ("cada", "todo"), viram proporção sem mudar de sentido (10):** D01, D02, D04, D05, D18, D28, D29, D31, D37, D38.
-  - **D17:** o denominador passa de erro a ponto de feedback (5.9, item 7).
+  - **D17:** a unidade passa de erro a ponto de feedback, e o valor é a média, por ponto, de mensagens que orientam a próxima ação ÷ mensagens do ponto (5.9, item 7).
   - **Hoje existenciais ("ao menos um"), mudam de sentido (14):** D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39. A exigência sobe de "existe um" para "fração do total".
   - **Fórmula nova (5):** D03 (média de três razões), D15 (ferramentas ÷ 4), D19 (média de funções ÷ 5), D30 (componentes ÷ 3), D40 (modalidades ÷ 3 × informa).
   - **D10:** o limite de 120 segundos por trecho passivo vira tempo ativo ÷ tempo total (decisão 5.3); tempo ativo é o tempo total menos a soma dos trechos passivos.
@@ -163,7 +163,7 @@ A escala de três degraus (tipo E) foi substituída por cálculo na decisão 5.9
 ### 4.3 Definições (`catalog/definicoes.yaml`)
 
 - Já existem como termo compartilhado: missão, minijogo, desafio, cenário jogável, caminho obrigatório, situação-problema, objetivo de aprendizagem, sessão de jogo.
-- Faltam como termo compartilhado: erro, transição, ponto de feedback, ponto de seleção, situação de troca, informação coletável, objeto interativo, resposta a erro, atividade, ponto de entrada de linguagem (D09).
+- Faltam como termo compartilhado: erro, transição, ponto de feedback, ponto de seleção, situação de troca, informação coletável, objeto interativo, resposta a erro, atividade, ponto de entrada de linguagem (D09), mensagem de feedback (D17).
 - Acrescentar `exemplos` e `contraexemplos` a cada termo que serve de unidade.
 - Acrescentar os termos do vocabulário (seção 7): diretriz, indicador, índice, cobertura, unidade, componente, sinal.
 
@@ -224,7 +224,7 @@ Termos herdados do mesmo modelo, trocados na decisão 5.9, item 5:
 
 ## 5. Decisões
 
-As decisões 5.1 a 5.5 foram tomadas com a orientadora em 2026-11-30; as demais, pelo autor, na mesma data. O texto usa o vocabulário da seção 7. O autor tem liberdade para divergir da proposta; as diferenças estão reunidas em 5.10.
+As decisões 5.1 a 5.5 foram tomadas com a orientadora em 2026-11-30; as demais, pelo autor, na mesma data, salvo onde o texto traz outra. O texto usa o vocabulário da seção 7. O autor tem liberdade para divergir da proposta; as diferenças estão reunidas em 5.10.
 
 ### 5.1 Definição operacional de cobertura
 
@@ -360,11 +360,21 @@ Quatro decisões tomadas depois de comparar o modelo com a literatura de indicad
    - Os nomes e a redação das 12 propriedades são conferidos no Quadro 1 do artigo antes de os campos serem criados.
    - O build valida que todo indicador tem a ficha completa, e `docs/catalogo.md` a imprime.
    - As 12 propriedades são escritas em cada arquivo `catalog/D*.yaml`, inclusive aquelas cuja resposta é a mesma para os 40 indicadores (por exemplo, periodicidade e desagregabilidade, pensadas para estatística social). Cada arquivo se lê sozinho, sem depender de outro. O custo é manter 40 cópias iguais desses textos; o build confere que as propriedades declaradas como comuns têm texto idêntico nos 40 arquivos.
-7. **D17 passa a contar pontos de feedback.** A diretriz fala de feedback construtivo para as ações do jogador, e o cálculo anterior só contava erros; no jogo sem erro possível, D17 saía 0 por causa do recorte do indicador, e não do jogo. O cálculo passa a pontos de feedback com mensagem que orienta a próxima ação ÷ pontos de feedback. Consequências:
+7. **D17 passa a contar pontos de feedback.** A diretriz fala de feedback construtivo para as ações do jogador, e o cálculo anterior só contava erros; no jogo sem erro possível, D17 saía 0 por causa do recorte do indicador, e não do jogo. A unidade passa a ser o ponto de feedback. Regra do numerador, decidida em 2026-12-01:
+   - **Mensagens examinadas:** todas as que o jogo exibe no ponto de feedback em resposta a ação do jogador, inclusive a de acerto. O catálogo já diz, na fundamentação de D17, que o feedback que só sinaliza acerto ou erro é reforço, e não mediação; um "Parabéns!" sozinho é esse caso.
+   - **Pontuação do ponto:** fração, e não tudo ou nada. Cada ponto vale mensagens que orientam a próxima ação ÷ mensagens do ponto.
+   - **Cálculo:** D17 = média, por ponto de feedback, de (mensagens que orientam a próxima ação ÷ mensagens do ponto). É a forma que a proposta já usa em D19 e D40.
+   - **"Orienta a próxima ação":** a mensagem diz o que fazer em seguida (uma ação, um conteúdo a rever, o próximo objetivo). Explicar por que a ação estava certa ou errada, sem dizer o que fazer, não conta em D17; isso é medido em D40.
+   - **Cobertura:** mensagens observadas ÷ mensagens existentes. O vídeo que só mostra o jogador acertando cobre parte das mensagens de cada ponto.
+
+   Exemplo com três pontos de feedback: perguntas (acerto "Correto!", que não orienta; erro "Releia a placa da entrada", que orienta) vale 0,5; quebra-cabeça (acerto e erro orientam) vale 1; coleta (só "Muito bem!") vale 0. D17 = (0,5 + 1 + 0) ÷ 3 = 0,5, apresentado como 50%. Pela regra "todas orientam" seria 33%; por "ao menos uma", 67%.
+
+   Consequências:
+   - A regra é mais exigente que o catálogo 0.4.0 e que a proposta, que só olhavam o erro: o jogo que orienta no erro e só elogia no acerto fica perto de 50%, e não em 100%.
    - Muda o cálculo da proposta (erros com orientação ÷ erros) e o enunciado do catálogo 0.4.0 ("toda ação incorreta do jogador recebe mensagem").
    - "Ponto de feedback", hoje definição local de D18, vira termo compartilhado (4.3). D17 e D18 passam a ter a mesma unidade: D17 mede se a mensagem orienta; D18, se ela varia conforme a ação ou o histórico.
    - A regra de D18 que exige duas ocorrências comparáveis no vídeo continua só de D18.
-   - A definir na reescrita de D17: o que faz um ponto de feedback contar no numerador quando ele tem mensagem de acerto e mensagem de erro.
+   - "Mensagem de feedback" entra nas definições (4.3), com a regra de quando duas exibições são a mesma mensagem.
 ### 5.10 Diferenças em relação à proposta
 
 Registro do que este documento decide de modo diferente dos slides, para a redação da dissertação. Não são pendências.
@@ -376,7 +386,7 @@ Registro do que este documento decide de modo diferente dos slides, para a reda�
 | D20 e D21 ("pode") | não baixam a média de quem não as tem | contam como as demais (5.4) |
 | Níveis A, AA e AAA | suspensos até a validação dos pesos | descartados em definitivo (5.9, item 4) |
 | Apresentação | número de 0 a 1 | percentual, com numerador e denominador (5.9, item 3) |
-| D17 | erros com mensagem que orienta ÷ erros | pontos de feedback com mensagem que orienta ÷ pontos de feedback (5.9, item 7) |
+| D17 | erros com mensagem que orienta ÷ erros | média, por ponto de feedback, de mensagens que orientam ÷ mensagens do ponto, contando também a mensagem de acerto (5.9, item 7) |
 
 ## 6. Ordem sugerida
 
