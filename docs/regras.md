@@ -23,7 +23,7 @@ aplicar as regras daqui.
 | Unidade | Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, ponto de feedback, objetivo de aprendizagem e os demais de `catalog/definicoes.yaml`. |
 | Componente | Item de uma lista fixa, definida no catálogo, que serve de denominador quando a diretriz trata de um recurso do jogo como um todo. |
 | Índice | Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo. |
-| Cobertura | Quanto do denominador as fontes mostraram. Acompanha todo indicador e todo índice. |
+| Cobertura | Quanto do denominador as fontes mostraram: itens observados ÷ itens existentes, de 0 a 1. Acompanha todo indicador e todo índice. |
 | Perfil | O resultado do jogo: os 12 índices de categoria, cada um com a sua cobertura. |
 | Aderência | O que a avaliação mede: quanto o jogo segue as diretrizes, expresso pelos indicadores e pelos índices. |
 | Sinal | O que o avaliador procura em uma fonte para decidir se uma unidade atende ou se um componente está presente (`evidencia.<fonte>.sinais`). |
@@ -119,6 +119,20 @@ total desconhecido".
 A falta de evidência reduz a cobertura e não reduz o valor. Há uma exceção, declarada: sem
 nenhum item observado não há o que dividir, e o indicador vale 0 (2.3). É por isso que o
 valor nunca é lido sem a cobertura.
+
+### 3.4 O termo na literatura
+
+A cobertura do vygolint não é a cobertura de Jannuzzi (2005). Lá, cobertura é uma das
+propriedades desejáveis de um indicador social e é territorial ou populacional: quanto da
+população ou do território o indicador representa. Aqui, cobertura é quanto do jogo as
+fontes mostraram. Os dois conceitos são análogos (que parte do universo a medida alcança),
+e não o mesmo: o de Jannuzzi qualifica o indicador; o do vygolint qualifica cada valor
+medido em uma avaliação, e muda de uma avaliação para outra conforme as fontes entregues.
+Na ficha do indicador (seção 6), a propriedade "cobertura" tem o sentido de Jannuzzi.
+
+Na construção de índices (Nardo et al., 2008), o lugar da cobertura é o tratamento do dado
+faltante: ela deixa visível, ao lado de cada número, quanto do valor se apoia em itens
+observados e onde entrou a imputação por zero (2.3).
 
 ## 4. Fontes e provas
 

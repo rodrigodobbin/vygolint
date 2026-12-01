@@ -19,7 +19,7 @@ Termos do método, com o mesmo texto de `docs/regras.md` (seção 1). Pertencem 
 | Unidade | Elemento contado do jogo que serve de denominador: missão, cenário jogável, desafio, ponto de feedback, objetivo de aprendizagem e os demais de `catalog/definicoes.yaml`. |
 | Componente | Item de uma lista fixa, definida no catálogo, que serve de denominador quando a diretriz trata de um recurso do jogo como um todo. |
 | Índice | Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo. |
-| Cobertura | Quanto do denominador as fontes mostraram. Acompanha todo indicador e todo índice. |
+| Cobertura | Quanto do denominador as fontes mostraram: itens observados ÷ itens existentes, de 0 a 1. Acompanha todo indicador e todo índice. |
 | Perfil | O resultado do jogo: os 12 índices de categoria, cada um com a sua cobertura. |
 | Aderência | O que a avaliação mede: quanto o jogo segue as diretrizes, expresso pelos indicadores e pelos índices. |
 | Sinal | O que o avaliador procura em uma fonte para decidir se uma unidade atende ou se um componente está presente (`evidencia.<fonte>.sinais`). |

@@ -462,7 +462,7 @@ O que o artigo fornece:
 - **Ressalvas ao indicador sintético.** O artigo discute os limites de resumir o "social" em um número. Sustenta a decisão de não ter índice geral do jogo.
 - **Propriedades desejáveis.** O artigo lista 12, entre elas relevância social, validade, confiabilidade, cobertura, sensibilidade, especificidade, transparência metodológica, comunicabilidade, factibilidade, periodicidade, desagregabilidade e comparabilidade. Formam a ficha de cada um dos 40 indicadores, no catálogo e na dissertação (5.9, item 6). Confiabilidade é o que a validação por kappa ou ICC mede. A lista exata e a redação de cada propriedade devem ser conferidas no Quadro 1 do artigo antes de citar.
 
-Ressalva: a "cobertura" de Jannuzzi é territorial ou populacional (quanto da população o indicador representa); a do vygolint é análoga (quanto do jogo as fontes mostraram), e não a mesma. O texto final deve dizer isso.
+Ressalva: a "cobertura" de Jannuzzi é territorial ou populacional (quanto da população o indicador representa); a do vygolint é análoga (quanto do jogo as fontes mostraram), e não a mesma. O texto final deve dizer isso. Registrado em `docs/regras.md`, seção 3.4, em 2026-12-01; a linha de cobertura do vocabulário de regras passou a trazer a fórmula.
 
 ### 8.2 Manual OCDE/JRC: construção de índice
 

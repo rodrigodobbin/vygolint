@@ -31,7 +31,7 @@ vocabulario:
   - termo: Índice
     texto: "Síntese de vários indicadores em um número. No vygolint, o índice da categoria: média aritmética dos indicadores da categoria. São 12. Não há índice geral do jogo."
   - termo: Cobertura
-    texto: "Quanto do denominador as fontes mostraram. Acompanha todo indicador e todo índice."
+    texto: "Quanto do denominador as fontes mostraram: itens observados ÷ itens existentes, de 0 a 1. Acompanha todo indicador e todo índice."
   - termo: Perfil
     texto: "O resultado do jogo: os 12 índices de categoria, cada um com a sua cobertura."
   - termo: Aderência
