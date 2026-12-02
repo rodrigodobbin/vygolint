@@ -1,3 +1,3 @@
-"""Validation and rendering of the vygolint conformance catalog."""
+"""Catalog, evaluation and report code of vygolint."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"

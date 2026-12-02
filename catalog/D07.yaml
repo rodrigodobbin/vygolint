@@ -4,36 +4,56 @@ diretriz: "O jogador deve trocar informações com outros jogadores por meio de 
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D07.1
-    nivel: AA
-    enunciado: "O jogo persiste mensagens ou registros deixados por um jogador e os exibe a outros jogadores em sessões posteriores"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: media
-      texto: "Mesma base de D06: socialização entre pares. A forma assíncrona exige apenas persistência de dados e um ponto de leitura no jogo, viável sem sessão multijogador simultânea."
-    evidencia:
-      codigo:
-        procedimento: "Procurar persistência de mensagens, comentários ou registros de jogador e o ponto onde outros jogadores os leem"
-        indicadores:
-          - "escrita de mensagem associada a jogador e contexto"
-          - "leitura de mensagens de outros jogadores em sessão distinta"
-      documentacao:
-        procedimento: "Verificar no GDD mecânicas de mural, bilhetes, diário compartilhado ou similar"
-        indicadores:
-          - "mecânica descrita com autor, local e leitor da mensagem"
-      video:
-        procedimento: "Observar se o jogador encontra registros deixados por outro jogador ou deixa um registro"
-        indicadores:
-          - "registro de outro jogador visível na sessão"
-    escala:
-      atendido: "Jogador deixa e lê mensagens de outros jogadores em sessões distintas"
-      parcial: "Jogador só lê registros de outros, sem poder deixar os seus, ou o inverso"
-      nao_atendido: "Não há troca assíncrona entre jogadores"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a mecânica de troca assíncrona (mural, bilhetes, diário compartilhado ou similar), com o autor, o local e o leitor da mensagem"
-      design: "Prever uma mecânica em que o jogador deixe mensagens ou registros e leia os deixados por outros jogadores em sessões posteriores"
-      codigo: "Gravar de forma persistente a mensagem do jogador, associada ao jogador e ao contexto em que foi deixada. Ler e exibir, em sessão distinta, as mensagens gravadas por outros jogadores"
-    depende_de: []
-    definicoes:
-      glossario: [documentacao_equivalente]
+indicador:
+  nome: "Comunicação assíncrona"
+  enunciado: "O jogo guarda mensagens ou registros deixados por um jogador e os exibe a outros jogadores em sessões posteriores, e o jogador tanto lê os de outros quanto deixa os seus"
+  forma: componentes
+  calculo: razao
+  componentes:
+    - chave: le
+      texto: "o jogador lê mensagens ou registros deixados por outros jogadores em sessão distinta daquela em que foram deixados"
+    - chave: deixa
+      texto: "o jogador deixa mensagens ou registros que o jogo guarda e exibe a outros jogadores em sessões posteriores"
+  justificativa_da_forma: "A troca assíncrona é um recurso do jogo inteiro: o mecanismo que guarda e exibe registros existe ou não existe, e não varia de uma missão para outra. Contado por missão, o valor seria sempre 0% ou 100%. Os dois componentes separam os dois sentidos da troca, ler e deixar, e o valor assume 0%, 50% ou 100%"
+  cobertura: "componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código ou a documentação permitem afirmar que está ausente"
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "mensagem ou registro": "conteúdo que um jogador produz ou deixa no jogo e que fica associado a ele (bilhete, comentário, recado em mural, entrada em diário compartilhado, construção ou marca deixada em um lugar); a pontuação exibida em placar não é mensagem nem registro"
+      "escopo": "este indicador mede só a troca que não exige os jogadores presentes ao mesmo tempo: a comunicação em tempo real é medida em D06, e o comentário ligado a um local ou objeto, em D14"
+  evidencia:
+    codigo:
+      procedimento: "Procurar onde o código grava mensagens, comentários ou registros de um jogador de modo que persistam depois da sessão (servidor, arquivo ou banco compartilhado) e onde lê e exibe os gravados por outros jogadores. O código decide os dois componentes, como presentes ou como ausentes"
+      sinais:
+        - "o código grava a mensagem ou o registro associado ao jogador e ao contexto em que foi deixado: o jogador deixa"
+        - "o código lê e exibe, em sessão distinta, mensagens ou registros gravados por outros jogadores: o jogador lê"
+        - "o que é gravado só volta para o próprio jogador (anotação pessoal, jogo salvo): nenhum dos dois componentes está presente"
+        - "não há gravação compartilhada entre jogadores: os dois componentes estão ausentes"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente se há mecânica de mural, bilhetes, diário compartilhado ou semelhante, e se ela descreve quem deixa a mensagem, onde ela fica e quem a lê. O documento que declara o jogo como de um só jogador, sem dados compartilhados, permite afirmar os dois componentes ausentes"
+      sinais:
+        - "o documento descreve a mecânica com autor, local e leitor da mensagem"
+        - "o documento diz se o jogador só lê, só deixa ou faz as duas coisas"
+    video:
+      procedimento: "Registrar, com o instante, cada momento em que o jogador encontra mensagem ou registro deixado por outro jogador e cada momento em que deixa o seu. O vídeo mostra componente presente; sozinho, não permite afirmar que um componente está ausente"
+      sinais:
+        - "mensagem ou registro de outro jogador visível na sessão gravada, com indicação de que vem de outro jogador"
+        - "o jogador gravado escreve ou deixa mensagem ou registro em lugar que o jogo apresenta como visível a outros"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a mecânica de troca assíncrona (mural, bilhetes, diário compartilhado ou semelhante), com o autor, o local e o leitor da mensagem"
+    design: "Prever uma mecânica em que o jogador deixe mensagens ou registros e leia os deixados por outros jogadores em sessões posteriores"
+    codigo: "Gravar de forma persistente a mensagem do jogador, associada ao jogador e ao contexto em que foi deixada. Ler e exibir, em sessão distinta, as mensagens gravadas por outros jogadores"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D07 de Carvalho (2020), da categoria Interação. A troca entre pares é constitutiva do sociointeracionismo, e a forma assíncrona é a que cabe ao jogo sem sessão multijogador simultânea; ela é também pré-requisito técnico de outras diretrizes sociais (D13, D15, D16, D35). O valor diz à equipe de desenvolvimento se o jogo guarda e mostra o que um jogador deixa para os outros, e em que sentido da troca falta o recurso."
+    validade: "A base é a de D06: a socialização entre pares é constitutiva do sociointeracionismo. Na forma assíncrona, um jogador encontra o que outro deixou antes, e a troca não depende de os dois estarem presentes ao mesmo tempo. O indicador operacionaliza «trocar informações por comunicação assíncrona» em dois componentes, um para cada sentido da troca: ler o que outros deixaram e deixar algo para outros. Ele mede o recurso que o jogo oferece; não mede se os jogadores o usam nem o que escrevem. A troca feita fora do jogo (caderno da turma, aplicativo externo) fica de fora."
+    confiabilidade: "Os dois componentes são verificáveis no código, e a divergência esperada é pequena. Dois avaliadores podem divergir em aceitar como registro um conteúdo que não é texto (construção, marca, placar) e, só com vídeo, em decidir se o registro exibido vem de outro jogador ou do próprio jogo. A definição local de «mensagem ou registro» trata do primeiro ponto. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador sem dados compartilhados, que sai com 0%: não existe «não se aplica» por falta de recurso. Trata do jogo inteiro, e não de cada missão."
+    sensibilidade: "O valor só assume 0%, 50% e 100%. Responde às duas mudanças que a diretriz pede (permitir ler o que outros deixaram; permitir deixar algo para outros) e a nenhuma mudança menor que essas."
+    especificidade: "O valor só muda quando um dos dois componentes muda. Não distingue o mural usado em todas as missões do mural disponível em uma só, nem o registro de texto do registro sem texto. Com valor 50%, o número não diz qual dos dois sentidos falta; o relatório mostra os componentes."
+    transparencia_metodologica: "Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: ler e deixar valem metade cada um; o recurso é avaliado no jogo inteiro, sem contagem por missão; o que só volta para o próprio jogador não conta; o vídeo sozinho não prova ausência."
+    comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes da comunicação assíncrona»: 0% é sem troca, 50% é o jogador que só lê ou só deixa, 100% é o jogador que lê e deixa."
+    factibilidade: "Com o código, o custo é baixo: basta procurar a gravação compartilhada e o ponto de leitura, e a ausência deles decide os dois componentes. Com o GDD, basta a descrição da mecânica. Com o vídeo, é preciso que a gravação mostre registros de outro jogador, o que exige jogo já usado por mais de uma pessoa, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

@@ -4,45 +4,57 @@ diretriz: "O jogo pode fornecer simulações de formas para resolver o problema"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: pode
 aplicabilidade: null
-criterios:
-  - id: D21.1
-    nivel: AA
-    enunciado: "Em ao menos um desafio existe uma simulação de uma forma de resolver o desafio que não substitui a ação do jogador, isto é, depois dela o desafio continua a ser resolvido pelas ações do jogador"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: media
-      texto: "Para Vigotski, na zona de desenvolvimento proximal o aprendiz realiza por imitação, ou em colaboração, o que ainda não realiza sozinho, e ver uma forma de resolução executada é o apoio que a imitação pressupõe. Se a simulação conclui o desafio pelo jogador, a imitação não ocorre e a atividade é substituída. A diretriz é opcional na redação de Carvalho (pode), por isso o nível nunca é A, e a essencialidade é média porque outras formas de mediação (D16 a D20 e D22) também apoiam a resolução. Viabilidade média: exige criar, por desafio, uma execução automática ou animada de ações, mais custosa que um texto de dica."
-    evidencia:
-      codigo:
-        procedimento: "Localizar modos de demonstração, repetições gravadas, tutoriais animados, personagens ou rotinas que executam as ações de um desafio (por exemplo, chamadas automáticas das mesmas funções que as ações do jogador executam). Verificar se o estado do desafio muda durante a execução, se ao fim é chamada a rotina que registra conclusão, pontuação ou progresso do desafio e se o jogador pode jogar o desafio depois. Regra de desempate: se as fontes divergirem sobre uma simulação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a simulação conta como sem código para essa simulação, e GDD que não a descreve conta como sem GDD para essa simulação; a ausência de simulação no vídeo não prova que o jogo não a oferece"
-        indicadores:
-          - "todas as simulações foram listadas, cada uma com o desafio em que ocorre e a forma de acionamento (mínimo 0 simulações)"
-          - "cada simulação listada executa ao menos uma ação sobre o estado do desafio, e não apenas texto, imagem estática ou demonstração dos controles"
-          - "ao menos uma simulação listada não chama, ao fim, a rotina que registra a conclusão, a pontuação ou o progresso do desafio, e o jogador pode jogar o desafio depois dela (indica o estado atendido); se todas as simulações listadas a chamam ou impedem jogar o desafio depois, indica o estado parcial"
-      documentacao:
-        procedimento: "Verificar no documento de design (GDD) ou documento equivalente a descrição de modo de demonstração, repetição gravada ou tutorial animado de um desafio: quando é acionado, qual forma de resolver é mostrada e o que acontece com o desafio depois. Regra de desempate: se as fontes divergirem sobre uma simulação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a simulação conta como sem código para essa simulação, e GDD que não a descreve conta como sem GDD para essa simulação; a ausência de simulação no vídeo não prova que o jogo não a oferece"
-        indicadores:
-          - "o GDD descreve, por desafio, a simulação, a forma de acionamento e a ação executada sobre o estado do desafio (mínimo 0 simulações)"
-          - "o GDD declara, para cada simulação descrita, se o jogo registra o desafio como concluído ao fim dela e se o jogador pode jogar o desafio depois"
-          - "ao menos uma simulação descrita não registra a conclusão e permite jogar o desafio depois (indica o estado atendido); se todas registram a conclusão ou impedem jogar o desafio depois, indica o estado parcial"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: a ausência de simulação no vídeo não prova que o jogo não a oferece. Registrar os momentos em que uma simulação é exibida e anotar se o estado do desafio muda durante ela, se pontuação, conclusão ou progresso do desafio mudam ao fim dela e se o jogador passa a controlar o desafio depois. Regra de desempate: se as fontes divergirem sobre uma simulação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a simulação conta como sem código para essa simulação, e GDD que não a descreve conta como sem GDD para essa simulação; a ausência de simulação no vídeo não prova que o jogo não a oferece"
-        indicadores:
-          - "cada simulação observada foi registrada com timestamp, forma de acionamento e ação executada sobre o estado do desafio (mínimo 0 simulações)"
-          - "ao fim de cada simulação registrada, foi anotado se conclusão, pontuação ou progresso do desafio mudam sem que o jogador tenha agido"
-          - "depois de cada simulação registrada, foi anotado se o jogador passa a controlar o desafio"
-    escala:
-      atendido: "Em ao menos um desafio existe uma simulação que não substitui a ação do jogador, nos termos do enunciado e das definições"
-      parcial: "Existe ao menos uma simulação, mas todas as simulações existentes substituem a ação do jogador, nos termos do enunciado e das definições"
-      nao_atendido: "Não existe simulação, nos termos do enunciado e das definições, em nenhum desafio"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada desafio com simulação, a simulação, a forma de acionamento e a ação executada sobre o estado do desafio. Registrar que, ao fim de ao menos uma simulação, o jogo não registra a conclusão do desafio e o jogador pode jogar o desafio depois"
-      design: "Definir, em ao menos um desafio, uma simulação em que o próprio jogo (personagem, animação ou repetição gravada) executa ao menos uma ação de uma forma de resolver o desafio, com a mudança no estado do desafio visível ao jogador. Definir que, ao fim dessa simulação, o jogo não registre conclusão, pontuação ou progresso do desafio e que o jogador possa jogar o desafio em seguida"
-      codigo: "Acrescentar, em ao menos um desafio, uma rotina de demonstração que execute, chamando as mesmas funções que as ações do jogador executam, ao menos uma ação de uma forma de resolver o desafio, com a mudança no estado do desafio visível ao jogador. Fazer essa rotina terminar sem chamar a rotina que registra conclusão, pontuação ou progresso do desafio. Devolver ao jogador o controle do desafio ao fim da rotina de demonstração"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "forma de resolver o desafio": "uma sequência de ações que leva do estado inicial ao objetivo do desafio"
-        "simulação": "a execução, pelo próprio jogo (personagem, animação ou repetição gravada), de ao menos uma ação de uma forma de resolver o desafio sobre o estado do desafio, com a mudança de estado visível ao jogador, acionada pelo jogador ou exibida pelo jogo antes ou durante o desafio; descrição por texto ou imagem estática, sem execução de ações, é pista (D20) e não é simulação, e a demonstração de como operar os controles, sem avançar o estado do desafio rumo ao objetivo, também não é simulação"
-        "simulação substitui a ação do jogador": "quando, ao fim dela, o jogo registra o desafio como concluído (concede conclusão, pontuação ou progresso do desafio) sem que o jogador tenha agido, ou o jogador não pode mais jogar o desafio depois dela"
+indicador:
+  nome: "Simulações"
+  enunciado: "Cada desafio tem uma simulação de uma forma de resolvê-lo que não substitui a ação do jogador, isto é, depois dela o desafio continua a ser resolvido pelas ações do jogador"
+  forma: unidades
+  calculo: razao
+  unidade: desafio
+  numerador: "desafios com ao menos uma simulação que não substitui a ação do jogador"
+  denominador: "desafios"
+  cobertura: "desafios observados ÷ desafios existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [desafio, missao, minijogo, documentacao_equivalente]
+    locais:
+      "forma de resolver o desafio": "uma sequência de ações que leva do estado inicial ao objetivo do desafio"
+      "simulação": "a execução, pelo próprio jogo (personagem, animação ou repetição gravada), de ao menos uma ação de uma forma de resolver o desafio sobre o estado do desafio, com a mudança de estado visível ao jogador, acionada pelo jogador ou exibida pelo jogo antes ou durante o desafio; a descrição por texto ou imagem estática, sem execução de ações, é pista (D20) e não é simulação, e a demonstração de como operar os controles, sem avançar o estado do desafio rumo ao objetivo, também não é simulação"
+      "simulação substitui a ação do jogador": "quando, ao fim dela, o jogo registra o desafio como concluído (concede conclusão, pontuação ou progresso do desafio) sem que o jogador tenha agido, ou o jogador não pode mais jogar o desafio depois dela"
+  evidencia:
+    codigo:
+      procedimento: "Percorrer cada missão e cada minijogo e localizar modos de demonstração, repetições gravadas, tutoriais animados, personagens ou rotinas que executam as ações do desafio (por exemplo, chamadas automáticas das mesmas funções que as ações do jogador executam). Para cada simulação, verificar se o estado do desafio muda durante a execução, se ao fim é chamada a rotina que registra conclusão, pontuação ou progresso do desafio e se o jogador pode jogar o desafio depois. Marcar cada desafio como tendo ou não simulação que não substitui a ação do jogador. O código mostra o total de desafios e decide também o desafio sem simulação"
+      sinais:
+        - "a simulação executa ao menos uma ação sobre o estado do desafio, e não apenas texto, imagem estática ou demonstração dos controles"
+        - "ao fim da simulação, o código não chama a rotina que registra conclusão, pontuação ou progresso do desafio, e o jogador pode jogar o desafio depois: não substitui a ação do jogador"
+        - "ao fim da simulação, o desafio é registrado como concluído, ou o jogador não pode mais jogá-lo: substitui a ação do jogador"
+        - "o desafio sem nenhuma rotina de demonstração no código conta como observado e sem simulação"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente, para cada missão e minijogo, a descrição de modo de demonstração, repetição gravada ou tutorial animado: quando é acionado, qual forma de resolver é mostrada e o que acontece com o desafio depois. Marcar cada desafio descrito como tendo ou não simulação que não substitui a ação do jogador. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos; o desafio que o documento descreve por inteiro, sem simulação, conta como observado e sem simulação"
+      sinais:
+        - "o documento descreve a simulação, a forma de acionamento e a ação executada sobre o estado do desafio"
+        - "o documento diz se o jogo registra o desafio como concluído ao fim da simulação e se o jogador pode jogá-lo depois"
+        - "a simulação citada sem dizer o que acontece com o desafio depois dela conta como existente e não observada"
+    video:
+      procedimento: "Registrar, com o instante, cada momento em que uma simulação é exibida, em que missão ou minijogo ocorre, se o estado do desafio muda durante ela, se pontuação, conclusão ou progresso do desafio mudam ao fim dela e se o jogador passa a controlar o desafio depois. O vídeo mostra a simulação que foi exibida; sozinho, não permite afirmar que um desafio não tem simulação, e o desafio gravado sem simulação exibida conta como não observado"
+      sinais:
+        - "o jogo executa ao menos uma ação sobre o estado do desafio, com a mudança visível"
+        - "ao fim da simulação, conclusão, pontuação e progresso do desafio não mudam sem ação do jogador, e ele passa a controlar o desafio"
+        - "ao fim da simulação, o desafio aparece concluído sem que o jogador tenha agido: substitui a ação do jogador"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada desafio, a simulação, a forma de acionamento e a ação executada sobre o estado do desafio. Registrar que, ao fim da simulação, o jogo não registra a conclusão do desafio e o jogador pode jogá-lo depois"
+    design: "Definir, em cada desafio sem simulação, uma simulação em que o próprio jogo (personagem, animação ou repetição gravada) executa ao menos uma ação de uma forma de resolver o desafio, com a mudança no estado do desafio visível ao jogador. Definir que, ao fim dessa simulação, o jogo não registre conclusão, pontuação ou progresso do desafio e que o jogador possa jogar o desafio em seguida"
+    codigo: "Acrescentar, em cada desafio sem simulação, uma rotina de demonstração que execute, chamando as mesmas funções que as ações do jogador executam, ao menos uma ação de uma forma de resolver o desafio, com a mudança no estado do desafio visível ao jogador. Fazer essa rotina terminar sem chamar a rotina que registra conclusão, pontuação ou progresso do desafio. Devolver ao jogador o controle do desafio ao fim da rotina de demonstração"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D21 de Carvalho (2020), da categoria Mediação. Mostrar uma forma de resolver é o apoio que permite ao jogador imitar o que ainda não faz sozinho. A diretriz tem a redação «pode»; no vygolint ela é medida como as demais, e o jogo sem simulações tem valor 0. O valor diz à equipe de desenvolvimento em quais desafios falta demonstração ou a demonstração joga no lugar do jogador."
+    validade: "Para Vigotski, na zona de desenvolvimento proximal o aprendiz realiza por imitação, ou em colaboração, o que ainda não realiza sozinho, e ver uma forma de resolução executada é o apoio que a imitação pressupõe. Se a simulação conclui o desafio pelo jogador, a imitação não ocorre e a atividade é substituída. O indicador operacionaliza «fornecer simulações» como o desafio que tem ao menos uma execução, pelo jogo, de ação de uma forma de resolver, depois da qual o desafio continua com o jogador. Ele mede a existência da simulação; não mede se ela é clara, se mostra a melhor forma de resolver nem se o jogador a imita. Outras formas de mediação (D16 a D20 e D22) ficam fora deste indicador."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios; em separar a simulação da demonstração de controles e da pista por texto ou imagem (D20); e, só com vídeo, em decidir se o progresso do desafio mudou ao fim da simulação. As definições de simulação e de substituição da ação do jogador tratam dos dois últimos. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: sempre há ao menos um desafio. Alcança a demonstração executada pelo próprio jogo; a demonstração feita pelo professor ou por outro jogador e o vídeo externo ao jogo ficam de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada desafio que ganha uma simulação que não substitui o jogador sobe o valor em 1 ÷ número de desafios. Fazer uma simulação existente deixar de concluir o desafio tem o mesmo efeito."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Não distingue a simulação de uma ação da simulação da resolução inteira, nem o tutorial do início do jogo da demonstração disponível durante o desafio. Pede simulação em todo desafio, o que nem sempre é desejável em desafios que repetem a mesma mecânica; por isso o valor deve ser lido com a lista de desafios. Muda, sem que as simulações tenham mudado, quando o jogo é dividido em mais ou em menos missões."
+    transparencia_metodologica: "A fórmula e as definições de simulação, de forma de resolver e de substituição da ação do jogador estão neste arquivo. Escolhas declaradas: a diretriz «pode» é calculada como as demais; o desafio conta por inteiro ou não conta; a simulação que conclui o desafio pelo jogador não conta; a demonstração de controles não conta; o vídeo sozinho não prova que um desafio não tem simulação."
+    comunicabilidade: "Lê-se como «de cada 100 desafios do jogo, tantos mostram ao jogador uma forma de resolver e depois devolvem o desafio a ele». O relatório lista os desafios com simulação, os sem simulação e os em que a simulação joga pelo jogador."
+    factibilidade: "Com o código, o custo é médio: é preciso localizar as rotinas de demonstração e seguir cada uma até o registro de conclusão. Com o GDD, depende de o documento descrever o que ocorre depois da simulação. Com o vídeo, só se vê a simulação que foi exibida na gravação, e a cobertura tende a ser baixa."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

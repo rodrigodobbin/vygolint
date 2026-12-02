@@ -4,40 +4,56 @@ diretriz: "O jogador deve conseguir inserir comentários no jogo que ficarão di
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D14.1
-    nivel: AA
-    enunciado: "O jogador escreve um comentário associado a um local ou objeto do jogo e o jogo o exibe a outro jogador, em sessão posterior, quando este alcança esse local ou objeto"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: media
-      texto: "Em Vigotski, os signos produzidos por uma pessoa mediam a atividade de outras, e um comentário deixado num local do jogo funciona como mediação entre jogadores que nem precisam estar presentes juntos. A essencialidade é média porque a interação entre jogadores também ocorre em tempo real (D06) e por trocas assíncronas sem local associado (D07). Exige persistência de dados fora da sessão, associação ao local ou objeto e distinção entre perfis; viabilidade média."
-    evidencia:
-      codigo:
-        procedimento: "Localizar a escrita e a leitura de comentários e verificar onde são guardados e como são exibidos"
-        indicadores:
-          - "existe campo de entrada que grava o texto digitado junto com um identificador de local ou objeto e o identificador do autor"
-          - "o comentário é guardado fora do estado da sessão (arquivo, banco de dados ou servidor) e sobrevive ao fim dela"
-          - "ao jogador alcançar o local ou objeto, o jogo lê e exibe comentários de autores com perfil diferente do jogador atual"
-          - "se a leitura não filtra por local ou objeto e exibe os comentários numa lista geral, anotar (indica o estado parcial)"
-      documentacao: null
-      video:
-        procedimento: "O vídeo só confirma a evidência de código: a ausência do comentário no vídeo não prova que o jogo não o persiste. Exigir duas gravações: uma em que um jogador escreve o comentário em um local ou objeto e outra, de sessão posterior e com perfil diferente, em que o outro jogador alcança o mesmo local ou objeto"
-        indicadores:
-          - "na primeira gravação, o jogador digita um comentário e o associa a um local ou objeto"
-          - "na segunda gravação, de sessão posterior e com perfil diferente, o jogador alcança o mesmo local ou objeto e o comentário é exibido"
-          - "se, na segunda gravação, o comentário de outro jogador aparece numa lista geral, sem o jogador ter alcançado local ou objeto associado, anotar (indica o estado parcial)"
-    escala:
-      atendido: "Comentário escrito por um jogador, associado a um local ou objeto, é exibido a outro jogador em sessão posterior, quando este alcança esse local ou objeto"
-      parcial: "Comentário escrito por um jogador é exibido a outros jogadores em sessão posterior, mas não está associado a local ou objeto do jogo (por exemplo, aparece numa lista geral)"
-      nao_atendido: "Nenhum comentário escrito por um jogador é exibido a outros jogadores em sessão posterior"
-    recomendacao:
-      documentacao: null
-      design: "Prever que o jogador escreva comentários associados a um local ou objeto do jogo. Definir que o jogo exiba esses comentários a outro jogador, em sessão posterior, quando este alcança esse local ou objeto"
-      codigo: "Acrescentar um campo de entrada de texto associado ao local ou objeto. Gravar o texto digitado junto com o identificador do local ou objeto e o identificador do autor. Guardar o comentário fora do estado da sessão (arquivo, banco de dados ou servidor). Ler e exibir, quando o jogador alcança o local ou objeto, os comentários associados a ele cujo autor tem perfil diferente do jogador atual"
-    depende_de: []
-    definicoes:
-      locais:
-        "comentário": "um texto digitado pelo jogador"
-        "outro jogador": "um jogador com perfil ou conta diferente do autor"
-        "sessão posterior": "uma sessão iniciada depois do término da sessão em que o comentário foi escrito"
+indicador:
+  nome: "Comentários para outros"
+  enunciado: "O jogador escreve um comentário associado a um local ou objeto do jogo, e o jogo o exibe a outro jogador, em sessão posterior, quando este alcança esse local ou objeto"
+  forma: componentes
+  calculo: razao
+  componentes:
+    - chave: exibido_a_outro
+      texto: "o comentário escrito por um jogador é guardado pelo jogo e exibido a outro jogador em sessão posterior"
+    - chave: ligado_a_local
+      texto: "o comentário está associado a um local ou objeto do jogo e é exibido quando o outro jogador alcança esse local ou objeto, e não em lista geral"
+  justificativa_da_forma: "O recurso de comentários é do jogo inteiro: existe ou não existe, e não varia de uma missão para outra. Contado por missão, o valor seria sempre 0% ou 100%. Os dois componentes separam o que a diretriz pede (o comentário ficar disponível para outros jogadores) do que faz dele mediação situada (estar no lugar a que se refere), e o valor assume 0%, 50% ou 100%"
+  cobertura: "componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código permite afirmar que está ausente"
+  definicoes:
+    glossario: [missao]
+    locais:
+      "comentário": "um texto digitado pelo jogador"
+      "outro jogador": "um jogador com perfil ou conta diferente do autor"
+      "sessão posterior": "uma sessão iniciada depois do término da sessão em que o comentário foi escrito"
+      "escopo": "este indicador mede o comentário que fica no jogo para outros jogadores: a troca de mensagens e registros entre jogadores, com ou sem local associado, é medida em D07"
+  evidencia:
+    codigo:
+      procedimento: "Localizar a escrita e a leitura de comentários: o campo em que o jogador digita, onde o texto é guardado e em que condição é exibido. O código decide os dois componentes, como presentes ou como ausentes"
+      sinais:
+        - "existe campo de entrada que grava o texto digitado com o identificador do autor, e o comentário é guardado fora do estado da sessão (arquivo, banco de dados ou servidor)"
+        - "o jogo lê e exibe comentários de autores com perfil diferente do jogador atual: o primeiro componente está presente"
+        - "o comentário é gravado com identificador de local ou objeto, e a leitura ocorre quando o jogador alcança esse local ou objeto: o segundo componente está presente"
+        - "a leitura não filtra por local ou objeto e exibe os comentários em lista geral: o primeiro componente está presente e o segundo, ausente"
+        - "não há escrita de comentário, ou o comentário não sobrevive ao fim da sessão: os dois componentes estão ausentes"
+    documentacao: null
+    video:
+      procedimento: "Usar duas gravações: uma em que um jogador escreve o comentário e outra, de sessão posterior e com perfil diferente, em que outro jogador o vê. Registrar, com o instante, onde o comentário é escrito e onde e quando é exibido. O vídeo mostra componente presente; sozinho, não permite afirmar que um componente está ausente"
+      sinais:
+        - "na primeira gravação, o jogador digita um comentário"
+        - "na segunda gravação, de sessão posterior e com perfil diferente, o comentário é exibido: o primeiro componente está presente"
+        - "na segunda gravação, o comentário aparece quando o jogador alcança o local ou objeto em que foi escrito: o segundo componente está presente"
+  recomendacao:
+    documentacao: null
+    design: "Prever que o jogador escreva comentários associados a um local ou objeto do jogo. Definir que o jogo exiba esses comentários a outro jogador, em sessão posterior, quando este alcança esse local ou objeto"
+    codigo: "Acrescentar um campo de entrada de texto associado ao local ou objeto. Gravar o texto digitado com o identificador do local ou objeto e o identificador do autor. Guardar o comentário fora do estado da sessão (arquivo, banco de dados ou servidor). Ler e exibir, quando o jogador alcança o local ou objeto, os comentários associados a ele cujo autor tem perfil diferente do jogador atual"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D14 de Carvalho (2020), da categoria Interação. O comentário deixado no jogo é uma forma de um jogador ajudar outro sem que os dois estejam presentes juntos. O valor diz à equipe de desenvolvimento se o jogo guarda comentários para outros jogadores e se os mostra no lugar a que se referem."
+    validade: "Em Vigotski, os signos produzidos por uma pessoa mediam a atividade de outras, e um comentário deixado num local do jogo funciona como mediação entre jogadores que nem precisam estar presentes juntos. A interação entre jogadores também ocorre em tempo real (D06) e por trocas assíncronas (D07). O indicador operacionaliza a diretriz em dois componentes: o comentário de um jogador ser exibido a outro e o comentário estar ligado a um local ou objeto. O primeiro é o que a diretriz pede; o segundo vem da leitura de que o comentário medeia quando aparece junto daquilo que comenta. Ele mede o recurso que o jogo oferece; não mede se os jogadores comentam nem o que escrevem."
+    confiabilidade: "Os dois componentes são verificáveis no código, e a divergência esperada é pequena. Dois avaliadores podem divergir em decidir se um comentário preso a uma missão ou a uma fase inteira, e não a um ponto dela, está ligado a um local, e, só com vídeo, em decidir se o texto exibido veio de outro jogador ou do próprio jogo. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao que não guarda nada entre sessões nem tem perfis de jogador, que sai com 0%: não existe «não se aplica» por falta de recurso. Trata do jogo inteiro, e não de cada missão."
+    sensibilidade: "O valor só assume 0%, 50% e 100%. Responde às duas mudanças que a diretriz pede (guardar comentários e exibi-los a outros jogadores; ligá-los a um local ou objeto) e a nenhuma mudança menor que essas."
+    especificidade: "O valor só muda quando um dos dois componentes muda. Não distingue o jogo em que se comenta em qualquer lugar do jogo em que só um objeto aceita comentário, nem diz se há moderação do que é escrito."
+    transparencia_metodologica: "Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: o comentário exibido em lista geral, sem local associado, vale metade; o comentário é texto digitado, e não frase pronta; a exibição conta só em sessão posterior e para jogador de outro perfil; a documentação não é fonte deste indicador; o vídeo sozinho não prova ausência."
+    comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes dos comentários para outros jogadores»: 0% é sem comentários, 50% é comentário exibido em lista geral, 100% é comentário exibido no local ou objeto a que se refere."
+    factibilidade: "Com o código, o custo é baixo: basta procurar onde o texto do jogador é gravado e lido, e a ausência de persistência decide os dois componentes. Com o vídeo, o custo é alto: são precisas duas gravações, de sessões e perfis diferentes, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

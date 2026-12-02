@@ -4,39 +4,52 @@ diretriz: "O jogo pode fornecer pista para o jogador resolver problemas"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: pode
 aplicabilidade: null
-criterios:
-  - id: D20.1
-    nivel: AA
-    enunciado: "Em ao menos um desafio existe um mecanismo de ajuda que fornece pista, isto é, informação sobre como resolver o desafio que não entrega a solução completa"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: alta
-      texto: "Na zona de desenvolvimento proximal o jogador resolve com ajuda o que ainda não resolve sozinho, e a ajuda cumpre esse papel quando indica um caminho sem realizar a tarefa por ele; uma pista que entrega a resposta substitui a atividade do jogador. A diretriz é opcional na redação de Carvalho (pode), por isso o nível nunca é A, e a essencialidade é média porque outras formas de mediação (D16, D17, D18, D21 e D22) também aproximam o jogador da solução. Botão de dica com um texto por desafio é recurso de baixo custo; viabilidade alta."
-    evidencia:
-      codigo:
-        procedimento: "Localizar, em cada desafio, botões ou comandos de dica, personagens ou objetos de ajuda e disparos automáticos por contagem de tentativas ou por tempo (contadores de tentativas, temporizadores de inatividade). Para cada mecanismo, ler o conteúdo da informação exibida (texto, imagem, destaque, execução de ações) e verificar se, depois dela, concluir o desafio exige decisão do jogador ou se a informação é a resposta final ou executa a solução (por exemplo, exibe o valor guardado como gabarito, destaca a única opção restante ou aciona as ações finais). Regra de desempate: se o código e o vídeo divergirem sobre um mecanismo, vale o código; o vídeo comprova um mecanismo observado, mas a ausência de mecanismo no vídeo não prova que o jogo não o oferece"
-        indicadores:
-          - "todos os mecanismos de ajuda foram listados, cada um com o desafio em que ocorre, a forma de acionamento (jogador ou disparo automático) e o critério do disparo, se houver (mínimo 0 mecanismos)"
-          - "a informação exibida por cada mecanismo foi registrada e classificada como pista (concluir o desafio ainda exige decisão do jogador) ou como entrega da solução completa"
-          - "ao menos um mecanismo listado é pista, nos termos da definição (indica o estado atendido); se todos os mecanismos listados entregam a solução completa, indica o estado parcial"
-      documentacao: null
-      video:
-        procedimento: "O vídeo só confirma a evidência de código. Observar, em cada desafio gravado, os momentos em que o jogador aciona um mecanismo de ajuda ou o jogo o dispara e o que ocorre depois: se o desafio segue em curso e o jogador ainda precisa decidir, ou se o jogo exibe a resposta final ou executa a solução. Regra de desempate: se o código e o vídeo divergirem sobre um mecanismo, vale o código; o vídeo comprova um mecanismo observado, mas a ausência de mecanismo no vídeo não prova que o jogo não o oferece"
-        indicadores:
-          - "cada mecanismo de ajuda observado foi registrado com timestamp, forma de acionamento e informação exibida (mínimo 0 mecanismos)"
-          - "para cada mecanismo registrado, foi anotado se o desafio segue em curso e o jogador ainda precisa decidir (pista) ou se o jogo exibe a resposta final ou executa a solução (entrega da solução completa)"
-    escala:
-      atendido: "Em ao menos um desafio existe um mecanismo de ajuda cuja informação é pista, nos termos do enunciado e das definições"
-      parcial: "Existe ao menos um mecanismo de ajuda, mas todos os mecanismos de ajuda existentes entregam a solução completa, nos termos do enunciado e das definições"
-      nao_atendido: "Não existe mecanismo de ajuda, nos termos do enunciado e das definições, em nenhum desafio"
-    recomendacao:
-      documentacao: null
-      design: "Definir, em ao menos um desafio, um mecanismo de ajuda (botão ou comando de dica, personagem ou objeto que só oferece ajuda, ou disparo automático por número de tentativas ou por tempo sem progresso) que exiba informação sobre como resolver o desafio. Definir essa informação de modo que, depois de exibida, concluir o desafio ainda exija decisão do jogador, sem exibir a resposta final, reduzir as opções a uma só nem executar a solução"
-      codigo: "Acrescentar, em ao menos um desafio, um botão ou comando de dica, ou um disparo automático por contador de tentativas ou por temporizador de inatividade, que exiba informação sobre como resolver o desafio. Limitar a informação exibida por esse mecanismo de modo que concluir o desafio ainda exija decisão do jogador, sem exibir o valor guardado como gabarito, destacar a única opção restante nem acionar as ações finais"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio]
-      locais:
-        "mecanismo de ajuda": "uma ação explícita do jogador dedicada a obter ajuda (botão ou comando de dica, interação com personagem ou objeto que só oferece ajuda) ou um disparo automático do jogo por critério acumulado (número de tentativas ou tempo sem progresso no desafio) que exibe ao jogador, durante um desafio em curso, informação sobre como resolvê-lo; mensagem exibida em reação a uma única ação incorreta é feedback (D17) e ajuda de outro jogador é tratada em D16, e nenhuma das duas é mecanismo de ajuda"
-        "solução completa": "a resposta final do desafio ou a sequência inteira de ações que o conclui; a informação de um mecanismo entrega a solução completa quando, depois de exibida, concluir o desafio só exige reproduzi-la, sem nenhuma decisão do jogador (inclui reduzir as opções a uma só e inclui o jogo executar a solução)"
-        "pista": "a informação de um mecanismo de ajuda que não entrega a solução completa"
+indicador:
+  nome: "Pistas"
+  enunciado: "Cada desafio tem um mecanismo de ajuda que fornece pista, isto é, informação sobre como resolver o desafio que não entrega a solução completa"
+  forma: unidades
+  calculo: razao
+  unidade: desafio
+  numerador: "desafios com ao menos um mecanismo de ajuda que fornece pista"
+  denominador: "desafios"
+  cobertura: "desafios observados ÷ desafios existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [desafio, missao, minijogo]
+    locais:
+      "mecanismo de ajuda": "uma ação explícita do jogador dedicada a obter ajuda (botão ou comando de dica, interação com personagem ou objeto que só oferece ajuda) ou um disparo automático do jogo por condição acumulada (número de tentativas ou tempo sem progresso no desafio) que exibe ao jogador, durante um desafio em curso, informação sobre como resolvê-lo; a mensagem exibida em reação a uma única ação incorreta é feedback (D17) e a ajuda de outro jogador é medida em D16, e nenhuma das duas é mecanismo de ajuda"
+      "solução completa": "a resposta final do desafio ou a sequência inteira de ações que o conclui; a informação de um mecanismo entrega a solução completa quando, depois de exibida, concluir o desafio só exige reproduzi-la, sem nenhuma decisão do jogador (inclui reduzir as opções a uma só e inclui o jogo executar a solução)"
+      "pista": "a informação de um mecanismo de ajuda que não entrega a solução completa"
+  evidencia:
+    codigo:
+      procedimento: "Percorrer cada missão e cada minijogo e localizar botões ou comandos de dica, personagens ou objetos de ajuda e disparos automáticos por contagem de tentativas ou por tempo (contadores de tentativas, temporizadores de inatividade). Para cada mecanismo, ler a informação exibida (texto, imagem, destaque, execução de ações) e verificar se, depois dela, concluir o desafio ainda exige decisão do jogador, ou se a informação é a resposta final ou executa a solução (por exemplo, exibe o valor guardado como gabarito, destaca a única opção restante ou aciona as ações finais). Marcar cada desafio como tendo ou não mecanismo que fornece pista. O código mostra o total de desafios e decide também o desafio sem mecanismo de ajuda"
+      sinais:
+        - "o desafio tem mecanismo de ajuda, acionado pelo jogador ou disparado pelo jogo por tentativas ou por tempo"
+        - "depois da informação exibida, concluir o desafio ainda exige decisão do jogador: é pista"
+        - "a informação exibida é a resposta final, reduz as opções a uma só ou executa a solução: não é pista"
+        - "o desafio sem nenhum mecanismo de ajuda no código conta como observado e sem pista"
+    documentacao: null
+    video:
+      procedimento: "Registrar, com o instante, em cada missão ou minijogo gravado, os momentos em que o jogador aciona um mecanismo de ajuda ou o jogo o dispara, a informação exibida e o que ocorre depois: se o desafio segue em curso e o jogador ainda precisa decidir, ou se o jogo exibe a resposta final ou executa a solução. O vídeo mostra o mecanismo que foi acionado; sozinho, não permite afirmar que um desafio não tem mecanismo de ajuda, e o desafio gravado sem ajuda acionada conta como não observado"
+      sinais:
+        - "o mecanismo de ajuda aparece acionado, e a informação exibida é legível ou audível no trecho citado"
+        - "depois da informação, o desafio segue em curso e o jogador ainda decide o que fazer: é pista"
+        - "depois da informação, o jogo exibe a resposta final ou executa a solução: não é pista"
+  recomendacao:
+    documentacao: null
+    design: "Definir, em cada desafio sem pista, um mecanismo de ajuda (botão ou comando de dica, personagem ou objeto que só oferece ajuda, ou disparo automático por número de tentativas ou por tempo sem progresso) que exiba informação sobre como resolver o desafio. Definir essa informação de modo que, depois de exibida, concluir o desafio ainda exija decisão do jogador, sem exibir a resposta final, reduzir as opções a uma só nem executar a solução"
+    codigo: "Acrescentar, em cada desafio sem pista, um botão ou comando de dica, ou um disparo automático por contador de tentativas ou por temporizador de inatividade, que exiba informação sobre como resolver o desafio. Limitar a informação exibida por esse mecanismo de modo que concluir o desafio ainda exija decisão do jogador, sem exibir o valor guardado como gabarito, destacar a única opção restante nem acionar as ações finais"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D20 de Carvalho (2020), da categoria Mediação. A pista é a forma mais direta de o jogo ajudar sem resolver pelo jogador. A diretriz tem a redação «pode»; no vygolint ela é medida como as demais, e o jogo sem pistas tem valor 0. O valor diz à equipe de desenvolvimento em quais desafios o jogador fica sem ajuda ou recebe a resposta pronta."
+    validade: "Na zona de desenvolvimento proximal o jogador resolve com ajuda o que ainda não resolve sozinho, e a ajuda cumpre esse papel quando indica um caminho sem realizar a tarefa por ele; uma pista que entrega a resposta substitui a atividade do jogador. O indicador operacionaliza «fornecer pista» como o desafio que tem mecanismo de ajuda cuja informação deixa uma decisão ao jogador. Ele mede a existência da pista; não mede se a pista é boa, se é graduada, nem se o jogador a usa. Outras formas de mediação (D16, D17, D18, D21 e D22) também aproximam o jogador da solução e ficam fora deste indicador."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios; em separar o mecanismo de ajuda do feedback a uma ação incorreta (D17); e em decidir se, depois da informação, ainda resta decisão ao jogador. As definições de mecanismo de ajuda, pista e solução completa tratam dos dois últimos. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: sempre há ao menos um desafio. Alcança a ajuda dada pelo próprio jogo durante o desafio; a ajuda de outro jogador (D16), do professor (D22) e a que está fora do jogo ficam de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada desafio que ganha uma pista sobe o valor em 1 ÷ número de desafios. Trocar a ajuda que entrega a solução por uma pista tem o mesmo efeito."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Não distingue o desafio com uma pista do desafio com várias pistas graduadas, nem a pista útil da pista vaga. Muda, sem que as pistas tenham mudado, quando o jogo é dividido em mais ou em menos missões; por isso a comparação entre versões deve olhar o numerador e o denominador."
+    transparencia_metodologica: "A fórmula e as definições de mecanismo de ajuda, pista e solução completa estão neste arquivo. Escolhas declaradas: a diretriz «pode» é calculada como as demais; o desafio conta por inteiro ou não conta; a ajuda que entrega a solução completa não conta; basta um mecanismo com pista por desafio; o vídeo sozinho não prova que um desafio não tem pista."
+    comunicabilidade: "Lê-se como «de cada 100 desafios do jogo, tantos oferecem ao jogador uma pista que não entrega a resposta». O relatório lista os desafios com pista, os sem ajuda e os em que a ajuda entrega a solução."
+    factibilidade: "Com o código, o custo é baixo a médio: botões de dica e contadores de tentativas são localizáveis, e a ausência deles decide o desafio. O GDD não é fonte deste indicador. Com o vídeo, só se vê a ajuda que o jogador gravado acionou, e a cobertura tende a ser baixa."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

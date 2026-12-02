@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Se você usar o vygolint, cite-o como abaixo."
-title: "vygolint: avaliação de conformidade de jogos educacionais digitais com critérios sociointeracionistas"
+title: "vygolint: indicadores de aderência de jogos educacionais digitais a diretrizes sociointeracionistas"
 type: software
 authors:
   - family-names: Fellows
     given-names: Rodrigo Dobbin
-version: 0.4.0
-date-released: "2026-11-10"
+version: 0.5.0
+date-released: "2026-12-02"
 repository-code: "https://github.com/rodrigodobbin/vygolint"
 url: "https://github.com/rodrigodobbin/vygolint"
 license:
@@ -16,13 +16,15 @@ keywords:
   - jogos educacionais
   - sociointeracionismo
   - Vigotski
-  - conformidade
+  - indicadores
+  - aderência
   - avaliação
 abstract: >-
-  Catálogo de 43 critérios testáveis, com níveis A, AA e AAA, e plugin para
-  agentes de código que avalia um jogo educacional digital a partir do código,
-  da documentação e de vídeos de gameplay e gera o relatório de conformidade.
-  Os critérios derivam das 40 diretrizes de Carvalho (2020).
+  Catálogo de 40 indicadores, um para cada uma das 40 diretrizes de Carvalho
+  (2020), e plugin para agentes de código que avalia um jogo educacional digital
+  a partir do código, da documentação e de vídeos de gameplay. Cada indicador
+  tem valor e cobertura; o relatório de aderência traz o perfil de 12 índices,
+  um por categoria.
 references:
   - type: thesis
     authors:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the skeletons of avaliacao.yaml (header and one entry per catalog criterion) and inventario.md into the output folder."""
+"""Write the skeletons of avaliacao.yaml (header and one entry per catalog indicator) and inventario.md into the output folder."""
 
 import argparse
 import datetime
@@ -9,10 +9,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from vygolint_catalog import __version__  # noqa: E402
-from vygolint_catalog.catalog import load_catalog  # noqa: E402
+from vygolint_catalog.avaliacao import FONTES, PLACEHOLDER  # noqa: E402
+from vygolint_catalog.esqueleto import render_esqueleto, render_inventario  # noqa: E402
+from vygolint_catalog.indicadores import load_indicadores  # noqa: E402
 from vygolint_catalog.lint import arquivos_do_escopo  # noqa: E402
-from vygolint_catalog.report import FONTES  # noqa: E402
-from vygolint_catalog.scaffold import PLACEHOLDER, render_inventario, render_scaffold  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -64,7 +64,7 @@ def main(argv=None):
     if faltam:
         parser.error(f"informe --artefato fonte=caminho ou --externa fonte=texto para: {', '.join(faltam)}")
 
-    catalog, errors = load_catalog(args.catalog)
+    catalog, errors = load_indicadores(args.catalog)
     if errors:
         for e in errors:
             print(e, file=sys.stderr)
@@ -82,20 +82,22 @@ def main(argv=None):
         arquivos[fonte] = [rotulo for _, rotulo in achados]
         for caminho in ausentes:
             print(f"aviso: artefato de {fonte} não encontrado: {caminho}", file=sys.stderr)
-    texto = render_scaffold(
+    texto = render_esqueleto(
         catalog, args.jogo, args.sala_de_aula, fontes, artefatos, avaliador, data, externas=externas, arquivos=arquivos,
     )
+    texto_inventario = render_inventario(catalog, args.jogo, fontes, artefatos, externas=externas, arquivos=arquivos)
+    contagem = f"{len(catalog['diretrizes'])} indicadores"
     out.mkdir(parents=True, exist_ok=True)
     alvo.write_text(texto, encoding="utf-8")
     inventario = out / "inventario.md"
     if inventario.exists() and not args.force:
         nota = f"{inventario} já existia e foi mantido"
     else:
-        inventario.write_text(render_inventario(args.jogo, fontes, artefatos, externas=externas, arquivos=arquivos), encoding="utf-8")
+        inventario.write_text(texto_inventario, encoding="utf-8")
         nota = f"{inventario} com uma linha por arquivo do escopo"
     no_escopo = sum(len(v) for v in arquivos.values())
     print(
-        f"OK: {alvo} com {len(catalog['criterios'])} critérios e {no_escopo} arquivo(s) de vídeo e documentação "
+        f"OK: {alvo} com {contagem} e {no_escopo} arquivo(s) de vídeo e documentação "
         f"no escopo; {nota}. Preencha os dois e rode vygolint_report.py"
     )
     return 0

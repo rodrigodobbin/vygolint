@@ -3,11 +3,11 @@ Copyright 2026 Rodrigo Dobbin Fellows
 
 Autoria
 -------
-O vygolint foi criado e é mantido por Rodrigo Dobbin Fellows. São dele os 43
-critérios e seus enunciados, a derivação do nível de cada critério, o glossário
-de definições, os procedimentos e indicadores de evidência, as escalas de grau,
-as dependências entre critérios, as recomendações por via, as regras de
-conformidade, os scripts, as skills e os relatórios.
+O vygolint foi criado e é mantido por Rodrigo Dobbin Fellows. São dele os 40
+indicadores, seus enunciados e fórmulas, a ficha de cada indicador, o glossário
+de definições, os procedimentos e sinais de evidência, as dependências entre
+indicadores, as recomendações por via, as regras de cálculo, cobertura e
+leitura, os scripts, as skills e os relatórios.
 
 Licenças
 --------
@@ -32,12 +32,7 @@ Material de terceiros
    arquivo. Ele não é coberto pelas licenças acima, e os direitos sobre ele
    permanecem com o autor.
 
-2. WCAG. A divisão em níveis A, AA e AAA e a regra de que cada nível exige os
-   critérios dos níveis anteriores seguem o modelo de conformidade das Web
-   Content Accessibility Guidelines (W3C). Nenhum texto das WCAG é reproduzido.
-   O vygolint não é extensão das WCAG e não trata de acessibilidade.
-
-3. superpowers. Os adaptadores de harness (.opencode/, .pi/, .agents/,
+2. superpowers. Os adaptadores de harness (.opencode/, .pi/, .agents/,
    hooks/hooks.json, hooks/hooks-cursor.json, hooks/run-hook.cmd, a estrutura
    de hooks/session-start e a dos manifestos de plugin) foram adaptados do
    superpowers (https://github.com/obra/superpowers), sob a licença MIT:

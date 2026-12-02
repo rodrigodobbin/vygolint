@@ -1,22 +1,18 @@
 # Definições do catálogo vygolint. Lido por scripts/vygolint_catalog/validate.py.
 #
 # `vocabulario`: os termos do método (docs/regras.md, seção 1). Não têm gatilho e não
-# são referenciados pelos critérios; o texto é o mesmo de docs/regras.md, e
+# são referenciados pelos indicadores; o texto é o mesmo de docs/regras.md, e
 # tests/test_validate.py confere que os dois são iguais.
 #
-# `termos`: o glossário. Cada definição compartilhada existe uma vez aqui. Um critério
+# `termos`: o glossário. Cada definição compartilhada existe uma vez aqui. Um indicador
 # a referencia em `definicoes.glossario` (lista de chaves); o build imprime o texto uma
-# vez por critério e falha se o texto do critério usa um gatilho sem listar a chave.
+# vez por indicador e falha se o texto do indicador usa um gatilho sem listar a chave.
 #   ancora          diretriz de onde a redação veio, com «(texto novo)» quando nenhum
-#                   critério tinha essa redação.
+#                   texto anterior tinha essa redação.
 #   unidade         true quando o termo serve de denominador de algum indicador
 #                   (docs/regras.md, seção 5); exige `exemplos` e `contraexemplos`.
 #   exemplos        casos que contam como o termo.
 #   contraexemplos  casos que não contam, com o motivo.
-#   em_transicao    true nos termos do modelo de indicadores que os critérios 0.4.0
-#                   ainda não referenciam: o build não exige a chave no critério que usa
-#                   o gatilho. A marca sai quando o catálogo for reescrito (spec
-#                   2026-11-30, seção 4.2).
 vocabulario:
   - termo: Diretriz
     texto: "Enunciado normativo de Carvalho (2020) sobre o que o jogo deve fazer. São 40. A diretriz não é mensurável; ela é operacionalizada por um indicador."
@@ -128,7 +124,6 @@ termos:
     gatilhos: [erro]
     ancora: D40
     texto: "uma ação do jogador que o jogo avalia como incorreta em relação ao objetivo da missão ou do desafio (resposta errada, objeto ou ordem errados, violação de regra) e à qual responde, e não são erro a inação do jogador nem o esgotamento do tempo sem ação incorreta"
-    em_transicao: true
     exemplos:
       - "o jogador escolhe a alternativa errada de uma pergunta, e o jogo exibe «Resposta incorreta»"
       - "o jogador encaixa a peça no lugar errado, e o jogo a devolve à bandeja"
@@ -144,7 +139,6 @@ termos:
     ancora: D40
     texto: "tudo o que o jogo exibe ou toca em consequência de um erro, do momento em que o avalia até o jogador poder agir de novo; conta-se uma resposta por tipo de erro, isto é, por ramo ou condição que o jogo avalia como incorreta em cada missão, minijogo ou tipo de interação"
     unidade: true
-    em_transicao: true
     exemplos:
       - "depois da alternativa errada, o jogo toca um som, treme a tela e exibe «Essa é a Lua cheia; procure a minguante»: o conjunto é uma resposta a erro"
       - "depois da peça fora do lugar, a peça volta à bandeja com uma animação: a animação é a resposta a erro"
@@ -158,7 +152,6 @@ termos:
     ancora: D18
     texto: "cada missão, minijogo ou tipo de interação em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador"
     unidade: true
-    em_transicao: true
     exemplos:
       - "as perguntas feitas por personagens, quando o jogo responde a cada resposta com uma frase"
       - "o quebra-cabeça de encaixe, quando o jogo comenta cada peça colocada"
@@ -172,7 +165,6 @@ termos:
     ancora: "D17 (texto novo)"
     texto: "cada texto ou fala que o jogo exibe em um ponto de feedback em resposta a uma ação do jogador, tanto quando a ação é correta quanto quando é incorreta; duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só diferem em valor que o jogo insere em um mesmo modelo de frase (nome do jogador, pontuação, número da tentativa, item citado)"
     unidade: true
-    em_transicao: true
     exemplos:
       - "«Correto!», exibido quando o jogador acerta a pergunta"
       - "«Releia a placa da entrada», exibido quando o jogador erra a pergunta"
@@ -187,7 +179,6 @@ termos:
     ancora: "D03 (texto novo)"
     texto: "a passagem de uma missão ou minijogo para outra missão ou minijogo: o momento em que o jogo deixa um e inicia ou retoma o outro, com ou sem tela intermediária (menu, mapa ou cena não jogável); a mesma passagem (mesma origem e mesmo destino) conta uma vez, ainda que ocorra várias vezes, e não são transição o primeiro início depois de abrir o jogo nem o reinício da mesma missão ou minijogo depois de uma falha"
     unidade: true
-    em_transicao: true
     exemplos:
       - "ao fim da fase 1, o jogador aperta «Continuar», e a fase 2 começa"
       - "ao fim da fase 1, o jogo carrega a fase 2 sozinho, depois de uma contagem regressiva"
@@ -204,7 +195,6 @@ termos:
     ancora: "D03 (texto novo)"
     texto: "cada tela, menu, mapa ou hub que mostra ao jogador missões ou minijogos (pelo nome, pelo ícone ou pelo lugar no mapa) e em que ele inicia um deles; a mesma tela conta uma vez, ainda que o jogador volte a ela, e o início de uma missão ou minijogo sem tela que os mostre não é ponto de seleção"
     unidade: true
-    em_transicao: true
     exemplos:
       - "o mapa em que três fases aparecem desbloqueadas e o jogador entra em uma delas"
       - "o menu de minijogos acessado pela tela inicial"
@@ -220,7 +210,6 @@ termos:
     ancora: "D08 (texto novo)"
     texto: "cada diálogo, quadro de pergunta ou mecanismo de entrega e recebimento de itens em que um personagem não jogável ou mecanismo do jogo entrega informação ao jogador e em seguida recebe dele uma entrada (resposta, escolha ou item); a mesma situação, repetida, conta uma vez, e a fala ou o painel que só emite informação, sem receber entrada do jogador, não é situação de troca"
     unidade: true
-    em_transicao: true
     exemplos:
       - "o personagem pergunta qual ferramenta usar, e o jogador escolhe uma entre três"
       - "a máquina mostra a receita, e o jogador entrega os ingredientes pedidos"
@@ -235,7 +224,6 @@ termos:
     ancora: "D09 (texto novo)"
     texto: "cada campo, tela, diálogo ou ferramenta do jogo em que o jogador produz linguagem escrita que o jogo recebe, digitando texto ou compondo mensagem por seleção de palavras ou frases prontas que o jogo exibe ou envia como mensagem do jogador sem avaliá-las como certas ou erradas; o mesmo ponto conta uma vez, ainda que usado várias vezes, e a escolha de opção que o jogo avalia como certa ou errada não é ponto de entrada de linguagem"
     unidade: true
-    em_transicao: true
     exemplos:
       - "o campo em que o jogador digita o nome do personagem"
       - "o chat entre jogadores"
@@ -252,7 +240,6 @@ termos:
     ancora: D11
     texto: "cada item, dado, texto, imagem ou medida, relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente, que o jogador pode obter por ação própria e que o jogo guarda (inventário, diário, caderno ou painel) para consulta ou uso posterior; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo"
     unidade: true
-    em_transicao: true
     exemplos:
       - "a ficha do animal que o jogador fotografa e que vai para o diário de campo, em jogo cujo GDD lista o objetivo «reconhecer espécies da fauna local»"
       - "a medida de temperatura que o jogador registra no painel e que o GDD associa ao objetivo «ler um termômetro»"
@@ -267,7 +254,6 @@ termos:
     ancora: D32
     texto: "um objeto do jogo sobre o qual o jogador executa ao menos uma ação (examinar, pegar, usar, abrir, mover, combinar ou selecionar) e ao qual o jogo responde com mudança de estado ou com mensagem; objetos iguais (mesmo nome e mesma função) contam uma vez, e não são objeto interativo o objeto que o jogador apenas vê, sem ação possível, nem o elemento de interface (botão, menu, barra)"
     unidade: true
-    em_transicao: true
     exemplos:
       - "a alavanca que o jogador puxa e que abre a porta"
       - "o livro que o jogador examina e que exibe um texto"
@@ -276,3 +262,19 @@ termos:
       - "a árvore do fundo, que o jogador só vê"
       - "o botão «Pausar» e a barra de vida: são interface"
       - "o personagem não jogável com quem o jogador conversa: é personagem, e não objeto"
+  - chave: conteudo_fornecido
+    termo: conteúdo fornecido
+    gatilhos: [conteúdo fornecido, conteúdos fornecidos]
+    ancora: D38
+    texto: "cada instrução de missão (o que o jogo diz ao jogador, em texto ou em áudio, sobre o que fazer na missão), cada diálogo com personagem não jogável (a sequência de falas de um ou mais personagens dirigidas ao jogador, iniciada por interação do jogador ou por evento da missão) e cada descrição de objeto interativo (o que o jogo diz, em texto ou em áudio, sobre o que o objeto é ou faz, quando o jogador interage com ele); a instrução conta uma por missão, mesmo quando o jogo não a fornece, e não são conteúdo fornecido o texto que é apenas o nome do objeto ou da missão nem o diálogo ou a descrição que o jogo não fornece em forma alguma"
+    unidade: true
+    exemplos:
+      - "a caixa de texto «Encontre as três amostras de gelo», exibida na abertura da missão: instrução de missão"
+      - "a conversa em que o pesquisador explica ao jogador como usar o termômetro: diálogo com personagem não jogável"
+      - "o texto «Barômetro: mede a pressão do ar», exibido quando o jogador examina o objeto: descrição de objeto interativo"
+      - "a narração que diz o que fazer na missão, sem texto na tela: é conteúdo fornecido, só em áudio"
+    contraexemplos:
+      - "o rótulo «Barômetro» sobre o objeto: é só o nome"
+      - "o título da missão na tela de seleção"
+      - "a mensagem «Correto!» depois de uma resposta: é mensagem de feedback, e não instrução, diálogo ou descrição"
+      - "o objeto interativo sobre o qual o jogo não diz nada: não há descrição fornecida"

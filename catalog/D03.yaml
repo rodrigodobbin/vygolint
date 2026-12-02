@@ -4,105 +4,73 @@ diretriz: "O desenvolvimento das atividades/missões/minijogos deve ser autorreg
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D03.1
-    nivel: A
-    enunciado: "Em ao menos um ponto do jogo, o jogador pode escolher entre duas ou mais atividades, missões ou minijogos disponíveis ao mesmo tempo e iniciar a escolhida"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Em Vigotski, a autorregulação é o movimento em que o controle da própria ação passa do outro para o aprendiz, e decidir o que fazer a seguir é parte desse controle. Num jogo estritamente linear a ordem é decidida pelo sistema, e o jogador apenas executa a sequência. Oferecer atividades em paralelo exige estrutura de progressão não linear e conteúdo que não dependa de uma ordem fixa; viabilidade média."
-    evidencia:
-      codigo:
-        procedimento: "Localizar a lógica de desbloqueio de missões e minijogos e verificar se há algum estado do jogo em que duas ou mais atividades estão desbloqueadas ao mesmo tempo e selecionáveis. Verificar também, dentro de cada atividade, se o código aceita mais de uma ordem para executar as ações (objetos, perguntas ou etapas)"
-        indicadores:
-          - "existe estado do jogo em que duas ou mais atividades estão desbloqueadas simultaneamente"
-          - "a atividade iniciada é determinada por entrada do jogador (menu, mapa, interação), não por ordem fixa no código"
-          - "dentro de ao menos uma atividade, o código aceita mais de uma ordem para executar as ações (objetos, perguntas ou etapas), sem impor sequência fixa"
-      documentacao: null
-      video:
-        procedimento: "Registrar os pontos em que o jogo oferece atividades e anotar quantas estão disponíveis e qual o jogador inicia. Registrar também, dentro de cada atividade, se a interface apresenta duas ou mais ações (objetos, perguntas ou etapas) disponíveis ao mesmo tempo e em que ordem o jogador as executa"
-        indicadores:
-          - "ao menos um ponto em que duas ou mais atividades aparecem disponíveis ao mesmo tempo (menu, mapa ou cenário)"
-          - "o jogador inicia uma delas; a outra pode permanecer disponível, ser iniciada depois ou ficar indisponível após a escolha (escolha excludente)"
-          - "dentro de ao menos uma atividade, a interface apresenta duas ou mais ações (objetos, perguntas ou etapas) disponíveis ao mesmo tempo e o jogador escolhe a ordem de execução"
-    escala:
-      atendido: "Em ao menos um ponto, o jogador escolhe entre duas ou mais atividades, missões ou minijogos disponíveis ao mesmo tempo"
-      parcial: "O jogador não escolhe entre atividades, missões ou minijogos, mas escolhe a ordem das ações dentro de uma atividade (como objetos, perguntas ou etapas)"
-      nao_atendido: "As atividades, missões e minijogos se sucedem numa única ordem definida pelo jogo, e dentro de cada uma a ordem das ações também é fixa"
-    recomendacao:
-      documentacao: null
-      design: "Definir ao menos um ponto do jogo em que duas ou mais atividades, missões ou minijogos fiquem disponíveis ao mesmo tempo e o jogador escolha qual iniciar"
-      codigo: "Alterar a lógica de desbloqueio para que exista um estado do jogo com duas ou mais atividades desbloqueadas ao mesmo tempo. Determinar a atividade iniciada pela entrada do jogador (menu, mapa ou interação), e não por ordem fixa no código"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo]
-      termos_comuns:
-        "cenário": "ambiente do jogo em que as atividades aparecem disponíveis («menu, mapa ou cenário»), o que inclui hub sem missão em curso, e não o cenário jogável"
-  - id: D03.2
-    nivel: A
-    enunciado: "O jogador inicia cada atividade, missão ou minijogo por uma ação própria e o jogo não avança de uma para a próxima sem essa ação"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Atividade, em Vigotski, é conduzida pelo sujeito; a autorregulação inclui decidir o momento de passar de uma etapa à seguinte. Se o jogo encadeia as etapas sozinho, o controle da transição permanece no sistema. Basta condicionar a transição a uma ação do jogador, o que não exige recurso técnico especial."
-    evidencia:
-      codigo:
-        procedimento: "Localizar as transições entre missões e minijogos e verificar o que as dispara"
-        indicadores:
-          - "a transição é disparada por entrada do jogador (botão, escolha, interação)"
-          - "não há transição disparada apenas por temporizador ou por término automático da etapa anterior"
-      documentacao: null
-      video:
-        procedimento: "Registrar cada transição entre atividades e anotar se houve ação do jogador antes da mudança"
-        indicadores:
-          - "todas as transições presentes no vídeo foram registradas (mínimo 1)"
-          - "cada transição é precedida por ação do jogador"
-    escala:
-      atendido: "Todas as transições observadas ou identificadas no código dependem de ação do jogador"
-      parcial: "Ao menos uma transição depende de ação do jogador e ao menos outra ocorre automaticamente"
-      nao_atendido: "As atividades se sucedem automaticamente, sem ação do jogador"
-    recomendacao:
-      documentacao: null
-      design: "Prever, ao fim de cada atividade, missão ou minijogo, uma ação do jogador que dispare a passagem para a seguinte"
-      codigo: "Substituir cada transição disparada por temporizador ou por término automático da etapa anterior por uma transição disparada por entrada do jogador (botão, escolha ou interação)"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo]
-  - id: D03.3
-    nivel: A
-    enunciado: "Nenhuma atividade tem limite de tempo obrigatório para ser concluída, ou o limite pode ser desativado ou ampliado pelo jogador"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Em Vigotski, a mediação precisa responder ao ritmo com que o aprendiz elabora a tarefa, e esse ritmo não é conhecido de antemão pelo jogo. Um temporizador obrigatório impõe a todos o mesmo ritmo e leva o jogador a responder antes de elaborar. Remover o limite ou torná-lo opcional é de baixo custo."
-    evidencia:
-      codigo:
-        procedimento: "Procurar temporizadores associados a missões e minijogos e verificar o que ocorre quando o tempo se esgota e se há opção de desativá-los"
-        indicadores:
-          - "existência de temporizador com consequência de falha ao esgotar"
-          - "existência de configuração que desativa ou amplia o temporizador"
-      documentacao:
-        procedimento: "Verificar no GDD as regras de tempo de cada atividade"
-        indicadores:
-          - "indicação de quais atividades têm limite de tempo"
-          - "indicação de opção do jogador para alterar o limite"
-      video:
-        procedimento: "Observar cada atividade registrando se há contador de tempo visível, o que ocorre quando ele chega a zero e se o jogador pode permanecer na atividade sem limite"
-        indicadores:
-          - "todas as atividades presentes no vídeo foram observadas (mínimo 1)"
-          - "o jogador permanece na atividade sem ser interrompido por esgotamento de tempo"
-          - "não há contador de tempo visível cujo esgotamento encerre ou reprove a atividade; se há contador visível e o vídeo mostra seu esgotamento, a atividade não termina nem falha"
-    escala:
-      atendido: "Nenhuma atividade tem limite de tempo obrigatório, ou o jogador pode desativar ou ampliar o limite"
-      parcial: "Ao menos uma atividade tem limite de tempo obrigatório e ao menos outra não tem"
-      nao_atendido: "Todas as atividades têm limite de tempo obrigatório que o jogador não pode alterar"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente as regras de tempo de cada atividade, indicando quais têm limite de tempo. Registrar, para cada atividade com limite, a opção do jogador que o desativa ou amplia"
-      design: "Retirar o limite de tempo obrigatório de cada atividade que o tem, ou prever uma opção do jogador que o desative ou amplie"
-      codigo: "Remover o encerramento ou a reprovação disparados por cada temporizador de atividade, ou acrescentar uma configuração do jogador que o desative ou amplie"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, documentacao_equivalente]
-      locais:
-        "limite obrigatório": "um temporizador cujo esgotamento encerra ou reprova a atividade"
+indicador:
+  nome: "Autorregulação"
+  enunciado: "O jogador escolhe o que jogar em cada ponto de seleção, dispara cada transição por ação própria e joga cada desafio sem limite de tempo obrigatório"
+  calculo: media_de_partes
+  partes:
+    - chave: escolha
+      nome: "Escolha do que jogar"
+      forma: unidades
+      unidade: ponto_de_selecao
+      numerador: "pontos de seleção em que, em ao menos um estado do jogo, duas ou mais missões ou minijogos estão disponíveis ao mesmo tempo e o jogador inicia o que escolher"
+      denominador: "pontos de seleção"
+      denominador_zero: "O jogo não tem tela, menu, mapa ou hub que mostre missões ou minijogos para o jogador iniciar: não há ponto de seleção"
+    - chave: passagem
+      nome: "Passagem por ação do jogador"
+      forma: unidades
+      unidade: transicao
+      numerador: "transições disparadas por ação do jogador"
+      denominador: "transições"
+      denominador_zero: "O jogo tem uma só missão e nenhum minijogo: não há transição"
+    - chave: ritmo
+      nome: "Ritmo sem limite de tempo obrigatório"
+      forma: unidades
+      unidade: desafio
+      numerador: "desafios sem limite de tempo obrigatório, ou cujo limite o jogador pode desativar ou ampliar"
+      denominador: "desafios"
+      denominador_zero: null
+  cobertura: "média das coberturas das três partes: pontos de seleção observados ÷ existentes, transições observadas ÷ existentes e desafios observados ÷ existentes"
+  definicoes:
+    glossario: [ponto_de_selecao, transicao, desafio, missao, minijogo, documentacao_equivalente]
+    locais:
+      "disponíveis ao mesmo tempo": "desbloqueados e selecionáveis no mesmo estado do jogo; depois da escolha, o que não foi escolhido pode continuar disponível, ser iniciado depois ou ficar indisponível"
+      "disparada por ação do jogador": "a passagem só ocorre depois de uma entrada do jogador (botão, escolha ou interação); a passagem disparada só por temporizador ou pelo término automático da etapa anterior não é por ação do jogador"
+      "limite de tempo obrigatório": "um temporizador cujo esgotamento encerra ou reprova a missão ou o minijogo"
+  evidencia:
+    codigo:
+      procedimento: "Fazer três levantamentos. Pontos de seleção: localizar as telas, os menus, os mapas e os hubs que mostram missões ou minijogos e a lógica de desbloqueio, e verificar, em cada um, se existe estado do jogo com dois ou mais desbloqueados ao mesmo tempo e se o que começa é determinado pela entrada do jogador. Transições: localizar cada passagem de uma missão ou minijogo para outro e verificar o que a dispara. Limite de tempo: procurar os temporizadores associados a cada missão e minijogo e verificar o que ocorre quando o tempo se esgota e se há configuração que os desativa ou amplia. O código mostra o total de pontos de seleção, de transições e de desafios"
+      sinais:
+        - "no ponto de seleção, existe estado do jogo em que dois ou mais itens estão desbloqueados ao mesmo tempo, e o item iniciado vem da entrada do jogador (menu, mapa ou interação), e não de ordem fixa no código"
+        - "a transição é disparada por entrada do jogador (botão, escolha ou interação), e não só por temporizador ou pelo término automático da etapa anterior"
+        - "o desafio não tem temporizador com encerramento ou reprovação ao esgotar, ou há configuração do jogador que o desativa ou amplia"
+    documentacao:
+      procedimento: "A documentação só é fonte da terceira parte. Verificar no GDD ou documento equivalente as regras de tempo de cada missão e minijogo: quais têm limite de tempo, o que ocorre quando ele se esgota e se o jogador pode desativá-lo ou ampliá-lo. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos"
+      sinais:
+        - "o documento diz quais desafios têm limite de tempo"
+        - "o documento diz se há opção do jogador para desativar ou ampliar o limite"
+    video:
+      procedimento: "Fazer três registros, com o instante. Pontos de seleção: cada tela, menu, mapa ou hub que mostra missões ou minijogos, quantos aparecem disponíveis e qual o jogador inicia. Transições: cada passagem de uma missão ou minijogo para outro, e se houve ação do jogador antes dela. Limite de tempo: em cada missão e minijogo, se há contador de tempo visível e o que ocorre quando ele chega a zero. O vídeo mostra o total de desafios quando exibe uma tela que os lista; sem código, o total de pontos de seleção e de transições é desconhecido"
+      sinais:
+        - "no ponto de seleção, dois ou mais itens aparecem disponíveis ao mesmo tempo, e o jogador inicia um deles"
+        - "a transição é precedida por ação do jogador"
+        - "o jogador permanece no desafio sem ser interrompido por esgotamento de tempo; se há contador visível e o vídeo mostra o esgotamento, o desafio não termina nem falha"
+        - "o desafio com contador visível cujo esgotamento o vídeo não mostra conta como não observado"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente as regras de tempo de cada missão e minijogo, indicando quais têm limite de tempo. Registrar, para cada um com limite, a opção do jogador que o desativa ou amplia"
+    design: "Definir, em cada ponto de seleção, duas ou mais missões ou minijogos disponíveis ao mesmo tempo, para o jogador escolher qual iniciar. Prever, ao fim de cada missão ou minijogo, uma ação do jogador que dispare a passagem para o seguinte. Retirar o limite de tempo obrigatório de cada desafio que o tem, ou prever uma opção do jogador que o desative ou amplie"
+    codigo: "Alterar a lógica de desbloqueio para que cada ponto de seleção tenha um estado do jogo com dois ou mais itens desbloqueados ao mesmo tempo, e determinar o item iniciado pela entrada do jogador. Substituir cada transição disparada por temporizador ou por término automático por uma transição disparada por entrada do jogador. Remover o encerramento ou a reprovação disparados por cada temporizador de desafio, ou acrescentar uma configuração do jogador que o desative ou amplie"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D03 de Carvalho (2020), da categoria Interação. A autorregulação é o que separa o jogador que conduz a própria atividade do jogador conduzido pelo sistema. O valor, lido com as três partes, diz à equipe de desenvolvimento onde o controle está com o jogo: na ordem, na passagem ou no ritmo."
+    validade: "Em Vigotski, a autorregulação é o movimento em que o controle da própria ação passa do outro para o aprendiz. Decidir o que fazer a seguir, decidir o momento de passar de uma etapa à seguinte e trabalhar no próprio ritmo são partes desse controle: no jogo estritamente linear a ordem é do sistema; se o jogo encadeia as etapas sozinho, a passagem é do sistema; e o temporizador obrigatório impõe a todos o mesmo ritmo e leva o jogador a responder antes de elaborar. O indicador operacionaliza a diretriz nessas três razões, com peso igual. Ele não mede a autorregulação dentro de um desafio (a ordem das ações, a escolha de recursos, que é de D24) nem se o jogador usa a liberdade que tem."
+    confiabilidade: "Dois avaliadores podem divergir na contagem das unidades das duas primeiras partes: se uma tela mostra missões ou só um botão de seguir, e quantas transições distintas o jogo tem quando há hub. As definições de ponto de seleção e de transição dizem o que conta uma vez. A terceira parte é verificável no código, e a divergência esperada é pequena. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "A terceira parte alcança todo jogo. As duas primeiras não alcançam o jogo de uma só missão, sem minijogos, nem o jogo linear sem tela de seleção: neles a parte tem denominador zero e vale 0, com o motivo registrado, de modo que o indicador não passa de 33% ou de 67%."
+    sensibilidade: "Cada parte responde à mudança correspondente: abrir a escolha em um ponto de seleção, pôr uma ação do jogador em uma transição, tirar um limite de tempo. O efeito de cada mudança no valor é 1 ÷ (3 × unidades da parte). Como os pontos de seleção costumam ser poucos, a primeira parte muda em degraus grandes."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. A média esconde a origem do valor: 67% tanto pode ser um jogo sem escolha como um jogo com temporizador em toda fase; por isso o relatório mostra as três partes. Acrescentar uma tela de seleção com uma só opção tira a primeira parte do caso de denominador zero sem mudar o valor dela, que continua 0."
+    transparencia_metodologica: "As três razões, as definições e o que conta uma vez estão neste arquivo e em catalog/definicoes.yaml. Escolhas declaradas: as três partes pesam igual; a parte sem nenhuma unidade vale 0, e não sai da média; basta um estado do jogo com duas opções para o ponto de seleção contar; o limite de tempo que o jogador pode desativar ou ampliar não conta como obrigatório."
+    comunicabilidade: "Lê-se melhor pelas partes: «em tantos por cento dos pontos de seleção o jogador escolhe o que jogar; em tantos por cento das transições é ele quem dispara a passagem; tantos por cento dos desafios não têm limite de tempo obrigatório». O valor do indicador é a média das três."
+    factibilidade: "Com o código, o custo é baixo a médio: desbloqueio, transições e temporizadores estão em poucos pontos do programa. O GDD só serve à terceira parte. Com o vídeo, as duas primeiras partes ficam com total desconhecido, e a terceira exige que a gravação mostre o que ocorre quando o tempo acaba."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nas três partes e, dentro de cada uma, por ponto de seleção, por transição e por desafio. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

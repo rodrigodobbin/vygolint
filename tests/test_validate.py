@@ -1,8 +1,8 @@
 import copy
 import unittest
 
-from helpers import REPO, categorias_validas, diretriz_valida, glossario_valido, schema_valido
-from vygolint_catalog.validate import load_definicoes, validate_catalogo, validate_definicoes, validate_diretriz
+from helpers import REPO, glossario_valido
+from vygolint_catalog.validate import load_definicoes, validate_definicoes, validate_definicoes_do_indicador
 
 
 class GlossarioTest(unittest.TestCase):
@@ -72,8 +72,8 @@ class GlossarioTest(unittest.TestCase):
         self._termo(doc, "missao")["unidade"] = "sim"
         self.assertTrue(any("missao" in e and "unidade deve ser" in e for e in validate_definicoes(doc)))
         doc = glossario_valido()
-        self._termo(doc, "erro")["em_transicao"] = 1
-        self.assertTrue(any("erro" in e and "em_transicao deve ser" in e for e in validate_definicoes(doc)))
+        self._termo(doc, "erro")["em_transicao"] = True
+        self.assertTrue(any("erro" in e and "campos desconhecidos" in e for e in validate_definicoes(doc)))
 
     def test_unknown_fields_are_errors(self):
         doc = glossario_valido()
@@ -122,458 +122,118 @@ class GlossarioTest(unittest.TestCase):
         self.assertEqual(glossario_valido()["vocabulario"], tabela)
 
 
-class ValidateDiretrizTest(unittest.TestCase):
+class DefinicoesDoIndicadorTest(unittest.TestCase):
+    """The glossary lint, on a small set of text fields (the indicator catalog feeds it textos_do_indicador)."""
+
+    PERMITIDAS = ("glossario", "locais", "termos_comuns")
+
     def setUp(self):
-        self.schema = schema_valido()
-        self.categorias = categorias_validas()
+        self.g = load_definicoes(REPO / "catalog" / "definicoes.yaml")
 
-    def check(self, d):
-        return validate_diretriz(d, self.schema, self.categorias)
-
-    def test_valid_diretriz_has_no_errors(self):
-        self.assertEqual(self.check(diretriz_valida()), [])
-
-    def test_missing_required_field(self):
-        d = diretriz_valida()
-        del d["fonte"]
-        errors = self.check(d)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("D17", errors[0])
-        self.assertIn("fonte", errors[0])
-
-    def test_bad_diretriz_id(self):
-        d = diretriz_valida()
-        d["id"] = "D7"
-        self.assertTrue(any("id" in e for e in self.check(d)))
-
-    def test_unknown_categoria(self):
-        d = diretriz_valida()
-        d["categoria"] = "magia"
-        self.assertTrue(any("categoria" in e for e in self.check(d)))
-
-    def test_unknown_criterio_field_is_rejected(self):
-        d = diretriz_valida()
-        d["criterios"][0]["definicao"] = {}
-        self.assertTrue(any("desconhecido" in e and "definicao" in e for e in self.check(d)))
-
-    def test_non_string_categoria_is_error_not_crash(self):
-        d = diretriz_valida()
-        d["categoria"] = ["x"]
-        self.assertTrue(any("categoria" in e for e in self.check(d)))
-
-    def test_unknown_evidencia_key(self):
-        d = diretriz_valida()
-        d["criterios"][0]["evidencia"]["audio"] = None
-        self.assertTrue(any("desconhecidas" in e for e in self.check(d)))
-
-    def test_bad_modalidade(self):
-        d = diretriz_valida()
-        d["modalidade"] = "talvez"
-        self.assertTrue(any("modalidade" in e for e in self.check(d)))
-
-    def test_aplicabilidade_must_be_null_or_text(self):
-        d = diretriz_valida()
-        d["aplicabilidade"] = ""
-        self.assertTrue(any("aplicabilidade" in e for e in self.check(d)))
-        d["aplicabilidade"] = "Somente quando aplicado em sala de aula"
-        self.assertEqual(self.check(d), [])
-
-    def test_criterios_must_be_non_empty_list(self):
-        d = diretriz_valida()
-        d["criterios"] = []
-        self.assertTrue(any("criterios" in e for e in self.check(d)))
-
-    def test_criterio_missing_field(self):
-        d = diretriz_valida()
-        del d["criterios"][0]["escala"]
-        errors = self.check(d)
-        self.assertTrue(any("D17.1" in e and "escala" in e for e in errors))
-
-    def test_criterio_id_must_match_diretriz(self):
-        d = diretriz_valida()
-        d["criterios"][0]["id"] = "D18.1"
-        self.assertTrue(any("D18.1" in e and "não pertence" in e for e in self.check(d)))
-
-    def test_criterio_bad_nivel(self):
-        d = diretriz_valida()
-        d["criterios"][0]["nivel"] = "B"
-        self.assertTrue(any("nivel" in e for e in self.check(d)))
-
-    def test_justificativa_enums_and_text(self):
-        d = diretriz_valida()
-        d["criterios"][0]["nivel_justificativa"]["essencialidade"] = "enorme"
-        self.assertTrue(any("essencialidade" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["nivel_justificativa"]["texto"] = ""
-        self.assertTrue(any("texto" in e for e in self.check(d)))
-
-    def test_evidencia_requires_all_three_keys(self):
-        d = diretriz_valida()
-        del d["criterios"][0]["evidencia"]["documentacao"]
-        self.assertTrue(any("documentacao" in e for e in self.check(d)))
-
-    def test_evidencia_at_least_one_source(self):
-        d = diretriz_valida()
-        for k in ("codigo", "documentacao", "video"):
-            d["criterios"][0]["evidencia"][k] = None
-        self.assertTrue(any("evidencia" in e for e in self.check(d)))
-
-    def test_evidencia_source_shape(self):
-        d = diretriz_valida()
-        d["criterios"][0]["evidencia"]["codigo"] = {"procedimento": "x", "indicadores": []}
-        self.assertTrue(any("indicadores" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["evidencia"]["codigo"] = {"indicadores": ["a"]}
-        self.assertTrue(any("procedimento" in e for e in self.check(d)))
-
-    def test_escala_requires_three_non_empty_descriptors(self):
-        d = diretriz_valida()
-        d["criterios"][0]["escala"]["parcial"] = ""
-        self.assertTrue(any("parcial" in e for e in self.check(d)))
-        d = diretriz_valida()
-        del d["criterios"][0]["escala"]["nao_atendido"]
-        self.assertTrue(any("nao_atendido" in e for e in self.check(d)))
-
-    def test_depende_de_must_be_list_of_lists_of_ids(self):
-        d = diretriz_valida()
-        d["criterios"][0]["depende_de"] = ["D06.1"]
-        self.assertTrue(any("depende_de" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["depende_de"] = [["D06.1", "D07.1"]]
-        self.assertEqual(self.check(d), [])
-
-
-def _segunda_diretriz():
-    d = diretriz_valida()
-    d["id"] = "D06"
-    d["categoria"] = "interacao"
-    d["diretriz"] = "O jogador deve trocar informações com outros jogadores por comunicação síncrona"
-    c = d["criterios"][0]
-    c["id"] = "D06.1"
-    c["nivel"] = "AAA"
-    c["nivel_justificativa"]["essencialidade"] = "media"
-    c["nivel_justificativa"]["viabilidade"] = "baixa"
-    return d
-
-
-class ValidateCatalogoTest(unittest.TestCase):
-    def test_valid_catalog_has_no_errors(self):
-        self.assertEqual(validate_catalogo([diretriz_valida(), _segunda_diretriz()]), [])
-
-    def test_duplicate_diretriz_id(self):
-        errors = validate_catalogo([diretriz_valida(), diretriz_valida()])
-        self.assertTrue(any("duplicado" in e and "D17" in e for e in errors))
-
-    def test_duplicate_criterio_id_across_files(self):
-        a = diretriz_valida()
-        b = _segunda_diretriz()
-        b["criterios"][0]["id"] = "D06.1"
-        b["criterios"].append(dict(b["criterios"][0]))
-        errors = validate_catalogo([a, b])
-        self.assertTrue(any("duplicado" in e and "D06.1" in e for e in errors))
-
-    def test_depende_de_unknown_target(self):
-        a = diretriz_valida()
-        a["criterios"][0]["depende_de"] = [["D99.1"]]
-        errors = validate_catalogo([a])
-        self.assertTrue(any("D99.1" in e for e in errors))
-
-    def test_depende_de_self_reference(self):
-        a = diretriz_valida()
-        a["criterios"][0]["depende_de"] = [["D17.1"]]
-        errors = validate_catalogo([a])
-        self.assertTrue(any("si mesmo" in e for e in errors))
-
-    def test_depende_de_cycle_between_guidelines(self):
-        a = diretriz_valida()
-        b = _segunda_diretriz()
-        a["criterios"][0]["depende_de"] = [["D06.1"]]
-        b["criterios"][0]["depende_de"] = [["D17.1"]]
-        errors = validate_catalogo([a, b])
-        ciclos = [e for e in errors if "ciclo" in e]
-        self.assertEqual(len(ciclos), 1)
-        self.assertIn("D17.1", ciclos[0])
-        self.assertIn("D06.1", ciclos[0])
-
-    def test_self_reference_is_not_reported_as_cycle(self):
-        a = diretriz_valida()
-        a["criterios"][0]["depende_de"] = [["D17.1"]]
-        errors = validate_catalogo([a])
-        self.assertFalse(any("ciclo" in e for e in errors))
-
-    def test_depende_de_resolves_across_files(self):
-        a = diretriz_valida()
-        a["criterios"][0]["depende_de"] = [["D06.1"]]
-        self.assertEqual(validate_catalogo([a, _segunda_diretriz()]), [])
-
-    def test_declared_level_must_match_table(self):
-        a = diretriz_valida()
-        a["criterios"][0]["nivel"] = "AAA"
-        errors = validate_catalogo([a])
-        self.assertTrue(any("nivel" in e and "esperado A (" in e for e in errors))
-
-    def test_pode_rule_applied_in_coherence_check(self):
-        a = diretriz_valida()
-        a["modalidade"] = "pode"
-        errors = validate_catalogo([a])
-        self.assertTrue(any("esperado AA" in e for e in errors))
-        a["criterios"][0]["nivel"] = "AA"
-        self.assertEqual(validate_catalogo([a]), [])
-
-
-def _glossario():
-    return load_definicoes(REPO / "catalog" / "definicoes.yaml")
-
-
-class DefinicoesCriterioTest(unittest.TestCase):
-    def setUp(self):
-        self.schema = schema_valido()
-        self.categorias = categorias_validas()
-        self.g = _glossario()
-
-    def check(self, d):
-        return validate_diretriz(d, self.schema, self.categorias, self.g)
-
-    def _com_missao(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["enunciado"] = "Toda ação incorreta do jogador em uma missão recebe mensagem que indica o que fazer"
-        c["definicoes"] = {"glossario": ["missao"]}
-        return d
+    def check(self, definicoes, enunciado="A mensagem indica o que fazer", **outros):
+        campos = [("enunciado", enunciado)] + list(outros.items())
+        errors = []
+        validate_definicoes_do_indicador({"definicoes": definicoes}, "D17", self.g, errors, campos, self.PERMITIDAS)
+        return errors
 
     def test_valid_reference_passes(self):
-        self.assertEqual(self.check(self._com_missao()), [])
+        self.assertEqual(self.check({"glossario": ["missao"]}, "Em cada missão a mensagem indica o que fazer"), [])
+        self.assertEqual(self.check({}), [])
+        self.assertEqual(self.check(None), [])
 
-    def test_transitional_term_is_not_enforced_nor_referenceable(self):
-        # helpers' D17 criterion says "erro"; the glossary term `erro` is marked em_transicao.
-        self.assertTrue(self.g["erro"]["em_transicao"])
-        d = self._com_missao()
-        self.assertIn("erro", " ".join(d["criterios"][0]["evidencia"]["codigo"]["indicadores"]).lower()
-                      + d["criterios"][0]["evidencia"]["codigo"]["procedimento"].lower())
-        self.assertEqual(self.check(d), [])
-        d["criterios"][0]["definicoes"]["glossario"].append("erro")
-        self.assertTrue(any("chave inexistente: erro" in e for e in self.check(d)))
-        g = {k: dict(e) for k, e in self.g.items()}
-        del g["erro"]["em_transicao"]
-        errors = validate_diretriz(self._com_missao(), self.schema, self.categorias, g)
-        self.assertTrue(any('não lista "erro"' in e for e in errors), errors)
-
-    def test_without_glossary_param_nothing_is_checked(self):
-        d = self._com_missao()
-        d["criterios"][0]["definicoes"] = {"glossario": ["nao_existe"]}
-        self.assertEqual(validate_diretriz(d, self.schema, self.categorias), [])
+    def test_errors_carry_the_prefix_and_the_field(self):
+        errors = self.check({}, sinal="mensagem cita o desafio")
+        self.assertTrue(errors and all(e.startswith("D17: ") for e in errors), errors)
+        errors = self.check({}, sinal="Definição: x é y")
+        self.assertTrue(any(e.startswith("D17: sinal contém definição inline") for e in errors), errors)
 
     def test_unknown_key(self):
-        d = self._com_missao()
-        d["criterios"][0]["definicoes"]["glossario"] = ["missao", "nao_existe"]
-        self.assertTrue(any("nao_existe" in e for e in self.check(d)))
+        errors = self.check({"glossario": ["missao", "nao_existe"]}, "Em cada missão a mensagem indica o que fazer")
+        self.assertTrue(any("chave inexistente: nao_existe" in e for e in errors), errors)
+        self.assertTrue(any("repetida" in e for e in self.check({"glossario": ["missao", "missao"]}, "Na missão")))
 
     def test_gatilho_without_key_is_error(self):
-        d = self._com_missao()
-        d["criterios"][0]["definicoes"] = {}
-        errors = self.check(d)
+        errors = self.check({}, "Em cada missão a mensagem indica o que fazer")
         self.assertTrue(any('"missão"' in e and "missao" in e for e in errors), errors)
 
-    def test_gatilho_in_indicator_and_scale_is_linted(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["evidencia"]["codigo"]["indicadores"].append("mensagem cita o desafio")
-        self.assertTrue(any("desafio" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["escala"]["parcial"] = "Alguns cenários orientam"
-        self.assertTrue(any("cenario_jogavel" in e for e in self.check(d)))
+    def test_gatilho_in_any_field_is_linted(self):
+        self.assertTrue(any("desafio" in e for e in self.check({}, sinal="mensagem cita o desafio")))
+        self.assertTrue(any("cenario_jogavel" in e for e in self.check({}, recomendacao="Rever os cenários")))
 
-    def test_justificativa_is_not_linted(self):
-        d = diretriz_valida()
-        d["criterios"][0]["nivel_justificativa"]["texto"] = "A missão é o centro da ZDP."
-        self.assertEqual(self.check(d), [])
+    def test_gatilho_matches_only_at_word_start(self):
+        self.assertEqual(self.check({}, "O jogador não é interrompido"), [])
+        self.assertTrue(any('não lista "erro"' in e for e in self.check({}, "O jogador comete dois erros")))
 
     def test_key_listed_but_unused_is_error(self):
-        d = diretriz_valida()
-        d["criterios"][0]["definicoes"] = {"glossario": ["missao"]}
-        self.assertTrue(any("missao" in e and "nenhum gatilho" in e for e in self.check(d)))
+        self.assertTrue(any("missao" in e and "nenhum gatilho" in e for e in self.check({"glossario": ["missao"]})))
 
     def test_glossary_text_cascades(self):
         # cenario_jogavel's text mentions "missão" and "caminho obrigatório": both keys are required.
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["enunciado"] = "Em todo cenário jogável o feedback orienta"
-        c["definicoes"] = {"glossario": ["cenario_jogavel"]}
-        errors = self.check(d)
+        enunciado = "Em todo cenário a mensagem orienta"
+        errors = self.check({"glossario": ["cenario_jogavel"]}, enunciado)
         self.assertTrue(any("missao" in e for e in errors), errors)
         self.assertTrue(any("caminho_obrigatorio" in e for e in errors), errors)
-        c["definicoes"]["glossario"] += ["missao", "caminho_obrigatorio"]
-        self.assertEqual(self.check(d), [])
+        self.assertEqual(self.check({"glossario": ["cenario_jogavel", "missao", "caminho_obrigatorio"]}, enunciado), [])
 
     def test_locais_shape_and_count_as_usage(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["definicoes"] = {"locais": {"dispositivo": "um elemento presente na abertura da missão"}, "glossario": ["missao"]}
-        self.assertEqual(self.check(d), [])
-        c["definicoes"]["locais"] = {"dispositivo": ""}
-        self.assertTrue(any("locais" in e for e in self.check(d)))
-        c["definicoes"]["locais"] = ["dispositivo"]
-        self.assertTrue(any("locais" in e for e in self.check(d)))
+        locais = {"dispositivo": "um elemento presente na abertura da missão"}
+        self.assertEqual(self.check({"locais": locais, "glossario": ["missao"]}), [])
+        self.assertTrue(any("locais" in e for e in self.check({"locais": {"dispositivo": ""}})))
+        self.assertTrue(any("locais" in e for e in self.check({"locais": ["dispositivo"]})))
 
     def test_termos_comuns_silences_lint_with_justification(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["escala"]["parcial"] = "O cenário de erro orienta em parte"
-        c["definicoes"] = {"termos_comuns": {"cenário": "sentido corrente de situação, não o cenário jogável"}}
-        self.assertEqual(self.check(d), [])
-        c["definicoes"]["termos_comuns"] = {"cenário": ""}
-        self.assertTrue(any("termos_comuns" in e for e in self.check(d)))
-        c["definicoes"]["termos_comuns"] = {"foguete": "x"}
-        self.assertTrue(any("foguete" in e for e in self.check(d)))
-        c["definicoes"] = {"termos_comuns": {"cenário": "x"}, "glossario": ["cenario_jogavel", "missao", "caminho_obrigatorio"]}
-        self.assertTrue(any("termos_comuns" in e and "glossario" in e for e in self.check(d)))
+        enunciado = "O cenário de erro orienta em parte"
+        comuns = {"cenário": "sentido corrente de situação", "erro": "sentido corrente"}
+        self.assertEqual(self.check({"termos_comuns": comuns}, enunciado), [])
+        self.assertTrue(any("termos_comuns" in e for e in self.check({"termos_comuns": dict(comuns, erro="")}, enunciado)))
+        self.assertTrue(any("foguete" in e for e in self.check({"termos_comuns": dict(comuns, foguete="x")}, enunciado)))
+        errors = self.check(
+            {"termos_comuns": comuns, "glossario": ["cenario_jogavel", "missao", "caminho_obrigatorio"]}, enunciado
+        )
+        self.assertTrue(any("termos_comuns" in e and "glossario" in e for e in errors), errors)
+
+    def test_termos_comuns_must_appear_in_the_text(self):
+        errors = self.check({"termos_comuns": {"desafio": "sentido corrente"}})
+        self.assertTrue(any("desafio" in e and "não aparece no texto" in e for e in errors), errors)
 
     def test_termos_comuns_may_justify_trigger_that_appears_only_in_locais(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["definicoes"] = {
-            "locais": {"dispositivo": "uma pergunta que faz parte do desafio"},
-            "termos_comuns": {"desafio": "sentido corrente"},
-        }
-        self.assertEqual(self.check(d), [])
-        del c["definicoes"]["termos_comuns"]
-        errors = self.check(d)
+        locais = {"dispositivo": "uma pergunta que faz parte do desafio"}
+        self.assertEqual(self.check({"locais": locais, "termos_comuns": {"desafio": "sentido corrente"}}), [])
+        errors = self.check({"locais": locais})
         self.assertTrue(any('"desafio"' in e and "definicoes.glossario" in e for e in errors), errors)
 
     def test_termos_comuns_is_case_insensitive(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["escala"]["parcial"] = "O GDD descreve o conteúdo em parte"
         for chave in ("gdd", "GDD"):
-            c["definicoes"] = {"termos_comuns": {chave: "sigla corrente, não o documento do glossário"}}
-            self.assertEqual(self.check(d), [], chave)
-
-    def test_malformed_indicadores_reports_error_without_raising(self):
-        d = diretriz_valida()
-        d["criterios"][0]["evidencia"]["codigo"]["indicadores"] = 5
-        errors = self.check(d)
-        self.assertIsInstance(errors, list)
-        self.assertTrue(any("indicadores" in e for e in errors), errors)
+            definicoes = {"termos_comuns": {chave: "sigla corrente, não o documento do glossário"}}
+            self.assertEqual(self.check(definicoes, "O GDD descreve o conteúdo em parte"), [], chave)
 
     def test_inline_definitions_are_forbidden(self):
-        d = self._com_missao()
-        c = d["criterios"][0]
-        c["escala"]["parcial"] += ". Definição: missão é uma unidade do jogo"
-        self.assertTrue(any("Definição" in e for e in self.check(d)))
-        d = self._com_missao()
-        d["criterios"][0]["enunciado"] += "; missão é " + self.g["missao"]["texto"]
-        self.assertTrue(any("glossário" in e and "missao" in e for e in self.check(d)))
+        definicoes = {"glossario": ["missao"]}
+        errors = self.check(definicoes, "Em cada missão. Definição: missão é uma unidade do jogo")
+        self.assertTrue(any("Definição" in e for e in errors), errors)
+        errors = self.check(definicoes, "Na missão; missão é " + self.g["missao"]["texto"])
+        self.assertTrue(any("glossário" in e and "missao" in e for e in errors), errors)
 
     def test_unknown_definicoes_key_and_shape(self):
-        d = self._com_missao()
-        d["criterios"][0]["definicoes"]["extra"] = 1
-        self.assertTrue(any("extra" in e for e in self.check(d)))
-        d["criterios"][0]["definicoes"] = "missao"
-        self.assertTrue(any("definicoes" in e for e in self.check(d)))
+        self.assertTrue(any("extra" in e for e in self.check({"extra": 1})))
+        self.assertTrue(any("definicoes deve ser mapa" in e for e in self.check("missao")))
+        self.assertTrue(any("lista de chaves" in e for e in self.check({"glossario": "missao"})))
 
     def test_bare_glossary_text_in_ordinary_sentence_is_not_a_definition(self):
         # desafio's glossary text ("cada missão ou minijogo") is an ordinary phrase; only "desafio é <texto>" repeats it.
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["enunciado"] = "Cada missão ou minijogo apresenta uma situação-problema"
-        c["definicoes"] = {"glossario": ["missao", "minijogo", "situacao_problema"]}
-        self.assertEqual(self.check(d), [])
-        # Lowercase mid-sentence form matches the bare glossary text exactly (the old substring check rejected it).
-        c["enunciado"] = "Na diretriz, cada missão ou minijogo apresenta uma situação-problema"
-        self.assertEqual(self.check(d), [])
+        definicoes = {"glossario": ["missao", "minijogo", "situacao_problema"]}
+        self.assertEqual(self.check(definicoes, "Cada missão ou minijogo apresenta uma situação-problema"), [])
+        self.assertEqual(self.check(definicoes, "Na diretriz, cada missão ou minijogo apresenta uma situação-problema"), [])
 
     def test_repeated_definition_by_termo_is_detected(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["enunciado"] = "O desafio é cada missão ou minijogo"
-        c["definicoes"] = {"glossario": ["desafio", "missao", "minijogo"]}
-        errors = self.check(d)
+        errors = self.check({"glossario": ["desafio", "missao", "minijogo"]}, "O desafio é cada missão ou minijogo")
         self.assertTrue(any("glossário" in e and "desafio" in e for e in errors), errors)
 
     def test_repeated_definition_by_gatilho_is_detected_case_insensitive(self):
-        d = diretriz_valida()
-        c = d["criterios"][0]
-        c["enunciado"] = "Caminho da missão é " + self.g["caminho_obrigatorio"]["texto"]
-        c["definicoes"] = {"glossario": ["caminho_obrigatorio", "missao"]}
-        errors = self.check(d)
+        enunciado = "Caminho da missão é " + self.g["caminho_obrigatorio"]["texto"]
+        errors = self.check({"glossario": ["caminho_obrigatorio", "missao"]}, enunciado)
         self.assertTrue(any("glossário" in e and "caminho_obrigatorio" in e for e in errors), errors)
 
 
-class RecomendacaoTest(unittest.TestCase):
-    def setUp(self):
-        self.schema = schema_valido()
-        self.categorias = categorias_validas()
-        self.g = _glossario()
-
-    def check(self, d):
-        return validate_diretriz(d, self.schema, self.categorias, self.g)
-
-    def test_schema_lists_vias(self):
-        self.assertEqual(self.schema["criterio"]["recomendacao"]["vias"], ["documentacao", "design", "codigo"])
-        self.assertIn("recomendacao.*", self.schema["criterio"]["definicoes"]["campos_lint"])
-
-    def test_field_is_required(self):
-        d = diretriz_valida()
-        del d["criterios"][0]["recomendacao"]
-        self.assertTrue(any("D17.1" in e and "campo obrigatório ausente: recomendacao" in e for e in self.check(d)))
-        self.assertIn("recomendacao", self.schema["criterio"]["obrigatorios"])
-        self.assertNotIn("recomendacao", self.schema["criterio"].get("opcionais", []))
-
-    def test_valid_fixture_passes(self):
-        self.assertEqual(self.check(diretriz_valida()), [])
-
-    def test_must_be_map(self):
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"] = "texto"
-        self.assertTrue(any("D17.1" in e and "recomendacao deve ser mapa" in e for e in self.check(d)))
-
-    def test_each_via_required_null_allowed(self):
-        d = diretriz_valida()
-        del d["criterios"][0]["recomendacao"]["design"]
-        self.assertTrue(any("recomendacao.design ausente" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["design"] = None
-        self.assertEqual(self.check(d), [])
-
-    def test_via_must_be_text_or_null(self):
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["codigo"] = ""
-        self.assertTrue(any("recomendacao.codigo" in e and "texto não vazio ou null" in e for e in self.check(d)))
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["codigo"] = ["x"]
-        self.assertTrue(any("recomendacao.codigo" in e for e in self.check(d)))
-
-    def test_unknown_via(self):
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["video"] = "x"
-        self.assertTrue(any("recomendacao" in e and "desconhecidas" in e and "video" in e for e in self.check(d)))
-
-    def test_at_least_one_via(self):
-        d = diretriz_valida()
-        for via in ("documentacao", "design", "codigo"):
-            d["criterios"][0]["recomendacao"][via] = None
-        self.assertTrue(any("recomendacao precisa de ao menos uma via não nula" in e for e in self.check(d)))
-
-    def test_textos_do_criterio_includes_vias_in_order(self):
-        from vygolint_catalog.validate import textos_do_criterio
-        c = diretriz_valida()["criterios"][0]
-        c["recomendacao"]["design"] = None
-        campos = [campo for campo, _ in textos_do_criterio(c)]
-        self.assertEqual(
-            [x for x in campos if x.startswith("recomendacao.")],
-            ["recomendacao.documentacao", "recomendacao.codigo"],
-        )
-        self.assertLess(campos.index("escala.nao_atendido"), campos.index("recomendacao.documentacao"))
-
-    def test_gatilho_in_recomendacao_requires_key(self):
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["design"] = "Acrescentar a cada missão uma mensagem orientadora"
-        errors = self.check(d)
-        self.assertTrue(any('"missão"' in e and "missao" in e for e in errors), errors)
-        d["criterios"][0]["definicoes"] = {"glossario": ["missao"]}
-        self.assertEqual(self.check(d), [])
-
-    def test_inline_definition_in_recomendacao_is_error(self):
-        d = diretriz_valida()
-        d["criterios"][0]["recomendacao"]["codigo"] += ". Definição: manipulador é a função chamada no erro"
-        self.assertTrue(any("recomendacao.codigo" in e and "Definição" in e for e in self.check(d)))
+if __name__ == "__main__":
+    unittest.main()

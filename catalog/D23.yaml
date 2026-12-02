@@ -4,50 +4,59 @@ diretriz: "A narrativa do jogo deve viabilizar reflexões críticas ao trabalhar
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D23.1
-    nivel: A
-    enunciado: "A narrativa apresenta ao menos um dilema, isto é, uma situação sobre o conteúdo em que o jogador toma uma posição entre ao menos duas e o jogo exibe a consequência narrativa da posição tomada"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Para Vigotski, os conceitos científicos se formam quando o sujeito os opera de modo consciente e deliberado, e não quando os recebe prontos. Uma narrativa que só informa o conteúdo mantém o jogador como receptor, enquanto um dilema o obriga a tomar posição sobre o conteúdo e a ver o resultado dessa posição, o que torna o conteúdo objeto de reflexão. Basta um dilema porque a diretriz exige que a narrativa viabilize a reflexão, e não que toda cena a produza; exigir todas as cenas dependeria de delimitar o que é uma cena. Viabilidade média: exige escrever ramos de história com consequências diferentes e ligá-los aos objetivos de aprendizagem."
-    evidencia:
-      codigo:
-        procedimento: "Localizar os pontos da narrativa em que o jogador escolhe ou digita uma opção (menus de diálogo, escolhas de história, respostas abertas) e, em cada um, verificar quais objetivos de aprendizagem a situação cita, se a escolha altera pontuação, progresso ou conclusão do desafio, e se há ramo, variável ou evento diferente para cada opção que decide a consequência exibida. Regra de desempate: se as fontes divergirem sobre uma situação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a situação conta como sem código para essa situação, e GDD que não a descreve conta como sem GDD para essa situação"
-        indicadores:
-          - "todos os pontos da narrativa com escolha ou resposta do jogador foram listados, cada um com o objetivo de aprendizagem a que se refere (mínimo 0 pontos)"
-          - "em ao menos um ponto listado, o jogo não avalia as opções como certas ou erradas, isto é, a escolha não concede, retira nem condiciona pontuação, progresso ou conclusão do desafio"
-          - "no mesmo ponto, a escolha do jogador é guardada ou lida pelo jogo e decide um ramo, variável ou evento diferente para cada posição, que exibe a consequência narrativa"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente a descrição da narrativa e identificar as situações em que o jogador toma posição: o objetivo de aprendizagem tratado, as posições possíveis, se alguma é avaliada como certa ou errada e a consequência narrativa prevista para cada posição. Regra de desempate: se as fontes divergirem sobre uma situação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a situação conta como sem código para essa situação, e GDD que não a descreve conta como sem GDD para essa situação"
-        indicadores:
-          - "o GDD lista as situações da narrativa em que o jogador toma posição, cada uma com o objetivo de aprendizagem tratado (mínimo 0 situações)"
-          - "em ao menos uma situação listada, o GDD descreve ao menos duas posições que o jogo não avalia como certas ou erradas"
-          - "na mesma situação, o GDD descreve uma consequência narrativa diferente para cada posição"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: mostra a opção escolhida e sua consequência, mas não mostra se as outras opções levariam a consequências diferentes, e a ausência de dilema no vídeo não prova que o jogo não o oferece. Registrar as situações da narrativa em que o jogador escolhe ou digita uma opção, as opções visíveis, o que o jogo exibe depois da escolha e se a situação cita objetivo de aprendizagem. Regra de desempate: se as fontes divergirem sobre uma situação, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre a situação conta como sem código para essa situação, e GDD que não a descreve conta como sem GDD para essa situação"
-        indicadores:
-          - "todas as situações da narrativa gravadas em que o jogador escolhe ou digita uma opção foram registradas com timestamp, opções visíveis e objetivo de aprendizagem a que se referem (mínimo 0 situações)"
-          - "em ao menos uma situação registrada, as opções são ao menos duas, e depois da escolha o jogo não exibe sinal de certo ou errado nem muda pontuação, progresso ou conclusão do desafio"
-          - "na mesma situação, o conteúdo exibido depois da escolha cita ou responde à posição escolhida"
-    escala:
-      atendido: "A narrativa apresenta ao menos um dilema, nos termos do enunciado e das definições"
-      parcial: "A narrativa apresenta ao menos uma situação sobre objetivo de aprendizagem em que o jogador escolhe entre ao menos duas opções, mas nenhuma situação é dilema, nos termos do enunciado e das definições (as opções são avaliadas como certas ou erradas, ou a consequência exibida não depende da opção escolhida)"
-      nao_atendido: "A narrativa não apresenta nenhuma situação sobre objetivo de aprendizagem em que o jogador escolha entre ao menos duas opções, nos termos do enunciado e das definições (inclui narrativa sem escolha do jogador e narrativa que não trata do conteúdo)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente as situações da narrativa em que o jogador toma posição, cada uma com o objetivo de aprendizagem tratado. Registrar, em ao menos uma dessas situações, ao menos duas posições que o jogo não avalia como certas ou erradas e uma consequência narrativa diferente para cada posição"
-      design: "Definir ao menos uma situação da narrativa que cite ou descreva um objetivo de aprendizagem e ofereça ao jogador ao menos duas opções. Definir que nenhuma dessas opções seja avaliada como certa ou errada, de modo que cada uma seja uma posição, nos termos das definições. Definir, para cada opção, uma consequência narrativa diferente (evento, fala de personagem ou mudança na história) que retome a opção escolhida"
-      codigo: "Acrescentar ou usar, em ao menos um ponto da narrativa que cite ou descreva um objetivo de aprendizagem, um menu de diálogo, escolha de história ou resposta aberta com ao menos duas opções. Remover dessa escolha qualquer efeito que conceda, retire ou condicione pontuação, progresso ou conclusão do desafio conforme a opção. Guardar em uma variável a opção escolhida pelo jogador. Acrescentar, para cada opção, um ramo ou evento que leia essa variável e exiba uma consequência narrativa diferente"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "narrativa": "a sequência de eventos, cenas, personagens e diálogos que o jogo apresenta ao jogador"
-        "conteúdo de aprendizagem": "o listado no documento de design (GDD) ou documento equivalente"
-        "situação trata de um objetivo de aprendizagem": "quando o texto, a fala ou a cena da situação cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem"
-        "posição": "uma opção ou resposta (escolhida ou digitada) do jogador, numa situação, que o jogo não avalia como certa ou errada, isto é, que não concede, retira nem condiciona pontuação, progresso ou conclusão do desafio conforme a opção ou resposta; alternativa que o jogo avalia como certa ou errada é múltipla escolha e não é posição"
-        "consequência narrativa": "o evento, a fala de personagem ou a mudança no cenário ou na história, exibido depois da posição, que retoma ou depende da posição escolhida (no código ou no GDD, um ramo diferente para cada posição; no vídeo, conteúdo exibido que cita ou responde à posição escolhida)"
-        "dilema": "uma situação da narrativa que trata de um objetivo de aprendizagem, em que o jogador toma uma posição entre ao menos duas e o jogo usa a posição tomada para exibir a consequência narrativa dela"
-      termos_comuns:
-        "cenário": "em «mudança no cenário ou na história» (local consequência narrativa), cenário está no sentido corrente de ambientação da história, e não no de cenário jogável (D29)"
+indicador:
+  nome: "Reflexão crítica"
+  enunciado: "Para cada objetivo de aprendizagem, a narrativa apresenta ao menos um dilema, isto é, uma situação sobre o objetivo em que o jogador toma uma posição entre ao menos duas e o jogo exibe a consequência narrativa da posição tomada"
+  forma: unidades
+  calculo: razao
+  unidade: objetivo_de_aprendizagem
+  numerador: "objetivos de aprendizagem tratados por ao menos um dilema"
+  denominador: "objetivos de aprendizagem"
+  cobertura: "objetivos de aprendizagem observados ÷ objetivos de aprendizagem existentes"
+  denominador_zero: "O GDD ou documento equivalente não lista objetivos de aprendizagem: não há objetivo de aprendizagem a contar"
+  definicoes:
+    glossario: [objetivo_de_aprendizagem, documentacao_equivalente, desafio, missao, minijogo]
+    locais:
+      "narrativa": "a sequência de eventos, cenas, personagens e diálogos que o jogo apresenta ao jogador"
+      "situação trata de um objetivo de aprendizagem": "quando o texto, a fala ou a cena da situação cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem; uma situação pode tratar de mais de um objetivo e conta para cada um deles"
+      "posição": "uma opção ou resposta (escolhida ou digitada) do jogador, numa situação, que o jogo não avalia como certa ou errada, isto é, que não concede, retira nem condiciona pontuação, progresso ou conclusão do desafio conforme a opção ou resposta; a alternativa que o jogo avalia como certa ou errada é múltipla escolha e não é posição"
+      "consequência narrativa": "o evento, a fala de personagem ou a mudança na ambientação ou na história, exibido depois da posição, que retoma ou depende da posição escolhida (no código ou no GDD, um ramo diferente para cada posição; no vídeo, conteúdo exibido que cita ou responde à posição escolhida)"
+      "dilema": "uma situação da narrativa que trata de um objetivo de aprendizagem, em que o jogador toma uma posição entre ao menos duas e o jogo usa a posição tomada para exibir a consequência narrativa dela"
+  evidencia:
+    codigo:
+      procedimento: "Localizar os pontos da narrativa em que o jogador escolhe ou digita uma opção (menus de diálogo, escolhas de história, respostas abertas). Em cada um, verificar quais objetivos de aprendizagem a situação cita, se a escolha altera pontuação, progresso ou conclusão do desafio, e se há ramo, variável ou evento diferente para cada opção, que decide a consequência exibida. Marcar, para cada objetivo de aprendizagem da lista do GDD ou documento equivalente, se ao menos um dilema trata dele. O código percorre toda a narrativa e por isso decide também o objetivo de que nenhum dilema trata; a lista de objetivos vem do documento"
+      sinais:
+        - "a situação cita ou descreve conceito, fato ou procedimento de um objetivo de aprendizagem"
+        - "a escolha não concede, retira nem condiciona pontuação, progresso ou conclusão do desafio: as opções são posições"
+        - "a escolha do jogador é guardada ou lida pelo jogo e decide um ramo, variável ou evento diferente para cada posição, que exibe a consequência narrativa"
+        - "a situação em que as opções são avaliadas como certas ou erradas, ou em que a consequência é a mesma para qualquer opção, não é dilema"
+    documentacao:
+      procedimento: "Tomar a lista de objetivos de aprendizagem do GDD ou documento equivalente. Verificar na descrição da narrativa as situações em que o jogador toma posição: o objetivo de aprendizagem tratado, as posições possíveis, se alguma é avaliada como certa ou errada e a consequência narrativa prevista para cada posição. Marcar, para cada objetivo de aprendizagem, se ao menos um dilema trata dele. O documento mostra o total de objetivos de aprendizagem; o documento que descreve a narrativa inteira decide também o objetivo de que nenhum dilema trata"
+      sinais:
+        - "o documento descreve a situação com ao menos duas posições que o jogo não avalia como certas ou erradas"
+        - "o documento descreve uma consequência narrativa diferente para cada posição"
+        - "a situação descrita sem dizer o que ocorre depois de cada opção não decide o objetivo de que trata, que conta como não observado se nenhum outro dilema trata dele"
+    video:
+      procedimento: "Registrar, com o instante, as situações da narrativa em que o jogador escolhe ou digita uma opção, as opções visíveis, o que o jogo exibe depois da escolha e o objetivo de aprendizagem que a situação cita. Marcar como tratado por dilema o objetivo de aprendizagem de cada situação que é dilema. O vídeo mostra a opção escolhida e a consequência dela, e não o que as outras opções produziriam; sozinho, não permite afirmar que nenhum dilema trata de um objetivo, e o objetivo sem dilema gravado conta como não observado. A lista de objetivos vem do GDD ou documento equivalente"
+      sinais:
+        - "as opções visíveis são ao menos duas, e depois da escolha o jogo não exibe sinal de certo ou errado nem muda pontuação, progresso ou conclusão do desafio"
+        - "o conteúdo exibido depois da escolha cita ou responde à posição escolhida"
+        - "a situação cita ou descreve conceito, fato ou procedimento de um objetivo de aprendizagem"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente as situações da narrativa em que o jogador toma posição, cada uma com o objetivo de aprendizagem tratado. Registrar, para cada objetivo de aprendizagem, ao menos uma situação com ao menos duas posições que o jogo não avalia como certas ou erradas e uma consequência narrativa diferente para cada posição"
+    design: "Definir, para cada objetivo de aprendizagem sem dilema, uma situação da narrativa que cite ou descreva o objetivo e ofereça ao jogador ao menos duas opções. Definir que nenhuma dessas opções seja avaliada como certa ou errada, de modo que cada uma seja uma posição, nos termos das definições. Definir, para cada opção, uma consequência narrativa diferente (evento, fala de personagem ou mudança na história) que retome a opção escolhida"
+    codigo: "Acrescentar ou usar, para cada objetivo de aprendizagem sem dilema, um ponto da narrativa que cite ou descreva o objetivo, com menu de diálogo, escolha de história ou resposta aberta de ao menos duas opções. Remover dessa escolha qualquer efeito que conceda, retire ou condicione pontuação, progresso ou conclusão do desafio conforme a opção. Guardar em uma variável a opção escolhida pelo jogador. Acrescentar, para cada opção, um ramo ou evento que leia essa variável e exiba uma consequência narrativa diferente"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D23 de Carvalho (2020), da categoria Mediação. A reflexão crítica é o que leva o jogador de receber o conteúdo a tomar posição sobre ele. O valor diz à equipe de desenvolvimento sobre quais conteúdos a narrativa só informa e ao professor quais conteúdos o jogo põe em discussão."
+    validade: "Para Vigotski, os conceitos científicos se formam quando o sujeito os opera de modo consciente e deliberado, e não quando os recebe prontos. Uma narrativa que só informa o conteúdo mantém o jogador como receptor, enquanto um dilema o obriga a tomar posição sobre o conteúdo e a ver o resultado dessa posição, o que torna o conteúdo objeto de reflexão. O indicador operacionaliza «viabilizar reflexões críticas ao trabalhar os conteúdos» como a fração dos objetivos de aprendizagem que têm ao menos um dilema. Ele mede a oportunidade de reflexão que a narrativa oferece; não mede se o jogador reflete, a qualidade do dilema nem a reflexão provocada por outros meios, como a discussão conduzida pelo professor (D22)."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em decidir se uma situação trata de um objetivo de aprendizagem; em separar a posição da alternativa avaliada como certa ou errada, quando o efeito sobre o progresso é indireto; e, só com vídeo, em decidir se o conteúdo exibido depende da posição escolhida. As definições locais tratam dos três. A lista de objetivos de aprendizagem vem do documento e não depende do avaliador. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança o jogo cujo GDD ou documento equivalente lista objetivos de aprendizagem. Sem essa lista o denominador é zero e o valor é 0, com o motivo registrado. No jogo sem narrativa, nenhum objetivo tem dilema, e o valor é 0."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada objetivo de aprendizagem que ganha um dilema sobe o valor em 1 ÷ número de objetivos de aprendizagem. Com 4 objetivos listados, cada um vale 25 pontos percentuais."
+    especificidade: "O valor não muda com gráficos ou dificuldade. Muda, sem que a narrativa tenha mudado, quando a lista de objetivos de aprendizagem do documento é alterada: fundir objetivos ou tirar da lista os que não têm dilema sobe o valor. O segundo dilema sobre o mesmo objetivo não muda o valor. Por isso a comparação entre versões deve olhar o numerador e o denominador."
+    transparencia_metodologica: "A fórmula e as definições de narrativa, posição, consequência narrativa e dilema estão neste arquivo. Escolhas declaradas: a unidade é o objetivo de aprendizagem, e não a cena, porque a diretriz fala em trabalhar os conteúdos e a cena não tem delimitação estável; basta um dilema por objetivo; a escolha avaliada como certa ou errada não conta; todo objetivo pesa igual."
+    comunicabilidade: "Lê-se como «de cada 100 conteúdos que o jogo se propõe a ensinar, tantos aparecem em ao menos um dilema, em que o jogador toma posição e vê a consequência». O relatório lista os objetivos com dilema e os sem dilema, com a situação que serve de prova."
+    factibilidade: "Sem o GDD ou documento equivalente não há lista de objetivos, e o indicador não se calcula. Com o código, o custo é médio: é preciso localizar as escolhas da narrativa e seguir os ramos. Com o documento, depende de ele descrever a consequência de cada posição. Com o vídeo, só se vê o dilema que o jogador gravado encontrou, e a cobertura tende a ser baixa."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por objetivo de aprendizagem. Não se decompõe por missão, por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

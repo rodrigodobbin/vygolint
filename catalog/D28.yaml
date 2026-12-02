@@ -4,44 +4,55 @@ diretriz: "A proposta de narrativa deve despertar a curiosidade"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D28.1
-    nivel: AA
-    enunciado: "A abertura de cada missão apresenta ao menos um dispositivo cuja resolução só é exibida depois de o jogador executar ao menos uma ação do objetivo da missão"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: alta
-      texto: "Em Vigotski a situação imaginária define o jogo e cria uma zona de desenvolvimento, e a motivação é função da atividade; a narrativa sustenta esse papel quando deixa em aberto algo que a própria atividade resolve. A diretriz fala em despertar curiosidade, que é reação do jogador e varia entre jogadores, por isso o critério não mede curiosidade: verifica a presença de um dispositivo de projeto (pergunta explícita, evento sem desfecho ou informação retida) que só se resolve ao jogar. A essencialidade é média porque a motivação também vem dos desafios (D29) e das escolhas do jogador (D24, D25); escrever a abertura de cada missão não exige recurso técnico, viabilidade alta."
-    evidencia:
-      codigo: null
-      documentacao:
-        procedimento: "Verificar no roteiro da narrativa, no GDD ou em documento equivalente, para cada missão, o texto ou a descrição da abertura e o texto ou a descrição da resolução, anotando em que ponto da missão a resolução é exibida. Regra de desempate: se as fontes divergirem sobre uma missão, vale o GDD; sem GDD, o vídeo; GDD que não descreve a missão conta como sem GDD para essa missão, e o vídeo que mostra a abertura mas não mostra a resolução não confirma o dispositivo"
-        indicadores:
-          - "o roteiro, GDD ou documento equivalente traz o texto ou a descrição da abertura de cada missão (mínimo 0 missões)"
-          - "em cada missão listada, a abertura contém ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida)"
-          - "para cada dispositivo, o documento descreve a resolução em trecho que o jogo libera depois de o jogador executar ao menos uma ação do objetivo da missão, e não na abertura; dispositivo resolvido na própria abertura não conta"
-          - "se ao menos uma missão tem dispositivo, nos termos da definição, e ao menos outra não tem, anotar (indica o estado parcial)"
-      video:
-        procedimento: "O vídeo só confirma a evidência do documento: mostra a abertura e a resolução das missões gravadas, mas a ausência de dispositivo no vídeo não prova que o jogo não o tem, e o vídeo que termina antes da resolução não a mostra. Registrar, em cada missão gravada, a abertura (timestamp e texto ou fala), os dispositivos nela presentes e o trecho posterior em que aparece a resolução. Regra de desempate: se as fontes divergirem sobre uma missão, vale o GDD; sem GDD, o vídeo; GDD que não descreve a missão conta como sem GDD para essa missão, e o vídeo que mostra a abertura mas não mostra a resolução não confirma o dispositivo"
-        indicadores:
-          - "a abertura de cada missão presente no vídeo foi registrada com timestamp e texto ou fala (mínimo 1 missão)"
-          - "cada abertura registrada contém ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida)"
-          - "a resolução de cada dispositivo não aparece na abertura e aparece em trecho posterior, exibido depois de o jogador executar ao menos uma ação do objetivo da missão; se o vídeo termina antes da resolução, anotar resolução não observada, caso em que o dispositivo não é confirmado pelo vídeo"
-    escala:
-      atendido: "A abertura de cada missão apresenta ao menos um dispositivo cuja resolução só é exibida depois de o jogador executar ao menos uma ação do objetivo da missão, nos termos do enunciado e das definições"
-      parcial: "Ao menos uma missão tem abertura com dispositivo cuja resolução só é exibida depois de o jogador executar ao menos uma ação do objetivo, nos termos do enunciado e das definições, e ao menos outra missão não tem"
-      nao_atendido: "Nenhuma missão tem abertura com dispositivo cuja resolução só seja exibida depois de o jogador executar ao menos uma ação do objetivo, nos termos do enunciado e das definições (inclui abertura sem pergunta, evento sem desfecho ou informação retida, e dispositivo resolvido na própria abertura)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada missão, o texto ou a descrição da abertura, com ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida). Registrar, para cada dispositivo, o texto ou a descrição da resolução e o ponto da missão em que a resolução é exibida, depois de o jogador executar ao menos uma ação do objetivo da missão"
-      design: "Incluir na abertura de cada missão ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida) que a própria abertura não resolva. Definir, para cada dispositivo, a resolução (resposta, desfecho ou revelação) em trecho da narrativa exibido depois de o jogador executar ao menos uma ação do objetivo da missão, e nunca na abertura"
-      codigo: null
-    depende_de: []
-    definicoes:
-      glossario: [missao, documentacao_equivalente]
-      locais:
-        "narrativa": "a sequência de eventos, cenas, personagens e diálogos que o jogo apresenta ao jogador"
-        "abertura da missão": "o trecho da narrativa (texto, fala, cena ou legenda) exibido antes de o jogador poder executar a primeira ação do objetivo da missão"
-        "dispositivo": "um destes elementos presentes na abertura: pergunta explícita (frase interrogativa, dirigida ao jogador ou dita por personagem, sobre eventos, personagens ou mundo da narrativa e que a abertura não responde; enunciado de questão que o jogador deve responder como parte do desafio não conta, e pergunta retórica sobre o conteúdo de aprendizagem, e não sobre eventos, personagens ou mundo da narrativa, conta somente se a própria narrativa a responde em trecho liberado depois de o jogador executar ao menos uma ação do objetivo da missão), evento sem desfecho (evento narrado, como um desaparecimento, uma ameaça ou um problema, cujo desfecho a abertura não mostra; o enunciado do objetivo da própria missão, isto é, o que o jogador deve fazer, não conta como evento sem desfecho) ou informação retida (afirmação, na abertura, de que algo é desconhecido ou está oculto, como um segredo ou uma identidade ainda não revelada)"
-        "resolução do dispositivo": "a resposta, o desfecho ou a revelação, exibida em trecho da narrativa que o jogo libera depois de o jogador executar ao menos uma ação do objetivo da missão, e nunca na abertura"
-      termos_comuns:
-        "desafio": "em «como parte do desafio» (local dispositivo), desafio está no sentido corrente de tarefa que a missão propõe ao jogador, e não no de unidade do glossário"
+indicador:
+  nome: "Curiosidade"
+  enunciado: "A abertura de cada missão apresenta ao menos um dispositivo cuja resolução só é exibida depois de o jogador executar ao menos uma ação do objetivo da missão"
+  forma: unidades
+  calculo: razao
+  unidade: missao
+  numerador: "missões cuja abertura tem ao menos um dispositivo com resolução exibida só depois de uma ação do objetivo da missão"
+  denominador: "missões"
+  cobertura: "missões observadas ÷ missões existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "narrativa": "a sequência de eventos, cenas, personagens e diálogos que o jogo apresenta ao jogador"
+      "abertura da missão": "o trecho da narrativa (texto, fala, cena ou legenda) exibido antes de o jogador poder executar a primeira ação do objetivo da missão"
+      "dispositivo": "um destes elementos presentes na abertura: pergunta explícita (frase interrogativa, dirigida ao jogador ou dita por personagem, sobre eventos, personagens ou mundo da narrativa e que a abertura não responde; enunciado de questão que o jogador deve responder como parte da tarefa da missão não conta, e pergunta retórica sobre o conteúdo de aprendizagem, e não sobre eventos, personagens ou mundo da narrativa, conta somente se a própria narrativa a responde em trecho liberado depois de o jogador executar ao menos uma ação do objetivo da missão), evento sem desfecho (evento narrado, como um desaparecimento, uma ameaça ou um problema, cujo desfecho a abertura não mostra; o enunciado do objetivo da própria missão, isto é, o que o jogador deve fazer, não conta como evento sem desfecho) ou informação retida (afirmação, na abertura, de que algo é desconhecido ou está oculto, como um segredo ou uma identidade ainda não revelada)"
+      "resolução do dispositivo": "a resposta, o desfecho ou a revelação, exibida em trecho da narrativa que o jogo libera depois de o jogador executar ao menos uma ação do objetivo da missão, e nunca na abertura"
+      "escopo": "este indicador mede a presença do dispositivo na abertura e o ponto em que ele se resolve, e não a curiosidade do jogador, que varia de um jogador para outro; o incentivo à exploração é medido em D29"
+  evidencia:
+    codigo: null
+    documentacao:
+      procedimento: "Verificar no roteiro da narrativa, no GDD ou em documento equivalente, para cada missão, o texto ou a descrição da abertura e o texto ou a descrição da resolução, anotando em que ponto da missão a resolução é exibida. Marcar, em cada missão, se a abertura tem dispositivo com resolução depois de uma ação do objetivo. O documento mostra o total de missões quando lista todas"
+      sinais:
+        - "o documento traz o texto ou a descrição da abertura da missão"
+        - "a abertura contém ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida)"
+        - "o documento descreve a resolução do dispositivo em trecho que o jogo libera depois de o jogador executar ao menos uma ação do objetivo da missão, e não na abertura; o dispositivo resolvido na própria abertura não conta"
+        - "a missão citada sem o texto nem a descrição da abertura conta como existente e não observada"
+    video:
+      procedimento: "Registrar, em cada missão gravada, a abertura (o instante e o texto ou a fala), os dispositivos nela presentes e o trecho posterior em que aparece a resolução de cada um. O vídeo só decide a missão de que mostra a abertura inteira; quando a abertura tem dispositivo e o vídeo termina antes da resolução, a missão conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista"
+      sinais:
+        - "a abertura da missão aparece inteira, com texto legível ou fala audível"
+        - "a abertura contém ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida)"
+        - "a resolução do dispositivo não aparece na abertura e aparece em trecho posterior, exibido depois de o jogador executar ao menos uma ação do objetivo da missão"
+        - "a abertura gravada inteira não contém dispositivo algum: a missão está observada e não conta no numerador"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada missão, o texto ou a descrição da abertura, com ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida). Registrar, para cada dispositivo, o texto ou a descrição da resolução e o ponto da missão em que a resolução é exibida, depois de o jogador executar ao menos uma ação do objetivo da missão"
+    design: "Incluir na abertura de cada missão ao menos um dispositivo (pergunta explícita, evento sem desfecho ou informação retida) que a própria abertura não resolva. Definir, para cada dispositivo, a resolução (resposta, desfecho ou revelação) em trecho da narrativa exibido depois de o jogador executar ao menos uma ação do objetivo da missão, e nunca na abertura"
+    codigo: null
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D28 de Carvalho (2020), da categoria Lúdico. A narrativa é o que dá ao jogador uma razão para agir antes de qualquer recompensa. O valor diz à equipe de roteiro quais aberturas de missão reescrever."
+    validade: "Em Vigotski a situação imaginária define o jogo e cria uma zona de desenvolvimento, e a motivação é função da atividade; a narrativa sustenta esse papel quando deixa em aberto algo que a própria atividade resolve. A diretriz fala em despertar curiosidade, que é reação do jogador e varia entre jogadores; por isso o indicador não mede curiosidade. Ele operacionaliza a diretriz como a presença, na abertura da missão, de um dispositivo de projeto (pergunta explícita, evento sem desfecho ou informação retida) que só se resolve ao jogar. Não mede a qualidade do roteiro nem se o dispositivo interessa ao público-alvo. A motivação que vem dos desafios (D29) e das escolhas do jogador (D24, D25) fica de fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em separar o evento sem desfecho do enunciado do objetivo da missão; em decidir onde termina a abertura; e em reconhecer a resolução quando ela vem diluída em vários trechos. As definições locais tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo e todas as missões: a missão sem narrativa alguma tem abertura sem dispositivo e não conta no numerador. Os minijogos jogados à parte das missões ficam de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada missão cuja abertura ganha um dispositivo resolvido só depois da ação sobe o valor em 1 ÷ número de missões. No jogo com uma só missão, o valor só pode ser 0% ou 100%."
+    especificidade: "O valor não muda com gráficos, dificuldade ou mecânica. Basta um dispositivo por abertura: uma pergunta protocolar acrescentada a cada missão sobe o valor sem que a narrativa tenha ficado mais instigante. Dividir ou fundir missões muda o valor sem que o roteiro tenha mudado."
+    transparencia_metodologica: "A fórmula e as definições de abertura, dispositivo e resolução estão neste arquivo. Escolhas declaradas: o indicador mede o dispositivo, e não a reação do jogador; basta um dispositivo por abertura; o dispositivo resolvido na própria abertura não conta; o enunciado do objetivo da missão não é evento sem desfecho; toda missão pesa igual."
+    comunicabilidade: "Lê-se como «em tantos por cento das missões, a abertura deixa algo em aberto que o jogador só descobre jogando». O relatório lista, por missão, o dispositivo encontrado e o ponto em que ele se resolve."
+    factibilidade: "O código não é fonte deste indicador: a narrativa não se lê nele com segurança. Com o roteiro ou o GDD, o custo é baixo quando o documento traz a abertura de cada missão. Com o vídeo, é preciso que a gravação mostre a abertura inteira e siga até a resolução, o que exige missões gravadas do início ao fim."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por missão e, entre as que contam, pelo tipo de dispositivo (pergunta explícita, evento sem desfecho, informação retida). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

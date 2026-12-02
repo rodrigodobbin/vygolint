@@ -1,13 +1,13 @@
 ---
 name: using-vygolint
-description: Use when a session starts with the vygolint plugin installed - explains what vygolint evaluates, which skill to use for evaluating a game, grading one criterion or turning gameplay video into evidence, and where the catalog and rules live
+description: Use when a session starts with the vygolint plugin installed - explains what vygolint evaluates, which skill to use for evaluating a game, filling in one indicator or turning gameplay video into evidence, and where the catalog and rules live
 ---
 
 # Usando o vygolint
 
-O vygolint avalia um jogo educacional digital contra 43 critérios próprios, com níveis A, AA e AAA, derivados das 40 diretrizes de Carvalho (2020) para jogos sociointeracionistas. Entradas: código, documentação (GDD ou documento equivalente) e vídeos de gameplay.
+O vygolint mede um jogo educacional digital com 40 indicadores próprios, um para cada uma das 40 diretrizes de Carvalho (2020) para jogos sociointeracionistas. Cada indicador tem um valor de 0 a 100% e uma cobertura (quanto do jogo as fontes mostraram); o resultado é um perfil de 12 índices, um por categoria, sem nota única nem nível. Entradas: código, documentação (GDD ou documento equivalente) e vídeos de gameplay.
 
-> O resultado de uma avaliação vygolint expressa conformidade com os critérios do vygolint, derivados das diretrizes de Carvalho (2020), e não classifica o jogo como sociointeracionista.
+> O resultado de uma avaliação vygolint mede a aderência do jogo aos indicadores do vygolint, derivados das diretrizes de Carvalho (2020), e não classifica o jogo como sociointeracionista.
 
 ## Raiz do plugin
 
@@ -38,22 +38,22 @@ Sem essas linhas (harness sem hook), teste você mesmo: `python3 -c "import yaml
 
 | Pedido | Skill |
 |---|---|
-| "avalie este jogo", "relatório de conformidade", "quais diretrizes o jogo atende" | `vygolint-avaliar` |
-| graduar um critério isolado (ex.: "o jogo atende D17.1?") | `vygolint-criterio` |
+| "avalie este jogo", "relatório de aderência", "quanto o jogo segue as diretrizes" | `vygolint-avaliar` |
+| preencher um indicador isolado (ex.: "quanto vale D17 neste jogo?") | `vygolint-indicador` |
 | há vídeo de gameplay bruto para usar como evidência | `vygolint-video` (chamada por `vygolint-avaliar`) |
 
 ## Onde está cada coisa
 
 - Catálogo: `${VYGOLINT_ROOT}/catalog/D01.yaml` … `D40.yaml`; glossário em `${VYGOLINT_ROOT}/catalog/definicoes.yaml`; categorias em `${VYGOLINT_ROOT}/catalog/categorias.yaml`; versão legível em `${VYGOLINT_ROOT}/docs/catalogo.md`.
-- Regras de grau, nível, agregação e relatório: `${VYGOLINT_ROOT}/docs/conformidade.md`.
-- Esqueleto da avaliação: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_scaffold.py" --help` (cabeçalho e as 43 entradas de `avaliacao.yaml`).
+- Regras de cálculo, cobertura, índice, leitura e relatório: `${VYGOLINT_ROOT}/docs/regras.md`.
+- Esqueleto da avaliação: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_scaffold.py" --help` (cabeçalho e as 40 entradas de `avaliacao.yaml`, mais `inventario.md`).
 - Áudio de um vídeo: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_audio.py" <vídeo> --out <pasta>` (trechos com som; chamado por `vygolint-video`).
-- Relatório: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_report.py" <pasta>/avaliacao.yaml` ; valida, confere o lugar das provas e gera os relatórios (`--strict` na entrega; `--status` para ver quantos critérios faltam e qual é o próximo).
-- Comparação entre duas avaliações: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_diff.py" <antes>/resultado.yaml <depois>/resultado.yaml` (nível, contagem por grau e critérios que mudaram).
+- Relatório: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_report.py" <pasta>/avaliacao.yaml` ; valida, confere o lugar das provas e gera os relatórios (`--strict` na entrega; `--status` para ver quantos indicadores faltam e qual é o próximo).
+- Comparação entre duas avaliações: `"${VYGOLINT_PYTHON}" "${VYGOLINT_ROOT}/scripts/vygolint_diff.py" <antes>/resultado.yaml <depois>/resultado.yaml` (diferença de valor e de cobertura por indicador e por categoria).
 
 ## Regras fixas
 
-1. O agente julga grau e provas por critério; nunca calcula nível, contagem ou bloqueio: isso é do script.
+1. O agente conta unidades e registra, para cada uma, se atende e a prova; nunca calcula valor, índice ou cobertura: isso é do script.
 2. Toda prova aponta um lugar: `arquivo:linha`, `documento p. N` ou `vídeo hh:mm:ss`.
-3. Não existe "não se aplica" por falta de recurso; só `fora_do_contexto` por aplicabilidade (D22, sala de aula) e `nao_avaliado` por falta de evidência, sempre com razão.
-4. O relatório nunca rotula o jogo; repita a cláusula acima ao entregar.
+3. Não existe "não se aplica" por falta de recurso; só `fora_do_contexto` por aplicabilidade (D22, sala de aula), com razão. Falta de evidência reduz a cobertura e pede `observacao`; não vira `false`.
+4. Valor e cobertura andam juntos, e o relatório nunca rotula o jogo; repita a cláusula acima ao entregar.

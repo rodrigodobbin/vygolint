@@ -7,11 +7,7 @@
 > vygolint não ordena as diretrizes, não atribui nível e não resume o jogo em um número
 > único: o resultado é um perfil.
 
-**Nota de transição.** Este documento descreve o modelo de indicadores, índices e
-cobertura, que substitui o modelo de graus e níveis da versão 0.4.0. Enquanto a migração
-não termina, o catálogo, os scripts e as skills ainda aplicam as regras antigas, descritas
-em `docs/conformidade.md`. Esta nota e aquele arquivo saem quando os scripts passarem a
-aplicar as regras daqui.
+Este documento substitui `docs/conformidade.md`, do modelo de graus e níveis da versão 0.4.0.
 
 ## 1. Vocabulário
 
@@ -75,6 +71,8 @@ não é contável no jogo. O valor fino não é meta: mede-se fino onde a mediç
 - **Denominador zero.** Quando as fontes mostram que o jogo não tem nenhuma unidade do
   denominador (por exemplo, nenhum objetivo de aprendizagem listado, para D02, D23, D25 e
   D31; nenhum erro possível, para D40), o indicador vale 0 e o relatório registra o motivo.
+  A cobertura conta 1: a fonte que prova que não há unidade mostrou o denominador inteiro.
+  O total zero precisa de prova, como qualquer total (seção 10).
 - **Fora do contexto.** O indicador cuja `aplicabilidade` não é satisfeita no contexto
   declarado da avaliação (D22, quando o jogo não é aplicado em sala de aula) não é
   calculado, não entra no índice da categoria e é listado no relatório com a razão. O
@@ -107,6 +105,9 @@ valor é apresentado sem a cobertura.
   total; sem isso, vale a regra do total desconhecido.
 - **Média de razões.** A cobertura é a média das coberturas das partes; em D17, mensagens
   observadas ÷ mensagens existentes.
+- **Denominador zero.** Quando uma fonte mostra que o jogo não tem nenhuma unidade (2.3), a
+  cobertura conta 1. O valor 0 com cobertura 1 lê-se "o jogo não faz" (seção 8), e não
+  "quase não vimos".
 
 ### 3.2 Total desconhecido
 
@@ -226,10 +227,14 @@ dois, e 0,5 conta como alto. É uma convenção provisória do vygolint.
 | Cobertura 0 | a fonte que falta, entre as que o indicador aceita, e o que ela precisa mostrar |
 | Cobertura parcial | os itens não vistos e a fonte que os mostraria |
 | Total desconhecido | entregar código ou documentação para contar as unidades |
-| Denominador zero | o que precisa existir para haver denominador (por exemplo, a lista de objetivos de aprendizagem no GDD ou documento equivalente) |
 
 O que a fonte precisa mostrar é reproduzido de `evidencia.<fonte>.procedimento` do
 catálogo; o relatório não inventa esse texto.
+
+O indicador de denominador zero não entra aqui, porque a cobertura dele é 1 (3.1): nada
+falta ver. Ele vai para "o que mudar" (seção 9), com o motivo do catálogo, que diz o que
+precisa existir para haver denominador (por exemplo, a lista de objetivos de aprendizagem
+no GDD ou documento equivalente).
 
 - **Consistência.** `depende_de` é lista de grupos de indicadores. O indicador com valor
   maior que 0 em que, em algum grupo, todos os indicadores de que depende valem 0 gera um
@@ -247,8 +252,9 @@ Todo relatório contém, nesta ordem:
    `relatorio.html`);
 3. por categoria, os indicadores: valor em percentual, numerador e denominador, cobertura e
    a leitura da seção 8;
-4. o que mudar: os indicadores com valor abaixo de 1 e alguma evidência, começando pelos de
-   valor baixo e cobertura alta, cada um com a `recomendacao` do catálogo na via que cabe à
+4. o que mudar: os indicadores com valor abaixo de 1 e alguma evidência (a prova de que o
+   jogo não tem nenhuma unidade conta como evidência), começando pelos de valor baixo e
+   cobertura alta, cada um com a `recomendacao` do catálogo na via que cabe à
    evidência disponível (código avaliado: `codigo`; só documentação: `documentacao` e
    `design`; só vídeo: `design` e `codigo`; documentação e vídeo: as três; via escolhida
    nula: as demais não nulas), contextualizada pelos itens que não atendem;
@@ -272,18 +278,34 @@ valor, índice nem recomendação fora do catálogo.
   modo que todo vídeo e todo documento do escopo deve ser analisado, e estar no escopo não
   faz de um documento GDD ou documento equivalente), `contexto.fontes_externas` (opcional:
   fonte → lista de textos, para fonte usada que não está na máquina da avaliação);
-- `indicadores`: uma entrada por indicador do catálogo (os 40), com:
-  - os itens examinados (unidades ou componentes), cada um com o resultado e a prova por
-    fonte usada;
-  - o total de unidades existentes, com a prova da fonte que o mostra, ou a marca de total
-    desconhecido;
-  - `justificativa_conflito` e o resultado adotado, nos itens em que vídeo e documentação
-    divergem sem código que decida;
-  - `fora_do_contexto` com `razao`, no lugar dos itens, quando a aplicabilidade não é
+- `indicadores`: uma entrada por indicador do catálogo (os 40), na forma que o catálogo
+  declara para ele:
+  - **unidades:** `total` e `unidades`; cada unidade tem `nome` e, por fonte usada, `atende`
+    (true ou false) e `provas`;
+  - **componentes:** `componentes`, com uma entrada por componente da lista do catálogo e,
+    por fonte usada, `presente` (true ou false) e `provas`; o vídeo registra presença, e não
+    ausência (3.1);
+  - **média por unidade:** cada unidade traz os seus `itens` e o `total` deles (D17), ou os
+    seus `componentes` e, quando o catálogo a tem, a `condicao` (D19, D40); nesta segunda
+    forma a unidade só conta como observada com tudo decidido;
+  - **média de partes:** `partes`, com um bloco por parte, na forma da parte;
+  - **tempo (D10):** `tempo`, com o tempo gravado fora dos trechos passivos
+    (`fora_dos_trechos`, medido no vídeo) ou, sem vídeo, a duração de jogo declarada
+    (`declarado`, da documentação); o `total_do_jogo`; e os `trechos` passivos, cada um com
+    o comprimento integral em segundos por fonte;
+  - `total` é o texto `desconhecido` ou um mapa com `valor`, `fonte` e `prova`; o total
+    pode vir de qualquer fonte do contexto. O item listado sem fonte existe e não foi
+    observado;
+  - `justificativa_conflito` e `resultado_adotado` (true ou false), no item em que vídeo e
+    documentação divergem sem código que decida;
+  - `observacao`, obrigatória quando nenhum item foi observado: qual fonte faltou, ou o que
+    as fontes não mostraram;
+  - `fora_do_contexto: true` com `razao`, no lugar dos itens, quando a aplicabilidade não é
     satisfeita.
 
 O avaliador não registra valor, índice nem cobertura: isso é do script. O formato campo a
-campo é o do esqueleto gerado por `scripts/vygolint_scaffold.py`.
+campo é o do esqueleto gerado por `scripts/vygolint_scaffold.py`, que traz,
+em comentário, um modelo de entrada preenchida para cada indicador.
 
 `inventario.md` lista as unidades do jogo que servem de denominador (missões, minijogos,
 cenários jogáveis, objetivos de aprendizagem, pontos de feedback e as demais), e uma linha

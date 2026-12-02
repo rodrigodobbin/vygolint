@@ -1,20 +1,53 @@
-# Esquema do catálogo vygolint. Lido por scripts/vygolint_catalog/validate.py.
+# Esquema do catálogo de indicadores (modelo de indicadores, índices e cobertura;
+# docs/regras.md). Lido por scripts/vygolint_catalog/indicadores.py.
+#
+# Um arquivo por diretriz, com um indicador (mapa `indicador`). Campos de cálculo, por
+# forma e por cálculo (o validador exige os da coluna e recusa os demais):
+#
+#   calculo: razao
+#     forma: unidades      unidade, numerador, denominador, denominador_zero
+#     forma: componentes   componentes, justificativa_da_forma
+#     forma: tempo         numerador, denominador
+#   calculo: media_por_unidade   (forma: unidades)
+#     unidade, denominador_zero e:
+#       item, numerador, denominador   quando se contam itens do glossário em cada unidade
+#       componentes                    quando se decide uma lista fixa em cada unidade
+#     condicao (opcional): a razão da unidade só vale quando a condição é satisfeita
+#   calculo: media_de_partes
+#     partes: lista de duas ou mais razões, cada uma com chave, nome, forma e os campos
+#     de `calculo: razao` da sua forma. O indicador não declara forma.
+#
+# `unidade` e `item` são chaves de catalog/definicoes.yaml com `unidade: true`.
+# `denominador_zero` é o motivo que o relatório escreve quando o jogo não tem nenhuma
+# unidade; é null quando isso não pode ocorrer (todo jogo tem ao menos uma missão).
+# `componentes` é lista de {chave, texto}.
 diretriz:
-  obrigatorios: [id, categoria, diretriz, fonte, modalidade, aplicabilidade, criterios]
+  obrigatorios: [id, categoria, diretriz, fonte, modalidade, aplicabilidade, indicador]
   id_padrao: '^D(0[1-9]|[1-3][0-9]|40)$'
-  modalidade: [deve, pode]
-criterio:
-  obrigatorios: [id, nivel, enunciado, nivel_justificativa, evidencia, escala, recomendacao, depende_de]
-  id_padrao: '^D(0[1-9]|[1-3][0-9]|40)\.[1-9]$'
-  nivel: [A, AA, AAA]
-  essencialidade: [alta, media, baixa]
-  viabilidade: [alta, media, baixa]
-  fontes_evidencia: [codigo, documentacao, video]
-  escala: [atendido, parcial, nao_atendido]
-  opcionais: [definicoes]
+  modalidade: [deve, pode]   # registro da redação de Carvalho (2020); não altera o cálculo
+indicador:
+  obrigatorios: [nome, enunciado, calculo, cobertura, definicoes, evidencia, recomendacao, depende_de, ficha]
+  campos_de_calculo: [forma, unidade, item, numerador, denominador, denominador_zero, componentes, justificativa_da_forma, condicao, partes]
+  formas: [unidades, componentes, tempo]
+  calculos: [razao, media_por_unidade, media_de_partes]
+  fontes_evidencia: [codigo, documentacao, video]   # cada fonte: null ou {procedimento, sinais}
   recomendacao:
     vias: [documentacao, design, codigo]   # cada via: texto não vazio ou null; ao menos uma não nula
   definicoes:
-    chaves: [glossario, locais, termos_comuns]   # glossario: lista de chaves de definicoes.yaml; locais: {termo: texto}; termos_comuns: {gatilho: justificativa}
-    # campos_lint: documentation only (the validator hardcodes the fields in textos_do_criterio)
-    campos_lint: [enunciado, evidencia.*.procedimento, evidencia.*.indicadores, escala.*, recomendacao.*]
+    chaves: [glossario, locais, termos_comuns]
+  ficha:
+    # As 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140), nesta ordem.
+    propriedades:
+      - relevancia                   # Relevância para a agenda política
+      - validade                     # Validade de representação do conceito
+      - confiabilidade               # Confiabilidade da medida
+      - cobertura_populacional       # Cobertura populacional
+      - sensibilidade                # Sensibilidade às ações previstas
+      - especificidade               # Especificidade ao programa
+      - transparencia_metodologica   # Transparência metodológica na sua construção
+      - comunicabilidade             # Comunicabilidade ao público
+      - factibilidade                # Factibilidade operacional para sua obtenção
+      - periodicidade                # Periodicidade na sua atualização
+      - desagregabilidade            # Desagregabilidade populacional e territorial
+      - comparabilidade              # Comparabilidade da série histórica
+    comuns: [periodicidade, comparabilidade]   # texto idêntico em todos os arquivos

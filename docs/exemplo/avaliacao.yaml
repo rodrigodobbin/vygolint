@@ -10,419 +10,1124 @@ contexto:
     video:
     - gameplay/sessao1.mp4
 avaliador: exemplo gerado pelos testes
-data: '2026-11-04'
-criterios:
-  D01.1:
-    grau: parcial
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D01.1
-      video:
-        grau: parcial
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D01.1
-        observacao: missão 2 resolvida repetindo a mesma ação
-  D02.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D02.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D02.1
-  D03.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03.1
-  D03.2:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03.2
-  D03.3:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D03.3
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03.3
-  D04.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D04.1
-  D05.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D05.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D05.1
-  D06.1:
-    grau: nao_avaliado
-    razao: não há vídeo com dois jogadores
-  D07.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D07.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D07.1
-  D08.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D08.1
-  D09.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D09.1
-  D10.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D10.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D10.1
-  D11.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D11.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D11.1
-  D12.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D12.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D12.1
-  D13.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D13.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D13.1
-  D14.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D14.1
-  D15.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D15.1
-  D16.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D16.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D16.1
-  D17.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D17.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D17.1
-  D18.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D18.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D18.1
-  D19.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D19.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19.1
-  D20.1:
-    grau: atendido
-    fontes:
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D20.1
-  D21.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D21.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D21.1
-  D22.1:
-    grau: fora_do_contexto
+data: '2026-12-02'
+indicadores:
+  D01:
+    total:
+      valor: 10
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D01
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D01
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D01
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D01
+        video:
+          atende: false
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D01
+      justificativa_conflito: GDD descreve versão anterior da missão
+      resultado_adotado: false
+    - nome: Missão 3
+      fontes: {}
+  D02:
+    total:
+      valor: 0
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz total
+    unidades: []
+  D03:
+    partes:
+      escolha:
+        total:
+          valor: 2
+          fonte: documentacao
+          prova: docs/gdd.md p. 1 — trecho que satisfaz D03
+        unidades:
+        - nome: Unidade 1
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+        - nome: Unidade 2
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+      passagem:
+        total:
+          valor: 2
+          fonte: documentacao
+          prova: docs/gdd.md p. 1 — trecho que satisfaz D03
+        unidades:
+        - nome: Unidade 1
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+        - nome: Unidade 2
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+      ritmo:
+        total:
+          valor: 2
+          fonte: documentacao
+          prova: docs/gdd.md p. 1 — trecho que satisfaz D03
+        unidades:
+        - nome: Unidade 1
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+        - nome: Unidade 2
+          fontes:
+            documentacao:
+              atende: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D03
+            video:
+              atende: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D03
+  D04:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D04
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D04
+    - nome: Unidade 2
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D04
+  D05:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D05
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D05
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D05
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D05
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D05
+  D06:
+    componentes:
+      canal:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D06
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D06
+      conteudo_livre:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D06
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D06
+  D07:
+    componentes:
+      le:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D07
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D07
+      deixa:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D07
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D07
+  D08:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D08
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D08
+    - nome: Unidade 2
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D08
+  D09:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D09
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D09
+    - nome: Unidade 2
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D09
+  D10:
+    tempo:
+      fora_dos_trechos:
+        segundos: 540
+        prova: gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D10
+      total_do_jogo: desconhecido
+      trechos:
+      - nome: Cena de abertura
+        fontes:
+          documentacao:
+            segundos: 60
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D10
+          video:
+            segundos: 60
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D10
+  D11:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D11
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D11
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D11
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D11
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D11
+  D12:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D12
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D12
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D12
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D12
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D12
+  D13:
+    total: desconhecido
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D13
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D13
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D13
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D13
+  D14:
+    componentes:
+      exibido_a_outro:
+        fontes:
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D14
+      ligado_a_local:
+        fontes:
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D14
+  D15:
+    componentes:
+      sincrona_texto:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D15
+      sincrona_voz:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D15
+      assincrona:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D15
+      sinais:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D15
+  D16:
+    componentes:
+      acao_de_pedir:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D16
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D16
+      chega_a_jogador:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D16
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D16
+  D17:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D17
+    unidades:
+    - nome: Unidade 1
+      total:
+        valor: 1
+        fonte: documentacao
+        prova: docs/gdd.md p. 1 — trecho que satisfaz D17
+      itens:
+      - nome: Item 1
+        fontes:
+          documentacao:
+            atende: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D17
+          video:
+            atende: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D17
+    - nome: Unidade 2
+      total:
+        valor: 1
+        fonte: documentacao
+        prova: docs/gdd.md p. 1 — trecho que satisfaz D17
+      itens:
+      - nome: Item 1
+        fontes:
+          documentacao:
+            atende: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D17
+          video:
+            atende: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D17
+  D18:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D18
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D18
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D18
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D18
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D18
+  D19:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D19
+    unidades:
+    - nome: Unidade 1
+      componentes:
+        memoria:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        atencao_voluntaria:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        planejamento:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        linguagem:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        formacao_de_conceitos:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+    - nome: Unidade 2
+      componentes:
+        memoria:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        atencao_voluntaria:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        planejamento:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        linguagem:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+        formacao_de_conceitos:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D19
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+  D20:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D20
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D20
+    - nome: Unidade 2
+      fontes:
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D20
+  D21:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D21
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D21
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D21
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D21
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D21
+  D22:
+    fora_do_contexto: true
     razao: o jogo não é aplicado em sala de aula
-  D22.2:
-    grau: fora_do_contexto
-    razao: o jogo não é aplicado em sala de aula
-  D23.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D23.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D23.1
-  D24.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D24.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D24.1
-  D25.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D25.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D25.1
-  D26.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D26.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D26.1
-  D27.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D27.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D27.1
-  D28.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D28.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D28.1
-  D29.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D29.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D29.1
-  D30.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D30.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D30.1
-  D31.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D31.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D31.1
-  D32.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D32.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D32.1
-  D33.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D33.1
-  D34.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D34.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D34.1
-  D35.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D35.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D35.1
-  D36.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D36.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D36.1
-  D37.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D37.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D37.1
-  D38.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D38.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D38.1
-  D39.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D39.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D39.1
-  D40.1:
-    grau: atendido
-    fontes:
-      documentacao:
-        grau: atendido
-        provas:
-        - docs/gdd.md p. 1 — trecho que satisfaz D40.1
-      video:
-        grau: atendido
-        provas:
-        - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40.1
+  D23:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D23
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D23
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D23
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D23
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D23
+  D24:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D24
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D24
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D24
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D24
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D24
+  D25:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D25
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D25
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D25
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D25
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D25
+  D26:
+    total: desconhecido
+    unidades: []
+    observacao: o vídeo não mostra ranking
+  D27:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D27
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D27
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D27
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D27
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D27
+  D28:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D28
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D28
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D28
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D28
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D28
+  D29:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D29
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D29
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D29
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D29
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D29
+  D30:
+    componentes:
+      referente:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D30
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D30
+      correspondencia:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D30
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D30
+      fonte:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D30
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D30
+  D31:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D31
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D31
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D31
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D31
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D31
+  D32:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D32
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D32
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D32
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D32
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D32
+  D33:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D33
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D33
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D33
+  D34:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D34
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D34
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D34
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D34
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D34
+  D35:
+    componentes:
+      criacao:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D35
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D35
+      outro_jogador:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D35
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D35
+  D36:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D36
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D36
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D36
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D36
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D36
+  D37:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D37
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D37
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D37
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D37
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D37
+  D38:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D38
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D38
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D38
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D38
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D38
+  D39:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D39
+    unidades:
+    - nome: Unidade 1
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D39
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D39
+    - nome: Unidade 2
+      fontes:
+        documentacao:
+          atende: true
+          provas:
+          - docs/gdd.md p. 1 — trecho que satisfaz D39
+        video:
+          atende: true
+          provas:
+          - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D39
+  D40:
+    total:
+      valor: 2
+      fonte: documentacao
+      prova: docs/gdd.md p. 1 — trecho que satisfaz D40
+    unidades:
+    - nome: Unidade 1
+      componentes:
+        texto:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+        som:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+        animacao:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+      condicao:
+        fontes:
+          documentacao:
+            atende: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D40
+          video:
+            atende: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+    - nome: Unidade 2
+      componentes:
+        texto:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+        som:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+        animacao:
+          fontes:
+            documentacao:
+              presente: true
+              provas:
+              - docs/gdd.md p. 1 — trecho que satisfaz D40
+            video:
+              presente: true
+              provas:
+              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40
+      condicao:
+        fontes:
+          documentacao:
+            atende: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D40
+          video:
+            atende: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D40

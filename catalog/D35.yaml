@@ -4,46 +4,60 @@ diretriz: "O jogo deve permitir que o jogador crie desafios para outros jogadore
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D35.1
-    nivel: AAA
-    enunciado: "Existe uma mecânica em que o jogador cria um desafio e o jogo o disponibiliza a outro jogador para que o jogue"
-    nivel_justificativa:
-      essencialidade: baixa
-      viabilidade: baixa
-      texto: "Em Vigotski a interação social entre pares cria a zona de desenvolvimento proximal, e quem cria um desafio para outro assume o papel de organizar a tarefa do par e antecipar o que ele consegue fazer, o que é uma forma de mediação entre jogadores. O critério exige que o artefato criado seja um desafio com condição de conclusão e que chegue a outro jogador, o que o distingue de D12 (construir objetos persistentes, sem exigir que outro os jogue). Um elemento de conteúdo definido pelo jogador é o mínimo que distingue o desafio criado de um desafio pronto, e a diretriz não fixa quantidade maior. A dependência de D07.1 existe porque disponibilizar o desafio a outro jogador exige persistir o que um jogador criou e exibi-lo a outros jogadores em sessões posteriores, o mecanismo que D07.1 mede; sem esse mecanismo, o desafio criado não chega a outro jogador. A essencialidade é baixa porque a interação entre jogadores também ocorre por comunicação (D06, D07) e por tarefas em grupo (D13); a viabilidade é baixa porque exige editor, serialização do desafio, armazenamento compartilhado e verificação de que o desafio criado pode ser concluído."
-    evidencia:
-      codigo:
-        procedimento: "Localizar o editor ou a lógica de criação de desafio, a serialização do desafio criado (arquivo, registro ou código de compartilhamento), o armazenamento compartilhado entre jogadores e o carregador que abre no jogo o desafio criado por outro jogador. Regra de desempate: se as fontes divergirem sobre uma mecânica de criação, vale o código; sem código, o GDD; sem ambos, o vídeo, que só confirma o estado atendido; sem código, GDD nem confirmação no vídeo, o resultado é registrado como não confirmado; código que existe mas não traz dado sobre a mecânica conta como sem código para essa mecânica, e GDD que não a descreve conta como sem GDD para essa mecânica"
-        indicadores:
-          - "existe lógica em que o jogador define ao menos um elemento de conteúdo e a condição de conclusão de um desafio e o jogo guarda o resultado como desafio jogável"
-          - "o desafio criado é gravado em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento)"
-          - "existe lógica que lista, importa ou abre, para um jogador diferente do autor, o desafio criado e o executa como desafio jogável"
-          - "se o desafio criado só pode ser aberto pelo autor, anotar (indica o estado parcial)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente a mecânica de criação de desafio: o que o jogador define, como o desafio é compartilhado e como outro jogador o abre e o joga. Regra de desempate: se as fontes divergirem sobre uma mecânica de criação, vale o código; sem código, o GDD; sem ambos, o vídeo, que só confirma o estado atendido; sem código, GDD nem confirmação no vídeo, o resultado é registrado como não confirmado; código que existe mas não traz dado sobre a mecânica conta como sem código para essa mecânica, e GDD que não a descreve conta como sem GDD para essa mecânica"
-        indicadores:
-          - "o GDD descreve o que o jogador define ao criar o desafio (elemento de conteúdo e condição de conclusão)"
-          - "o GDD descreve como o desafio criado chega a outro jogador (armazenamento compartilhado e ação de abri-lo) e que o outro jogador o joga"
-          - "se o GDD descreve a criação do desafio mas só o autor o joga, anotar (indica o estado parcial)"
-      video:
-        procedimento: "O vídeo só confirma o estado atendido, e os estados parcial e não atendido são decididos por código e GDD: a ausência da criação no vídeo não prova que o jogo não a oferece, e uma única gravação pode mostrar só um lado. Registrar o momento em que o jogador cria um desafio e o momento em que outro jogador abre e joga um desafio criado, na mesma gravação ou em gravações distintas. Regra de desempate: se as fontes divergirem sobre uma mecânica de criação, vale o código; sem código, o GDD; sem ambos, o vídeo, que só confirma o estado atendido; sem código, GDD nem confirmação no vídeo, o resultado é registrado como não confirmado; código que existe mas não traz dado sobre a mecânica conta como sem código para essa mecânica, e GDD que não a descreve conta como sem GDD para essa mecânica"
-        indicadores:
-          - "ao menos um momento em que o jogador define elemento de conteúdo e condição de conclusão de um desafio e o jogo o guarda foi registrado, com timestamp"
-          - "ao menos um momento em que um jogador abre e joga, dentro do jogo, desafio criado por outro jogador foi registrado, com timestamp; o desafio aberto confirma a disponibilização quando é o mesmo desafio criado em momento registrado por jogador diferente do que o abre, ou quando o jogo exibe como autor um jogador diferente do que o abre"
-    escala:
-      atendido: "Existe uma mecânica em que o jogador cria um desafio e o jogo o disponibiliza a outro jogador para que o jogue, nos termos do enunciado e das definições"
-      parcial: "O jogador cria um desafio, nos termos do enunciado e das definições, mas o jogo não o disponibiliza a outro jogador (só o autor o joga, ou outra pessoa o joga na mesma instalação e sob a mesma identidade de jogador do autor, sem que o desafio fique guardado sob outra identidade de jogador)"
-      nao_atendido: "O jogador não cria desafio, nos termos do enunciado e das definições (inclui construção de objetos sem condição de conclusão e escolha ou configuração de desafios prontos). Por falta de evidência (sem código, GDD nem confirmação no vídeo), o grau padrão é não atendido"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a mecânica de criação de desafio, com o elemento de conteúdo e a condição de conclusão que o jogador define. Registrar como o desafio criado chega a outro jogador, com o armazenamento compartilhado entre jogadores e a ação que abre o desafio criado, e que o outro jogador joga esse desafio"
-      design: "Definir uma mecânica em que o jogador crie um desafio, nos termos das definições, com ao menos um elemento de conteúdo e a condição de conclusão definidos pelo jogador. Definir que o jogo guarde o desafio criado em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento). Definir uma ação do jogo (lista, convite, importação ou código) pela qual outro jogador, nos termos das definições, abra e jogue o desafio criado"
-      codigo: "Acrescentar ou usar um editor ou lógica de criação em que o jogador defina ao menos um elemento de conteúdo e a condição de conclusão de um desafio e que guarde o resultado como desafio jogável. Acrescentar a gravação do desafio criado em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento). Acrescentar uma lógica que liste, importe ou abra o desafio criado para um jogador com identidade de jogador diferente da do autor e o execute como desafio jogável"
-    depende_de:
-      - [D07.1]
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "desafio criado pelo jogador": "um desafio que o jogador monta com ao menos um elemento de conteúdo que o jogo não fornece pronto (pergunta ou resposta digitadas, elementos do desafio posicionados ou combinados pelo jogador, ou regra montada por ele) e com a condição de conclusão definida por ele (resposta correta, ponto de chegada ou meta); não contam escolher um desafio pronto, alterar só a dificuldade, a aparência ou a ordem de desafios prontos, e construir objeto ou estrutura sem condição de conclusão (tratado em D12)"
-        "outro jogador": "uma pessoa diferente do autor do desafio que joga e que o jogo identifica por uma identidade de jogador diferente da do autor (perfil, conta ou nome de usuário, local ou remota); o compartilhamento no mesmo dispositivo conta só se o desafio fica guardado sob uma identidade de jogador diferente da do autor, e passar o dispositivo a outra pessoa sem guardar o desafio sob outra identidade não conta; outra instalação ou outro dispositivo que abre o desafio por código, arquivo ou servidor de compartilhamento conta como identidade de jogador distinta da do autor, e a restrição de mesmo dispositivo vale só para a mesma instalação sob a mesma identidade; o próprio autor e o personagem não jogável não contam"
-        "disponibilização a outro jogador": "o jogo disponibiliza o desafio criado a outro jogador quando o guarda em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento) e oferece ao outro jogador uma ação do jogo para abri-lo (lista, convite, importação ou código) e jogá-lo; desafio que só o autor pode abrir não é disponibilizado"
+indicador:
+  nome: "Criação de desafios"
+  enunciado: "O jogador cria um desafio, e o jogo o disponibiliza a outro jogador, que o joga"
+  forma: componentes
+  calculo: razao
+  componentes:
+    - chave: criacao
+      texto: "o jogador cria um desafio: monta-o com ao menos um elemento de conteúdo que o jogo não fornece pronto e com a condição de conclusão definida por ele, e o jogo o guarda como desafio jogável"
+    - chave: outro_jogador
+      texto: "outro jogador joga o desafio criado: o jogo o guarda em armazenamento compartilhado entre jogadores e oferece a outro jogador uma ação para abri-lo e jogá-lo"
+  justificativa_da_forma: "A criação de desafios é uma mecânica do jogo inteiro: existe ou não existe, e não varia de uma missão para outra. Contada por missão, daria sempre 0% ou 100%. Os dois componentes separam criar o desafio de fazê-lo chegar a outro jogador, e o valor assume 0%, 50% ou 100%"
+  cobertura: "componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código ou a documentação permitem afirmar que está ausente"
+  definicoes:
+    glossario: [desafio, missao, minijogo, documentacao_equivalente]
+    locais:
+      "desafio criado pelo jogador": "um desafio que o jogador monta com ao menos um elemento de conteúdo que o jogo não fornece pronto (pergunta ou resposta digitadas, elementos do desafio posicionados ou combinados pelo jogador, ou regra montada por ele) e com a condição de conclusão definida por ele (resposta correta, ponto de chegada ou meta); não contam escolher um desafio pronto, alterar só a dificuldade, a aparência ou a ordem de desafios prontos, e construir objeto ou estrutura sem condição de conclusão (medido em D12)"
+      "outro jogador": "uma pessoa diferente do autor do desafio que joga e que o jogo identifica por uma identidade de jogador diferente da do autor (perfil, conta ou nome de usuário, local ou remota); o compartilhamento no mesmo dispositivo conta só se o desafio fica guardado sob uma identidade de jogador diferente da do autor, e passar o dispositivo a outra pessoa sem guardar o desafio sob outra identidade não conta; outra instalação ou outro dispositivo que abre o desafio por código, arquivo ou servidor de compartilhamento conta como identidade de jogador distinta da do autor; o próprio autor e o personagem não jogável não contam"
+      "disponibilização a outro jogador": "o jogo disponibiliza o desafio criado a outro jogador quando o guarda em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento) e oferece ao outro jogador uma ação do jogo para abri-lo (lista, convite, importação ou código) e jogá-lo; o desafio que só o autor pode abrir não é disponibilizado"
+      "escopo": "este indicador mede a criação de desafio com condição de conclusão e a sua chegada a outro jogador: a construção de objeto ou estrutura que persiste, sem exigir que outro a jogue, é medida em D12, e a troca de mensagens ou registros entre jogadores, em D07"
+  evidencia:
+    codigo:
+      procedimento: "Localizar o editor ou a lógica de criação de desafio, a gravação do desafio criado (arquivo, registro ou código de compartilhamento), o armazenamento compartilhado entre jogadores e o carregador que abre no jogo o desafio criado por outro jogador. O código decide os dois componentes, como presentes ou como ausentes"
+      sinais:
+        - "existe lógica em que o jogador define ao menos um elemento de conteúdo e a condição de conclusão de um desafio, e o jogo guarda o resultado como desafio jogável: o primeiro componente está presente"
+        - "o desafio criado é gravado em armazenamento compartilhado entre jogadores, e existe lógica que o lista, importa ou abre para um jogador diferente do autor e o executa como desafio jogável: o segundo componente está presente"
+        - "o desafio criado só pode ser aberto pelo autor: o primeiro componente está presente e o segundo, ausente"
+        - "não há editor nem lógica de criação de desafio, ou o jogador só escolhe ou configura desafios prontos: os dois componentes estão ausentes"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente a mecânica de criação de desafio: o que o jogador define, como o desafio é compartilhado e como outro jogador o abre e o joga. O documento que descreve todas as mecânicas do jogo e não traz criação de desafio permite afirmar os dois componentes ausentes"
+      sinais:
+        - "o documento descreve o que o jogador define ao criar o desafio (elemento de conteúdo e condição de conclusão)"
+        - "o documento descreve como o desafio criado chega a outro jogador (armazenamento compartilhado e ação de abri-lo) e que o outro jogador o joga"
+        - "o documento descreve a criação e diz que só o autor joga o desafio: o primeiro componente está presente e o segundo, ausente"
+    video:
+      procedimento: "Registrar, com o instante, o momento em que o jogador cria um desafio e o momento em que outro jogador abre e joga um desafio criado, na mesma gravação ou em gravações distintas. O vídeo mostra componente presente; sozinho, não permite afirmar que um componente está ausente, porque a falta da criação na gravação não prova que o jogo não a oferece"
+      sinais:
+        - "o jogador define elemento de conteúdo e condição de conclusão de um desafio, e o jogo o guarda: o primeiro componente está presente"
+        - "um jogador abre e joga, dentro do jogo, o desafio que o vídeo mostra ter sido criado por jogador diferente, ou um desafio de que o jogo exibe como autor um jogador diferente de quem o abre: o segundo componente está presente"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a mecânica de criação de desafio, com o elemento de conteúdo e a condição de conclusão que o jogador define. Registrar como o desafio criado chega a outro jogador, com o armazenamento compartilhado entre jogadores e a ação que abre o desafio criado, e que o outro jogador joga esse desafio"
+    design: "Definir uma mecânica em que o jogador crie um desafio, nos termos das definições, com ao menos um elemento de conteúdo e a condição de conclusão definidos por ele. Definir que o jogo guarde o desafio criado em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento). Definir uma ação do jogo (lista, convite, importação ou código) pela qual outro jogador, nos termos das definições, abra e jogue o desafio criado"
+    codigo: "Acrescentar ou usar um editor ou lógica de criação em que o jogador defina ao menos um elemento de conteúdo e a condição de conclusão de um desafio e que guarde o resultado como desafio jogável. Acrescentar a gravação do desafio criado em armazenamento compartilhado entre jogadores (servidor, arquivo ou código de compartilhamento). Acrescentar uma lógica que liste, importe ou abra o desafio criado para um jogador com identidade de jogador diferente da do autor e o execute como desafio jogável"
+  depende_de:
+    - [D07]
+  ficha:
+    relevancia: "Responde à diretriz D35 de Carvalho (2020), da categoria Personalização. Criar um desafio para um par é uma das poucas formas de o jogador assumir, dentro do jogo, o papel de quem organiza a tarefa do outro. O valor diz à equipe de desenvolvimento se o jogo tem a mecânica de criação e se o que o jogador cria chega a outro jogador."
+    validade: "Em Vigotski a interação social entre pares cria a zona de desenvolvimento proximal, e quem cria um desafio para outro assume o papel de organizar a tarefa do par e antecipar o que ele consegue fazer, o que é uma forma de mediação entre jogadores. Um elemento de conteúdo definido pelo jogador é o mínimo que distingue o desafio criado de um desafio pronto, e a diretriz não fixa quantidade maior. O indicador operacionaliza «criar desafios para outros jogadores» em dois componentes: o jogador criar um desafio com condição de conclusão, e o desafio chegar a outro jogador, que o joga. Ele mede a mecânica que o jogo oferece; não mede se os jogadores a usam, a qualidade dos desafios criados nem se eles tratam do conteúdo a ser aprendido."
+    confiabilidade: "Os dois componentes são verificáveis no código, e a divergência esperada é pequena. Dois avaliadores podem divergir em decidir se configurar um desafio pronto com muitas opções é criar um desafio, e em decidir se quem joga no mesmo dispositivo é outro jogador. As definições locais de desafio criado e de outro jogador tratam dos dois. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador e ao que não tem editor, que saem com 0%: não existe «não se aplica» por falta de recurso. Trata do jogo inteiro, e não de cada missão."
+    sensibilidade: "O valor só assume 0%, 50% e 100%. Responde às duas mudanças que a diretriz pede (criar a mecânica de criação; fazer o desafio criado chegar a outro jogador) e a nenhuma mudança menor que essas."
+    especificidade: "O valor só muda quando um dos dois componentes muda. Não distingue o editor que só permite digitar uma pergunta do editor completo de fases, nem o compartilhamento por servidor do compartilhamento por código copiado à mão."
+    transparencia_metodologica: "Os dois componentes, a justificativa da forma e as definições de desafio criado e de outro jogador estão neste arquivo. Escolhas declaradas: o desafio que só o autor joga vale metade; um elemento de conteúdo definido pelo jogador basta; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência."
+    comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes da criação de desafios»: 0% é sem criação, 50% é desafio que só o autor joga, 100% é desafio criado que outro jogador joga."
+    factibilidade: "Com o código, o custo é baixo: basta procurar o editor e o carregador de desafios criados, e a ausência deles decide os dois componentes. Com o GDD, basta a descrição das mecânicas. Com o vídeo, é preciso gravação da criação e gravação de outro jogador abrindo o desafio, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

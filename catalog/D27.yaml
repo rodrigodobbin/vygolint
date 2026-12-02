@@ -4,48 +4,61 @@ diretriz: "O jogo deve aproximar os jogadores pela colaboração"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D27.1
-    nivel: AAA
-    enunciado: "Existe ao menos uma missão com objetivo compartilhado cujas ações dos jogadores participantes são interdependentes"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: baixa
-      texto: "Em Vigotski a zona de desenvolvimento proximal pode ser constituída entre pares: um jogador medeia a ação do outro ao fornecer-lhe informação, recurso ou passagem, o que só ocorre quando a ação de um habilita, libera, fornece ou muda o que o outro pode fazer. D13.1 garante que a conclusão exige a ação de mais de um jogador; D27 acrescenta o objetivo compartilhado e a interdependência das ações, sem os quais a colaboração se reduz à soma de contribuições individuais. O critério restringe a interdependência à possibilidade ou ao tipo de ação do par, e não à quantidade restante de um total comum, porque reduzir esse total não medeia a ação do outro; e exige êxito único porque o sucesso de um depender do outro é o que torna o objetivo compartilhado, sem que pontuações individuais o desfaçam. A essencialidade é média porque a mediação entre pares também ocorre por comunicação (D06, D07) e por ajuda (D16). Exige multijogador com estado compartilhado e papéis ou recursos distintos entre jogadores; viabilidade baixa."
-    evidencia:
-      codigo:
-        procedimento: "Localizar a condição de conclusão das missões com mais de um jogador e verificar se o êxito é um só para o grupo (variável ou registro único) ou separado por identificador de jogador, e se a ação de um jogador escreve recurso, informação, acesso ou papel que as condições ou ações de outro jogador leem para habilitar, liberar ou mudar o que ele pode fazer (e não apenas reduz um contador compartilhado). Regra de desempate: se as fontes divergirem sobre uma missão, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma missão conta como sem código para essa missão, e GDD que não descreve uma missão conta como sem GDD para essa missão"
-        indicadores:
-          - "existe missão cuja conclusão só é registrada depois da ação prevista de cada um de dois ou mais identificadores de jogador diferentes"
-          - "nessa missão, o êxito é um só registro comum aos jogadores participantes, e não um registro por jogador; pontuações ou recompensas individuais não alteram essa verificação"
-          - "nessa missão, ao menos uma ação de um jogador escreve recurso, informação, acesso ou papel que as condições ou as ações de outro jogador participante leem para habilitar, liberar ou mudar o que ele pode fazer, e não apenas reduz um contador compartilhado (indica o estado atendido)"
-          - "se o objetivo é compartilhado mas nenhuma ação de um jogador habilita, libera, fornece ou muda o que outro pode ou precisa fazer, anotar (indica o estado parcial; inclui contribuições somadas a um total comum)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente as missões em grupo: o objetivo, o êxito e o que a ação de cada jogador habilita, libera, fornece ou muda para os demais. Regra de desempate: se as fontes divergirem sobre uma missão, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma missão conta como sem código para essa missão, e GDD que não descreve uma missão conta como sem GDD para essa missão"
-        indicadores:
-          - "o GDD descreve missão que só se conclui depois da ação prevista de cada um de dois ou mais jogadores diferentes"
-          - "o GDD descreve um único êxito comum aos jogadores participantes (pontuações ou recompensas individuais não alteram essa verificação)"
-          - "o GDD descreve ao menos uma ação de um jogador que habilita, libera, fornece ou muda um acesso, recurso, informação ou as ações que outro jogador participante pode ou precisa executar (indica o estado atendido)"
-          - "se o GDD descreve objetivo compartilhado mas nenhuma ação que habilite, libere, forneça ou mude o que outro jogador pode ou precisa fazer, anotar (indica o estado parcial; inclui contribuições somadas a um total comum)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: não mostra que a conclusão exige mais de um jogador, e a ausência de colaboração no vídeo não prova que o jogo não a oferece. Registrar missão em que dois ou mais jogadores diferentes atuam, na mesma gravação ou em gravações distintas, as ações de cada um, o efeito de cada ação sobre o que os demais podem ou precisam fazer e o êxito exibido na conclusão. Regra de desempate: se as fontes divergirem sobre uma missão, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma missão conta como sem código para essa missão, e GDD que não descreve uma missão conta como sem GDD para essa missão"
-        indicadores:
-          - "dois ou mais jogadores diferentes atuam na mesma missão, na mesma gravação ou em gravações distintas (mínimo 0 missões)"
-          - "o jogo exibe, na conclusão, um único êxito comum aos jogadores participantes"
-          - "ao menos uma ação de um jogador habilita, libera, fornece ou muda um acesso, recurso, informação ou as ações que outro jogador participante pode ou precisa executar, com timestamp da ação e do efeito"
-    escala:
-      atendido: "Existe ao menos uma missão com objetivo compartilhado cujas ações dos jogadores participantes são interdependentes, nos termos do enunciado e das definições"
-      parcial: "Existe missão com objetivo compartilhado, nos termos do enunciado e das definições, mas as ações dos jogadores participantes não são interdependentes (cada jogador contribui sem que sua ação habilite, libere, forneça ou mude o que o outro pode ou precisa fazer, o que inclui contribuições somadas a um total comum)"
-      nao_atendido: "Nenhuma missão tem objetivo compartilhado, nos termos do enunciado e das definições (inclui jogo de um só jogador e jogo em que cada jogador tem um êxito separado)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente uma missão com ações previstas para dois ou mais jogadores, com o objetivo e as ações previstas para cada um deles. Registrar que essa missão só se conclui depois da ação prevista de cada um desses jogadores e que o êxito é um só, comum aos jogadores participantes. Registrar, para ao menos uma ação de um jogador, o acesso, recurso, informação ou ação que essa ação habilita, libera, fornece ou muda para outro jogador participante"
-      design: "Definir ao menos uma missão com ações previstas para dois ou mais jogadores diferentes, cuja conclusão só ocorre depois da ação prevista de cada um deles. Definir para essa missão um único êxito comum aos jogadores participantes, e não um êxito separado por jogador. Definir, nessa missão, ao menos uma ação de um jogador que habilite, libere, forneça ou mude, para outro jogador participante, um acesso, um recurso, uma informação ou as ações que esse outro jogador pode ou precisa executar (por exemplo, entregar um item, abrir uma passagem ou papéis com ações complementares), e não apenas reduza a quantidade restante de um total comum"
-      codigo: "Criar um registro compartilhado (sessão, sala ou estado comum) que aceite dois ou mais identificadores de jogador na mesma missão. Fazer a condição de conclusão dessa missão verificar a ação prevista de cada identificador de jogador participante. Gravar o êxito dessa missão em um único registro comum aos jogadores participantes, e não em um registro por jogador. Acrescentar, nessa missão, ao menos uma ação de um jogador que escreva recurso, informação, acesso ou papel que as condições ou as ações de outro jogador participante leiam para habilitar, liberar ou mudar o que esse outro jogador pode fazer, e não apenas reduza um contador compartilhado"
-    depende_de:
-      - [D13.1]
-    definicoes:
-      glossario: [missao, documentacao_equivalente]
-      locais:
-        "jogador": "uma pessoa que joga, e personagem não jogável não conta"
-        "objetivo compartilhado": "o objetivo de uma missão cuja conclusão só é registrada depois da ação prevista de cada um de ao menos dois jogadores diferentes, na mesma sessão ou em sessões diferentes, e cujo êxito (cumprimento da condição de conclusão) é um só, comum a todos os jogadores participantes, e não um êxito separado por jogador, de modo que pontuações ou recompensas individuais não desfazem o objetivo compartilhado quando o êxito é um só"
-        "ações interdependentes": "aquelas em que a ação de ao menos um jogador participante habilita, libera, fornece ou muda, para outro jogador participante, um acesso, um recurso, uma informação ou as ações que ele pode ou precisa executar para alcançar o objetivo (por exemplo, entregar um item, abrir uma passagem, fornecer uma informação, papéis com ações complementares, em que a ação de um é condição da ação do outro); reduzir a quantidade restante de um total comum, de modo que cada jogador contribui sem que sua ação habilite, libere, forneça ou mude o que o outro pode ou precisa fazer, não é interdependência"
+indicador:
+  nome: "Colaboração"
+  enunciado: "Cada missão tem objetivo compartilhado, e as ações dos jogadores participantes são interdependentes"
+  forma: unidades
+  calculo: razao
+  unidade: missao
+  numerador: "missões com objetivo compartilhado e ações interdependentes"
+  denominador: "missões"
+  cobertura: "missões observadas ÷ missões existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "jogador": "uma pessoa que joga, e personagem não jogável não conta"
+      "objetivo compartilhado": "o objetivo de uma missão cuja conclusão só é registrada depois da ação prevista de cada um de ao menos dois jogadores diferentes, na mesma sessão ou em sessões diferentes, e cujo êxito (cumprimento da condição de conclusão) é um só, comum a todos os jogadores participantes, e não um êxito separado por jogador, de modo que pontuações ou recompensas individuais não desfazem o objetivo compartilhado quando o êxito é um só"
+      "ações interdependentes": "aquelas em que a ação de ao menos um jogador participante habilita, libera, fornece ou muda, para outro jogador participante, um acesso, um recurso, uma informação ou as ações que ele pode ou precisa executar para alcançar o objetivo (por exemplo, entregar um item, abrir uma passagem, fornecer uma informação, papéis com ações complementares, em que a ação de um é condição da ação do outro); reduzir a quantidade restante de um total comum, de modo que cada jogador contribui sem que sua ação habilite, libere, forneça ou mude o que o outro pode ou precisa fazer, não é interdependência"
+      "escopo": "este indicador exige as duas condições na mesma missão: a missão com objetivo compartilhado e sem ações interdependentes conta no denominador e não no numerador; a exigência de ação de dois ou mais jogadores, sem as duas condições, é medida em D13, e a comparação de resultados entre jogadores, em D26"
+  evidencia:
+    codigo:
+      procedimento: "Para cada missão, localizar a condição de conclusão e verificar três pontos: se a conclusão só é registrada depois da ação prevista de cada um de dois ou mais identificadores de jogador diferentes; se o êxito é um só para o grupo (variável ou registro único) ou separado por identificador de jogador; e se a ação de um jogador escreve recurso, informação, acesso ou papel que as condições ou ações de outro jogador leem para habilitar, liberar ou mudar o que ele pode fazer. O código mostra o total de missões e decide cada uma, inclusive a que só aceita um jogador"
+      sinais:
+        - "a conclusão da missão só é registrada depois da ação prevista de cada um de dois ou mais identificadores de jogador diferentes"
+        - "o êxito é um só registro comum aos jogadores participantes, e não um registro por jogador; pontuações ou recompensas individuais não alteram essa verificação"
+        - "ao menos uma ação de um jogador escreve recurso, informação, acesso ou papel que as condições ou as ações de outro jogador participante leem para habilitar, liberar ou mudar o que ele pode fazer"
+        - "as ações dos jogadores só reduzem um contador compartilhado, ou somam contribuições a um total comum: a missão não conta no numerador"
+        - "a missão só aceita um identificador de jogador: não conta no numerador"
+    documentacao:
+      procedimento: "Para cada missão descrita no GDD ou documento equivalente, verificar o objetivo, o êxito e o que a ação de cada jogador habilita, libera, fornece ou muda para os demais. O documento mostra o total de missões quando lista todas; o documento que declara o jogo como de um só jogador permite afirmar que nenhuma missão conta no numerador"
+      sinais:
+        - "o documento descreve que a missão só se conclui depois da ação prevista de cada um de dois ou mais jogadores diferentes"
+        - "o documento descreve um único êxito comum aos jogadores participantes (pontuações ou recompensas individuais não alteram essa verificação)"
+        - "o documento descreve ao menos uma ação de um jogador que habilita, libera, fornece ou muda um acesso, recurso, informação ou as ações que outro jogador participante pode ou precisa executar"
+        - "o documento descreve objetivo compartilhado e nenhuma ação que habilite, libere, forneça ou mude o que outro jogador pode ou precisa fazer: a missão não conta no numerador"
+    video:
+      procedimento: "Registrar cada missão em que dois ou mais jogadores diferentes atuam, na mesma gravação ou em gravações distintas: as ações de cada um, com o instante, o efeito de cada ação sobre o que os demais podem ou precisam fazer e o êxito exibido na conclusão. O vídeo não mostra que a conclusão exige mais de um jogador: sozinho, não permite afirmar que uma missão tem objetivo compartilhado nem que não tem, e a missão conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista"
+      sinais:
+        - "dois ou mais jogadores diferentes atuam na mesma missão, na mesma gravação ou em gravações distintas"
+        - "o jogo exibe, na conclusão, um único êxito comum aos jogadores participantes"
+        - "ao menos uma ação de um jogador habilita, libera, fornece ou muda um acesso, recurso, informação ou as ações que outro jogador participante pode ou precisa executar, com o instante da ação e o do efeito"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada missão, o objetivo e as ações previstas para cada um de dois ou mais jogadores. Registrar que a missão só se conclui depois da ação prevista de cada um desses jogadores e que o êxito é um só, comum aos jogadores participantes. Registrar, para ao menos uma ação de um jogador, o acesso, recurso, informação ou ação que essa ação habilita, libera, fornece ou muda para outro jogador participante"
+    design: "Prever, em cada missão que hoje se conclui com um só jogador ou com êxito separado por jogador, ações para dois ou mais jogadores diferentes, com conclusão só depois da ação prevista de cada um deles e um único êxito comum. Definir, em cada uma dessas missões, ao menos uma ação de um jogador que habilite, libere, forneça ou mude, para outro jogador participante, um acesso, um recurso, uma informação ou as ações que esse outro jogador pode ou precisa executar (por exemplo, entregar um item, abrir uma passagem ou papéis com ações complementares), e não apenas reduza a quantidade restante de um total comum"
+    codigo: "Criar um registro compartilhado (sessão, sala ou estado comum) que aceite dois ou mais identificadores de jogador na mesma missão. Fazer a condição de conclusão de cada missão verificar a ação prevista de cada identificador de jogador participante. Gravar o êxito da missão em um único registro comum aos jogadores participantes, e não em um registro por jogador. Acrescentar, em cada missão, ao menos uma ação de um jogador que escreva recurso, informação, acesso ou papel que as condições ou as ações de outro jogador participante leiam para habilitar, liberar ou mudar o que esse outro jogador pode fazer, e não apenas reduza um contador compartilhado"
+  depende_de:
+    - [D13]
+  ficha:
+    relevancia: "Responde à diretriz D27 de Carvalho (2020), da categoria Socialização. A colaboração é o meio mais direto de um jogador mediar a ação do outro dentro do jogo. O valor diz à equipe de desenvolvimento em que parte do jogo os jogadores dependem uns dos outros, e ao professor quanto do jogo pode ser usado em atividade de grupo."
+    validade: "Em Vigotski a zona de desenvolvimento proximal pode ser constituída entre pares: um jogador medeia a ação do outro ao fornecer-lhe informação, recurso ou passagem, o que só ocorre quando a ação de um habilita, libera, fornece ou muda o que o outro pode fazer. Sem o objetivo compartilhado e a interdependência das ações, a colaboração se reduz à soma de contribuições individuais. O indicador operacionaliza «aproximar pela colaboração» como a missão que reúne as duas condições: êxito único para o grupo e ao menos uma ação de um jogador que muda o que o outro pode fazer. Reduzir um total comum não conta, porque não medeia a ação do outro. Ele mede a estrutura da missão; não mede se os jogadores de fato cooperam, conversam ou aprendem um com o outro. A mediação entre pares por comunicação (D06, D07) e por ajuda (D16) fica de fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em separar a ação que muda o que o outro pode fazer da contribuição a um total comum; em decidir se o êxito é um só quando há pontuações individuais; e na contagem das missões. As definições locais tratam dos dois primeiros, e a de missão, do terceiro. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador, que sai com 0%: não existe «não se aplica» por falta de recurso. Alcança todas as missões, e não os minijogos jogados à parte delas."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada missão que passa a ter objetivo compartilhado e ações interdependentes sobe o valor em 1 ÷ número de missões. Dar objetivo compartilhado a uma missão sem tornar as ações interdependentes não muda o valor."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Não distingue a missão com uma única ação interdependente da missão toda construída sobre papéis complementares: basta uma ação. Dividir ou fundir missões muda o valor sem que a colaboração tenha mudado; por isso a comparação entre versões deve olhar o numerador e o denominador."
+    transparencia_metodologica: "A fórmula e as definições de objetivo compartilhado e de ações interdependentes estão neste arquivo. Escolhas declaradas: a missão precisa das duas condições, sem meio-termo; basta uma ação interdependente; contribuições somadas a um total comum não contam; pontuações individuais não desfazem o êxito único; toda missão pesa igual. A exigência subiu em relação ao catálogo 0.4.0, que pedia ao menos uma missão."
+    comunicabilidade: "Lê-se como «em tantos por cento das missões, os jogadores têm um objetivo comum e um depende da ação do outro para alcançá-lo». O relatório lista as missões que contam e, nas que não contam, qual das duas condições faltou."
+    factibilidade: "Com o código, o custo é médio: é preciso ler a condição de conclusão de cada missão e seguir o que a ação de um jogador escreve e a de outro lê; a ausência de multijogador decide todas as missões de uma vez. Com o GDD, depende de o documento descrever as missões em grupo. O vídeo sozinho não decide nenhuma missão."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por missão e, em cada uma, nas duas condições (objetivo compartilhado; ações interdependentes). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

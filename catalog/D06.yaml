@@ -4,36 +4,55 @@ diretriz: "O jogador deve trocar informações com outros jogadores por comunica
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D06.1
-    nivel: AAA
-    enunciado: "Durante a sessão, o jogador envia e recebe mensagens de texto ou voz de outros jogadores em tempo real"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: baixa
-      texto: "Socialização entre pares é constitutiva do sociointeracionismo, mas a interação social também pode ocorrer de forma assíncrona (D07) ou fora do jogo (D22); por isso essencialidade média. Comunicação síncrona exige infraestrutura de rede e sessão multijogador, rara em jogos educacionais; viabilidade baixa."
-    evidencia:
-      codigo:
-        procedimento: "Procurar módulo de rede, chat ou voz e verificar se envia e recebe mensagens entre clientes durante a partida"
-        indicadores:
-          - "existe canal de mensagens entre jogadores conectados"
-          - "mensagens chegam sem exigir fim da sessão"
-      documentacao:
-        procedimento: "Verificar no GDD a seção de multijogador ou comunicação"
-        indicadores:
-          - "especificação de chat, voz ou mensagens em tempo real"
-      video:
-        procedimento: "Observar sessão com dois ou mais jogadores e registrar trocas de mensagens"
-        indicadores:
-          - "ao menos uma troca de mensagem com resposta na mesma sessão"
-    escala:
-      atendido: "Canal síncrono existe e o vídeo mostra troca de mensagens livres entre jogadores"
-      parcial: "Canal existe, mas limitado a mensagens prontas, emotes ou sinais sem conteúdo livre"
-      nao_atendido: "Não há comunicação entre jogadores durante a sessão"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente o canal de chat, voz ou mensagens em tempo real entre jogadores e o conteúdo livre que ele transmite"
-      design: "Prever uma sessão com dois ou mais jogadores e um canal em que eles troquem mensagens de texto ou voz em tempo real. Permitir no canal mensagens de conteúdo livre, e não apenas mensagens prontas, emotes ou sinais"
-      codigo: "Implementar um canal de mensagens de texto ou voz entre clientes conectados que entregue as mensagens durante a partida. Aceitar no canal conteúdo digitado ou falado pelo jogador, e não apenas mensagens prontas, emotes ou sinais"
-    depende_de: []
-    definicoes:
-      glossario: [documentacao_equivalente]
+indicador:
+  nome: "Comunicação síncrona"
+  enunciado: "Durante a sessão, o jogador envia e recebe mensagens de conteúdo livre, em texto ou voz, de outros jogadores em tempo real"
+  forma: componentes
+  calculo: razao
+  componentes:
+    - chave: canal
+      texto: "há canal de mensagens entre jogadores durante a sessão: o jogador envia e recebe mensagens de outros jogadores sem que a sessão termine"
+    - chave: conteudo_livre
+      texto: "o canal aceita conteúdo livre: texto digitado ou voz, e não apenas mensagens prontas, emotes ou sinais"
+  justificativa_da_forma: "O canal de comunicação é um recurso do jogo inteiro: existe ou não existe, e não varia de uma missão para outra. Contado por missão, o valor seria sempre 0% ou 100%. Os dois componentes separam o que a diretriz pede em dois passos verificáveis, e o valor assume 0%, 50% ou 100%"
+  cobertura: "componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código ou a documentação permitem afirmar que está ausente"
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "escopo": "este indicador mede só a comunicação em que os jogadores estão presentes ao mesmo tempo: a comunicação que não exige presença simultânea é medida em D07, e o número de ferramentas de comunicação, em D15"
+  evidencia:
+    codigo:
+      procedimento: "Procurar módulo de rede, de chat ou de voz e verificar se envia e recebe mensagens entre clientes durante a partida. Havendo canal, verificar o que ele transmite: texto digitado ou voz do jogador, ou só mensagens prontas, emotes e sinais. O código decide os dois componentes, como presentes ou como ausentes"
+      sinais:
+        - "existe canal de mensagens entre jogadores conectados, e as mensagens chegam sem exigir o fim da sessão"
+        - "o canal recebe texto digitado em campo de entrada ou áudio do microfone"
+        - "o canal só oferece lista fechada de mensagens, emotes ou sinais: o primeiro componente está presente e o segundo, ausente"
+        - "não há código de rede nem de troca de mensagens entre clientes: os dois componentes estão ausentes"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente a seção de multijogador ou de comunicação: se há chat, voz ou mensagens em tempo real entre jogadores, e que conteúdo o canal transmite. O documento que declara o jogo como de um só jogador permite afirmar os dois componentes ausentes"
+      sinais:
+        - "o documento especifica chat, voz ou mensagens em tempo real entre jogadores"
+        - "o documento diz se o conteúdo é digitado ou falado pelo jogador, ou escolhido de lista"
+    video:
+      procedimento: "Observar sessão com dois ou mais jogadores e registrar, com o instante, cada troca de mensagens e se o conteúdo é digitado ou falado pelo jogador ou escolhido de lista. O vídeo mostra componente presente; sozinho, não permite afirmar que um componente está ausente"
+      sinais:
+        - "ao menos uma mensagem enviada e uma resposta recebida na mesma sessão"
+        - "a mensagem tem conteúdo digitado ou falado pelo jogador"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente o canal de chat, voz ou mensagens em tempo real entre jogadores e o conteúdo livre que ele transmite"
+    design: "Prever uma sessão com dois ou mais jogadores e um canal em que eles troquem mensagens de texto ou voz em tempo real. Permitir no canal mensagens de conteúdo livre, e não apenas mensagens prontas, emotes ou sinais"
+    codigo: "Implementar um canal de mensagens de texto ou voz entre clientes conectados que entregue as mensagens durante a partida. Aceitar no canal conteúdo digitado ou falado pelo jogador, e não apenas mensagens prontas, emotes ou sinais"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D06 de Carvalho (2020), da categoria Interação. A troca entre pares é constitutiva do sociointeracionismo, e a comunicação entre jogadores é o pré-requisito técnico de outras diretrizes sociais (D13, D15, D16). O valor diz à equipe de desenvolvimento se o jogo tem o canal e se ele permite conversa de fato."
+    validade: "Socialização entre pares é constitutiva do sociointeracionismo, mas a interação social também pode ocorrer de forma assíncrona (D07) ou fora do jogo (D22). O indicador operacionaliza «trocar informações por comunicação síncrona» em dois componentes: existir o canal e o canal aceitar conteúdo livre. Ele mede o recurso que o jogo oferece; não mede se os jogadores o usam nem o que dizem. A comunicação feita fora do jogo (conversa na sala, aplicativo externo) fica de fora."
+    confiabilidade: "Os dois componentes são verificáveis no código, e a divergência esperada é pequena. Dois avaliadores podem divergir em classificar como conteúdo livre um canal de frases prontas muito numerosas e, só com vídeo, em decidir se as mensagens exibidas vêm de outro jogador ou do próprio jogo. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador, que sai com 0%: não existe «não se aplica» por falta de recurso. Trata do jogo inteiro, e não de cada missão."
+    sensibilidade: "O valor só assume 0%, 50% e 100%. Responde às duas mudanças que a diretriz pede (criar o canal; abrir o canal a conteúdo livre) e a nenhuma mudança menor que essas."
+    especificidade: "O valor só muda quando um dos dois componentes muda. Não distingue o canal de texto do canal de voz, nem o canal disponível em todas as missões do canal disponível em uma só."
+    transparencia_metodologica: "Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: o canal limitado a mensagens prontas vale metade; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência."
+    comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes da comunicação síncrona»: 0% é sem canal, 50% é canal só de mensagens prontas, 100% é canal de conteúdo livre."
+    factibilidade: "Com o código, o custo é baixo: basta procurar o módulo de rede ou de chat, e a ausência dele decide os dois componentes. Com o GDD, basta a seção de multijogador. Com o vídeo, é preciso gravação de sessão com dois ou mais jogadores, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

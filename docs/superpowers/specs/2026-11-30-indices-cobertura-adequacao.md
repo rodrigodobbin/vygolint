@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: em implementação (regras escritas em `docs/regras.md`; definições das unidades e vocabulário em `catalog/definicoes.yaml`; critérios do catálogo, scripts e skills ainda no modelo 0.4.0; decisões registradas na seção 5)
+Status: implementado; piloto feito só com vídeo (5.18), a repetir com GDD e código se existirem. Regras em `docs/regras.md`; definições e vocabulário em `catalog/definicoes.yaml`; os 40 indicadores em `catalog/D01.yaml` … `D40.yaml`, com versão legível em `docs/catalogo.md`; scripts, skills, manifestos e textos no modelo de indicadores, versão 0.5.0; modelo de graus e níveis removido (5.16, 5.17); decisões registradas na seção 5; resultado e pendências do piloto em `docs/experimentos/2026-12-02-piloto-indicadores.md`
 Branch: `feat/indices-cobertura`
 Vocabulário: seção 7. Base metodológica: seção 8.
 
@@ -147,7 +147,7 @@ Feito em 2026-12-01: as regras novas estão em `docs/regras.md` (5.11). `docs/co
 
 - Fundir D03.1, D03.2 e D03.3 em um indicador (média de três razões) e D22.1 e D22.2 em um indicador (média de duas razões).
 - Schema: saem `nivel` e a `escala` de três descritores; `nivel_justificativa` é desmontado (a essencialidade, a viabilidade e o que o texto diz sobre nível saem; a parte teórica do texto vai para `ficha.validade`); entram a `ficha` do indicador (5.9, item 6), `forma` (unidades, componentes ou tempo), `unidade` ou `componentes`, `numerador` e `denominador`; indicador na forma de componentes traz também a justificativa da forma.
-- Renomear `evidencia.<fonte>.indicadores` para `evidencia.<fonte>.sinais` nos 112 blocos (5.9, item 1) e, depois, a chave `criterios:` para `indicadores:`, com identificador `D17` em vez de `D17.1` (5.9, item 5).
+- Renomear `evidencia.<fonte>.indicadores` para `evidencia.<fonte>.sinais` nos 112 blocos (5.9, item 1) e trocar a lista `criterios:` pelo mapa `indicador:`, identificado pelo `id` da diretriz (5.9, item 5, revisto em 5.13).
 - Reescrita por grupo:
   - **Indicadores de recurso, antes escala de três degraus (8):** D09, D12 e D26 passam a ser contados no jogo; D06, D07, D14, D16 e D35 viram proporção de dois componentes, com a justificativa de por que o recurso não é contável no jogo registrada no indicador (5.9, item 3).
   - **Já universais ("cada", "todo"), viram proporção sem mudar de sentido (10):** D01, D02, D04, D05, D18, D28, D29, D31, D37, D38.
@@ -167,12 +167,14 @@ Feito em 2026-12-01: as regras novas estão em `docs/regras.md` (5.11). `docs/co
 Feito em 2026-12-01 (decisões em 5.12). A lista abaixo é o que o arquivo passou a ter.
 
 - Já existiam como termo compartilhado: missão, minijogo, desafio, cenário jogável, caminho obrigatório, situação-problema, GDD ou documento equivalente, objetivo de aprendizagem, sessão de jogo.
-- Termos novos (10): erro, resposta a erro, ponto de feedback, mensagem de feedback (D17), transição, ponto de seleção, situação de troca, ponto de entrada de linguagem (D09), informação coletável, objeto interativo. "Atividade", que estava nesta lista, não foi criado: D03 usa "desafio" (5.12, item 1).
+- Termos novos (11): erro, resposta a erro, ponto de feedback, mensagem de feedback (D17), transição, ponto de seleção, situação de troca, ponto de entrada de linguagem (D09), informação coletável, objeto interativo e, na etapa do catálogo, conteúdo fornecido (D38). "Atividade", que estava nesta lista, não foi criado: D03 usa "desafio" (5.12, item 1).
 - `unidade: true` marca o termo que serve de denominador de algum indicador (14 termos); o build exige `exemplos` e `contraexemplos` nesses termos. "Erro" não é mais denominador (5.9, item 7), mas traz exemplos e contraexemplos, porque define "resposta a erro".
 - Vocabulário do método na lista `vocabulario` do mesmo arquivo, sem gatilhos, com o texto de `docs/regras.md`, seção 1 (5.12, item 2).
-- Ficam como definição local, para a etapa do catálogo: a unidade de D38 (instrução de missão, diálogo com NPC e descrição de objeto interativo) e a informação coletada ou organizada de D36.
+- Acrescentado na etapa do catálogo (5.13): "conteúdo fornecido", a unidade de D38 (instrução de missão, diálogo com personagem não jogável e descrição de objeto interativo). D36 usa "informação coletável" como unidade.
 
 ### 4.4 Arquivos da avaliação
+
+Feito em 2026-12-02 (decisões em 5.15). O formato está em `docs/regras.md`, seção 10; o exemplo, em `docs/exemplo-indicadores/`.
 
 - `avaliacao.yaml`: a chave `criterios:` passa a `indicadores:` (5.9, item 5); por indicador, a lista de unidades ou de componentes (identificador e, por fonte usada, atende ou não e a prova). O agente continua sem calcular; o script calcula indicador, índice e cobertura e detecta as divergências entre fontes (decisão 5.5).
 - Saem os valores `atendido`, `parcial`, `nao_atendido` e `nao_avaliado`; fica `fora_do_contexto` (D22). Nenhum valor é atribuído: todo número sai de contagem (5.9, item 3).
@@ -182,6 +184,8 @@ Feito em 2026-12-01 (decisões em 5.12). A lista abaixo é o que o arquivo passo
 - `resultado.yaml`: numerador, denominador, valor (de 0 a 1) e cobertura por indicador; índice e cobertura por categoria; lista de conflitos entre fontes, com a marca das unidades decididas por justificativa. O percentual é só apresentação e não é gravado.
 
 ### 4.5 Scripts (`scripts/vygolint_catalog/`)
+
+Feito em 2026-12-02, em módulos novos ao lado dos 0.4.0 (5.15, item 1); `levels.py` e os módulos antigos saíram na etapa 4.8 (5.16). A concordância entre avaliadores continua para depois do piloto.
 
 - `levels.py`: remover.
 - `validate.py`, `lint.py`, `build.py`, `render.py`: schema novo; validar que todo indicador tem a ficha completa, conferir que as propriedades comuns têm texto idêntico nos 40 arquivos e imprimir a ficha (5.9, item 6); regenerar `docs/catalogo.md` e `docs/catalogo.tex`.
@@ -194,6 +198,8 @@ Feito em 2026-12-01 (decisões em 5.12). A lista abaixo é o que o arquivo passo
 
 ### 4.6 Skills e textos
 
+Feito em 2026-12-02 (5.17).
+
 - `using-vygolint`, `vygolint-avaliar`, `vygolint-criterio`: trocar "graduar" por "contar unidades e registrar a prova de cada uma"; adotar o vocabulário da seção 7.
 - `vygolint-criterio` passa a `vygolint-indicador` (5.9, item 5); atualizar as referências nas outras skills, nos manifestos e nos testes.
 - Cláusula nova em todos os lugares onde o texto fixo aparece (4.8).
@@ -203,10 +209,14 @@ Feito em 2026-12-01 (decisões em 5.12). A lista abaixo é o que o arquivo passo
 
 ### 4.7 Piloto
 
+Feito em 2026-12-02, só com vídeo (5.18): o GDD e o código do jogo não estavam na máquina da avaliação.
+
 - Recalcular os 40 indicadores da Corrida Antártica com vídeo, GDD e código e comparar com o relatório atual, só com vídeo.
 - Análise de sensibilidade (seção 8.2, passo 7): recalcular o perfil com regras alternativas (indicador sem evidência fora da média em vez de 0; média geométrica em vez de aritmética; peso igual por indicador em vez de por categoria) e registrar quanto o perfil muda.
 
 ### 4.8 Remoção do modelo de níveis (decisão 5.9, item 4)
+
+Feito em 2026-12-02 para catálogo, regras, scripts, testes, exemplo e origem declarada do modelo (5.16); skills, manifestos e metadados saem com 4.6.
 
 Os níveis A, AA e AAA foram descartados em definitivo. Tudo o que se apoia neles, ou no modelo de conformidade das WCAG de onde vieram, sai ou é revisto. Levantamento de 2026-11-30 no repositório, fora de `docs/superpowers/`:
 
@@ -362,7 +372,7 @@ Quatro decisões tomadas depois de comparar o modelo com a literatura de indicad
 6. **Ficha completa de cada indicador, no catálogo e na dissertação.** Cada um dos 40 indicadores traz, no catálogo, a avaliação dele em cada uma das 12 propriedades de Jannuzzi (seção 8.1); a dissertação reproduz as fichas. O catálogo guarda a ficha porque o vygolint continua a evoluir depois da defesa, e a justificativa de cada indicador precisa acompanhar o indicador. Consequências:
    - `ficha.validade` (por que o indicador mede a diretriz) reaproveita a parte teórica de `nivel_justificativa.texto`; a spec previa apagar o campo inteiro, e passa a apagar só o que trata de nível.
    - `ficha.confiabilidade` começa com texto (o que pode fazer dois avaliadores divergirem) e recebe o valor medido depois da validação por kappa ou ICC.
-   - Os nomes e a redação das 12 propriedades são conferidos no Quadro 1 do artigo antes de os campos serem criados.
+   - Os nomes e a redação das 12 propriedades são conferidos no Quadro 1 do artigo antes de os campos serem criados. Conferido em 2026-12-01 (5.13).
    - O build valida que todo indicador tem a ficha completa, e `docs/catalogo.md` a imprime.
    - As 12 propriedades são escritas em cada arquivo `catalog/D*.yaml`, inclusive aquelas cuja resposta é a mesma para os 40 indicadores (por exemplo, periodicidade e desagregabilidade, pensadas para estatística social). Cada arquivo se lê sozinho, sem depender de outro. O custo é manter 40 cópias iguais desses textos; o build confere que as propriedades declaradas como comuns têm texto idêntico nos 40 arquivos.
 7. **D17 passa a contar pontos de feedback.** A diretriz fala de feedback construtivo para as ações do jogador, e o cálculo anterior só contava erros; no jogo sem erro possível, D17 saía 0 por causa do recorte do indicador, e não do jogo. A unidade passa a ser o ponto de feedback. Regra do numerador, decidida em 2026-12-01:
@@ -419,15 +429,205 @@ Os itens 1 e 2 foram decididos pelo autor, avisado de que a sugestão contrariav
 8. **Mensagem de feedback.** Duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só muda um valor que o jogo insere em um mesmo modelo de frase (nome, pontuação, número da tentativa, item citado). A regra serve à contagem de D17; em D18, a variação por número da tentativa continua contando como individualização, porque D18 compara o conteúdo e não conta mensagens.
 9. **Situação de troca e ponto de entrada de linguagem.** A fala que só emite informação, em que o jogador apenas avança, não é situação de troca. A escolha de opção avaliada como certa ou errada não é ponto de entrada de linguagem, como já dizem as definições locais de D09. Nos dois casos, o jogo sem nenhuma unidade cai na regra do denominador zero.
 
+### 5.13 Formato do indicador no catálogo (aprovado pelo autor em 2026-12-01)
+
+O formato foi mostrado em um indicador completo, D17, e aprovado. O catálogo novo é escrito em `catalog/indicadores/` (um arquivo por diretriz e o `schema.yaml` do formato), ao lado do catálogo 0.4.0, que continua em `catalog/D*.yaml` enquanto os scripts de avaliação o usam. Na etapa de remoção do modelo de níveis (4.8), os arquivos novos tomam o lugar dos antigos. É o mesmo arranjo de 5.11, item 6, e de 5.12, item 3.
+
+**Campos do indicador.**
+
+| Campo | Conteúdo | Observação |
+|---|---|---|
+| `nome` | nome curto, usado no relatório e no radar | campo novo |
+| `enunciado` | a propriedade medida, escrita como o jogo que tem valor 100% | mantém o nome do campo 0.4.0 |
+| `forma` | `unidades`, `componentes` ou `tempo` | `docs/regras.md`, 2.2 |
+| `calculo` | `razao`, `media_por_unidade` (D17, D19, D40) ou `media_de_partes` (D03, D22) | |
+| `unidade` | chave do glossário com `unidade: true` | na forma de componentes, entra `componentes` (lista fixa, cada um com `chave` e `texto`) e `justificativa_da_forma` |
+| `item` | chave do glossário do que se conta dentro de cada unidade | só em `media_por_unidade`; quando o que se conta em cada unidade é uma lista fixa (D19, D40), entra `componentes` no lugar de `item`, e `condicao` quando a razão da unidade é multiplicada por uma condição (D40) |
+| `numerador`, `denominador` | texto do que se conta | o relatório os imprime ao lado do percentual |
+| `partes` | lista de razões, cada uma com `chave`, `nome`, `forma` e os campos de cálculo da sua forma | só em `media_de_partes` |
+| `cobertura` | como se conta a cobertura deste indicador | sentido de `docs/regras.md`, seção 3 |
+| `denominador_zero` | o motivo que o relatório escreve quando o jogo não tem nenhuma unidade | o relatório não inventa texto |
+| `definicoes` | `glossario`, `locais`, `termos_comuns` | como no 0.4.0 |
+| `evidencia.<fonte>` | `procedimento` (como contar, e o que a fonte mostra do total) e `sinais` | era `indicadores` |
+| `recomendacao` | uma por via; apresentada quando o valor é menor que 1 | como no 0.4.0 |
+| `depende_de` | aviso de consistência | não muda valor |
+| `ficha` | as 12 propriedades | abaixo |
+
+Saem `nivel`, `nivel_justificativa` e `escala`.
+
+**Ficha.** Doze campos, na ordem e com os nomes do Quadro 1. As propriedades foram escritas para indicadores sociais; a tabela diz a pergunta que cada campo responde no vygolint, para que os 40 indicadores sejam escritos do mesmo modo.
+
+| Campo | Redação do Quadro 1 | Pergunta respondida na ficha |
+|---|---|---|
+| `relevancia` | Relevância para a agenda política | A que diretriz e a que necessidade de quem usa o relatório o indicador responde? |
+| `validade` | Validade de representação do conceito | Por que o indicador mede a diretriz, e o que da diretriz ele não mede? |
+| `confiabilidade` | Confiabilidade da medida | O que pode fazer dois avaliadores divergirem? Depois da validação, o valor de kappa ou ICC. |
+| `cobertura_populacional` | Cobertura populacional | A que jogos e a que parte do jogo o indicador se aplica, e o que fica de fora? |
+| `sensibilidade` | Sensibilidade às ações previstas | Quanto o valor muda quando o jogo muda na direção que a diretriz pede? |
+| `especificidade` | Especificidade ao programa | O valor muda por motivo que não é o que a diretriz pede? |
+| `transparencia_metodologica` | Transparência metodológica na sua construção | Que escolhas subjetivas o cálculo embute? |
+| `comunicabilidade` | Comunicabilidade ao público | Como se lê o valor em uma frase? |
+| `factibilidade` | Factibilidade operacional para sua obtenção | Quanto custa obter o valor com cada fonte? |
+| `periodicidade` | Periodicidade na sua atualização | Quando o indicador é recalculado? |
+| `desagregabilidade` | Desagregabilidade populacional e territorial | Em que partes do jogo o valor se decompõe? |
+| `comparabilidade` | Comparabilidade da série histórica | Entre que avaliações o valor é comparável? |
+
+O campo da quarta propriedade chama-se `cobertura_populacional`, a redação do quadro, para não se confundir com a cobertura do valor medido (`docs/regras.md`, 3.4), que fica no campo `cobertura` do indicador.
+
+Propriedades propostas como comuns, com texto idêntico nos 40 arquivos (5.9, item 6): `periodicidade` e `comparabilidade`. As outras dez variam por indicador.
+
+**Chave `indicador:`, no singular.** A decisão 5.9, item 5, mandava trocar `criterios:` por `indicadores:`. Como há sempre um indicador por diretriz, a lista teria sempre um elemento, com o mesmo `id` da diretriz. O autor, avisado de que a sugestão contrariava aquela redação, aprovou a chave no singular, com um mapa e sem `id` próprio: o identificador do indicador é o da diretriz. Revê 5.9, item 5, e 4.2.
+
+**Propriedades comuns.** `periodicidade` e `comparabilidade` têm texto idêntico nos 40 arquivos (aprovado pelo autor); o build confere.
+
+**Unidade sempre no glossário.** Para que todo termo que serve de unidade tenha exemplos e contraexemplos (`docs/regras.md`, seção 5), a unidade de um indicador é sempre uma chave do glossário. Revê o último item de 4.3: a unidade de D38 deixa de ser definição local e entra no glossário.
+
+**Ajustes feitos ao aplicar o formato.**
+
+- `denominador_zero` é `null` quando o jogo sempre tem ao menos uma unidade (missão e desafio: o jogo sem divisão em missões conta como uma missão).
+- O gatilho do glossário passa a casar só em início de palavra: "erro" casa em "erros" e não em "interrompido". Vale também para o catálogo 0.4.0, que continua válido sem alteração.
+- `scripts/build_catalog.py --indicadores` valida o catálogo novo e gera `docs/indicadores.md`, a versão legível, com a ficha de cada indicador em tabela.
+
+**O que os primeiros indicadores deixaram à vista.**
+
+- **D01.** A unidade é o desafio (missão ou minijogo), como no critério 0.4.0, e não só a missão, como na tabela 2.3. O código continua fora das fontes de D01.
+- **D03.** No jogo de uma só missão, sem minijogos e sem tela de seleção, duas das três partes têm denominador zero e valem 0: D03 não passa de 33%. A regra aplicada é a de 5.7, item 7 (denominador zero vale 0). A alternativa, tirar da média a parte sem unidade, mudaria aquela decisão; o autor confirmou em 2026-12-02 que a parte sem unidade vale 0 e fica na média. A escolha da ordem das ações dentro de uma missão, que dava "parcial" no critério D03.1, deixa de contar. A documentação só é fonte da terceira parte, como no 0.4.0.
+- **D40.** O critério 0.4.0 pedia ao menos duas modalidades; pela fórmula da proposta, a resposta que informa sobre o erro vale a fração das três modalidades que usa (só texto: 33%). A resposta que só sinaliza a falha vale 0 com qualquer número de modalidades. A fala sem transcrição conta como som, mas não prova que a resposta informa.
+
+**O que o piloto deixou à vista sobre D17.**
+
+- O jogo cujo feedback é só sonoro ou visual não tem ponto de feedback: D17 sai 0 por denominador zero, com o motivo.
+- Remover uma mensagem que não orienta sobe o valor sem que a orientação melhore. A ficha registra isso em `especificidade`, e a recomendação manda reescrever, e não remover.
+- "Tente novamente" não orienta, como já é sinal de falha no critério D40 do catálogo 0.4.0.
+- A fala sem texto nem transcrição, no código, conta como mensagem existente e não observada: reduz a cobertura, e não o valor. No critério D40 do 0.4.0, o som de conteúdo indeterminado contava contra o jogo.
+
+### 5.14 O que os 40 indicadores mudam e o que falta conferir (2026-12-01)
+
+Os 40 arquivos de `catalog/indicadores/` validam e têm versão legível em `docs/indicadores.md`. Formas: 27 razões de unidades, 7 de componentes (D06, D07, D14, D15, D16, D30, D35), 1 de tempo (D10), 3 médias por unidade (D17, D19, D40) e 2 médias de partes (D03, D22). As fontes aceitas por indicador são as mesmas do catálogo 0.4.0; um teste confere.
+
+**Regras de leitura que se repetem nos indicadores.** São aplicação de `docs/regras.md`, seção 3, e mudam o que o vídeo fazia no 0.4.0:
+
+- O vídeo que não mostra uma unidade a deixa não observada: reduz a cobertura, e não o valor. No 0.4.0, em vários critérios, o vídeo "só confirmava" outra fonte ou contava contra o jogo.
+- O conteúdo que não se pode ler (fala sem transcrição, vídeo sem áudio, item citado só pelo nome) deixa a unidade existente e não observada.
+- O meio-termo dos critérios 0.4.0 (o descritor "parcial") não conta no numerador.
+
+**Pontos a conferir pelo autor.** Em todos, o indicador segue a decisão registrada; o que se lista é a consequência.
+
+| Indicador | Ponto |
+|---|---|
+| D03 | Jogo de uma só missão, sem tela de seleção: duas partes com denominador zero valem 0, e o indicador não passa de 33%. **Decidido pelo autor em 2026-12-02: vale 0**, como em 5.7, item 7; a parte sem unidade não sai da média. |
+| D10 | A fração de tempo (5.3) depende do ritmo do jogador gravado: quem demora nas partes ativas sobe o valor. O limite de 120 segundos do 0.4.0 evitava isso. O código mede trechos passivos, mas não dá o tempo total: só com código, nenhum tempo conta como observado. |
+| D13 | A diretriz diz "permite"; o indicador conta a missão que exige dois ou mais jogadores. Jogo com grupo opcional sai 0%. |
+| D15 | No 0.4.0, duas ferramentas distintas já bastavam; com quatro componentes, chat de texto mais voz dá 50%. Cada ferramenta conta em um só componente. |
+| D19 | Sai o limiar "ao menos duas funções": o desafio com duas vale 40%, e 100% pede as cinco em todo desafio. A ficha diz que 100% não é meta. |
+| D22 | O denominador da primeira parte passa a ser todos os desafios, e não só os descritos no documento. |
+| D25 | Sai a exigência de dois conteúdos opcionais de objetivos diferentes ao mesmo tempo; um conteúdo opcional já conta para o seu objetivo, como na fórmula da proposta. |
+| D26 | Um ranking geral, que soma o resultado de todas as missões, leva o valor de 0% a 100% de uma vez. |
+| D30 | Referente real nomeado, sem correspondência com a premissa, era "não atendido" e passa a 33%. Só documentar leva de 0% a 100% sem o jogo mudar. |
+| D32, D39 | A fração penaliza jogos em que 100% não é desejável: o jogo de laboratório tem objetos especializados (D32); o jogo que sinaliza os detalhes por acessibilidade sai baixo (D39). As fichas dizem que valor alto não é meta isolada. |
+| D33, D34 | O jogo de um só desafio com rodadas adaptativas sai 0 por denominador zero (o denominador não conta o primeiro desafio); no 0.4.0 seria atendido. "Primeiro desafio" ganhou definição local. |
+| D36 | A unidade é a informação coletável: a informação que o jogo fornece sem coleta, que o critério 0.4.0 aceitava, fica fora. |
+| D38 | `denominador_zero` é nulo: a instrução conta uma por missão mesmo quando o jogo não a fornece, de modo que sempre há unidade. |
+| D40 | O critério 0.4.0 pedia ao menos duas modalidades; pela fórmula, a resposta que informa vale a fração das três que usa. |
+| D08, D09, D17, D38, D40 | Remover uma unidade pobre (uma pergunta de enfeite, uma fala pronta, um "Parabéns!", um diálogo só em áudio, um ramo de erro) sobe o valor. As fichas registram em `especificidade`, e as recomendações mandam melhorar a unidade, e não removê-la. |
+
+**Lacuna no glossário.** "Informação coletável" não diz se dez itens do mesmo tipo (dez fichas de animais) contam como um ou como dez. "Objeto interativo" diz (objetos iguais contam uma vez). Fica para decidir antes do piloto.
+
+**Indicadores que mantêm o sentido do critério 0.4.0:** D01, D02, D04, D05, D06, D07, D14, D16, D18, D28, D29, D31, D35, D37, D38. Os que passam de "ao menos um" a fração do total: D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39 (4.2), além de D09, D12 e D26 (5.9, item 3).
+
+### 5.15 Decisões tomadas ao escrever os scripts (2026-12-02)
+
+O formato de `avaliacao.yaml` ficou para esta etapa (5.11, item 5). As escolhas abaixo foram feitas na implementação e informadas ao autor junto com os scripts; o item 4 foi decidido por ele.
+
+1. **Módulos novos ao lado dos 0.4.0.** Mesmo arranjo de 5.11, item 6, de 5.12, item 3, e de 5.13. Os scripts de linha de comando leem o modelo no próprio arquivo: `avaliacao.yaml` com a chave `indicadores` segue o modelo novo, e com `criterios`, o 0.4.0; `vygolint_diff.py` faz o mesmo com `resultado.yaml` e recusa comparar um de cada modelo; `vygolint_scaffold.py` gera o esqueleto novo com `--indicadores`. Os módulos antigos saem em 4.8.
+
+   | Função | Módulo novo | Módulo 0.4.0, a remover |
+   |---|---|---|
+   | formato e validação de `avaliacao.yaml` | `avaliacao.py` | parte de `report.py` |
+   | valor, cobertura, índice, conflitos, "Para avaliar" | `calculo.py` | parte de `report.py`, `levels.py` |
+   | `relatorio.md` e `resultado.yaml` | `relatorio.py` | `report.py` |
+   | `relatorio.html` com radar | `relatorio_html.py`, `relatorio_aderencia_template.html` | `html.py`, `relatorio_template.html` |
+   | esqueleto e inventário | `esqueleto.py` | `scaffold.py` |
+   | andamento (`--status`) | `andamento.py` | `status.py` |
+   | junção de partes | `juntar.py` | `merge.py` |
+   | comparação | `comparar.py` | `diff.py` |
+
+   `lint.py` é um só e lê os dois formatos.
+2. **Formato da entrada, por forma do indicador.** Unidades: `total` e `unidades`, cada uma com `nome` e, por fonte, `atende` e `provas`. Componentes: `componentes`, com `presente` e `provas`. Média por unidade: `itens` e `total` dentro de cada unidade (D17), ou `componentes` e `condicao` dentro de cada unidade (D19, D40). Média de partes: `partes`. D10: `tempo`. O texto completo está em `docs/regras.md`, seção 10. A entrada repete o total e a lista de unidades em cada indicador que usa a mesma unidade, para que cada entrada se leia sozinha.
+3. **Regras que o formato obrigou a fechar.**
+   - **Total de qualquer fonte.** O total de unidades pode ter prova de uma fonte que o indicador não aceita como evidência (o código mostra quantos desafios existem, mesmo em D01).
+   - **Item existente e não observado.** A unidade listada sem fonte existe e não foi vista: reduz a cobertura e aparece pelo nome em "Para avaliar". O total pode ser maior que a lista; a diferença aparece como "existentes e não listados".
+   - **Vídeo e ausência de componente.** No indicador de componentes, a avaliação que registra `presente: false` pelo vídeo é recusada, porque o vídeo sozinho não decide ausência (`docs/regras.md`, 3.1). Dentro de uma unidade observada (D19, D40), o vídeo decide, porque ali ele mostra a unidade inteira.
+   - **Unidade de D19 e de D40.** Só conta como observada com todos os componentes decididos (e a condição, em D40); a entrada decidida pela metade é recusada. O valor da unidade divide pela lista inteira (÷ 5, ÷ 3), como na fórmula do catálogo.
+   - **Cobertura de D17.** Mensagens observadas ÷ mensagens existentes só tem total quando todos os pontos de feedback estão listados, cada um com o total de mensagens; fora disso, vale a regra do total desconhecido.
+   - **D10.** Com vídeo, o avaliador mede o tempo gravado fora dos trechos passivos, e o script soma os comprimentos integrais para obter o total; sem vídeo, vale a duração declarada na documentação, e o tempo ativo é ela menos os trechos. As duas bases não convivem na mesma avaliação. A divergência de duração entre fontes entra em "Fontes em conflito" quando é de 1 segundo ou mais.
+   - **Observação obrigatória.** O indicador sem nenhum item observado exige `observacao` (qual fonte faltou, ou o que as fontes não mostraram), como a `razao` do grau "não avaliado" do 0.4.0. O esqueleto a traz com a marca `PREENCHER`, que o lint aponta.
+   - **Fora do contexto nos dois sentidos.** Com `sala_de_aula` falso, D22 tem de vir como `fora_do_contexto`; a entrada com itens é recusada.
+   - **Conflito só onde há.** `justificativa_conflito` e `resultado_adotado` são recusados no item sem divergência entre vídeo e documentação, ou em que o código decide.
+   - **Ordem de "O que mudar".** Valor baixo e cobertura alta; depois valor baixo e cobertura baixa; depois valor alto, com cobertura alta e então baixa; dentro de cada grupo, do menor valor para o maior.
+   - **Indicador de partes.** É "sem evidência" quando nenhuma parte tem item observado; a parte com denominador zero aparece com o motivo, em "Para avaliar".
+4. **Cobertura do denominador zero: conta 1 (decidido pelo autor em 2026-12-02).** `docs/regras.md` não dizia quanto vale a cobertura quando o jogo não tem nenhuma unidade (0 ÷ 0). A primeira versão dos scripts aplicava a leitura literal da seção 8, que listava o denominador zero entre os casos de cobertura abaixo de 1, e contava 0: o jogo de missão única saía com D03 em 33% e cobertura de 33%, lido como "quase não vimos", embora as fontes tivessem mostrado tudo. O autor, avisado de que a troca mudava a seção 8, decidiu que a cobertura conta 1 quando uma fonte prova que o total é zero. Consequências:
+   - O valor continua 0 (5.7, item 7; em D03, a parte sem unidade continua na média).
+   - D03 de missão única sai com 33% e cobertura de 100%, lido como "o jogo não faz".
+   - O GDD que não lista objetivos de aprendizagem deixa de baixar a cobertura de D02, D23, D25 e D31 e a da categoria; o jogo sem erro possível sai com D40 em 0% e cobertura de 100%.
+   - O indicador de denominador zero sai do bloco "Para avaliar" e entra em "O que mudar", com o motivo do catálogo e a recomendação. Revê o quarto caso da tabela de 5.8, a parte "bloco Para avaliar" de 5.7, item 7, e a tabela da seção 8 de `docs/regras.md`; 5.11, item 4, passa a contar a prova do total zero como evidência.
+   - O total zero só vale com prova de uma fonte do contexto. Sem a fonte (GDD não entregue), o total é desconhecido e o indicador fica sem evidência, com cobertura 0. Por isso o motivo de denominador zero de D02, D23, D25 e D31 no catálogo perdeu o trecho "ou não foi entregue": o documento não entregue não prova que não há objetivos.
+   - No indicador de partes, a parte com denominador zero tem cobertura 1 e conta como evidência: D03 com duas partes de denominador zero e a terceira não vista sai calculado, com valor 0% e cobertura de 67%.
+5. **Pendências desta etapa.** O esqueleto novo cita a skill `vygolint-indicador`, que só passa a existir em 4.6. A versão gravada em `avaliador` continua 0.4.0 até a mudança de versão. O relatório HTML foi conferido no navegador em tema claro; a largura de celular não foi conferida.
+
+### 5.16 Decisões tomadas na remoção do modelo de níveis (2026-12-02)
+
+Execução de 4.8. O autor autorizou o passo; as escolhas abaixo foram feitas na implementação e informadas a ele.
+
+1. **O catálogo novo ocupou o lugar do antigo.** Os 40 arquivos de `catalog/indicadores/` passaram a `catalog/D01.yaml` … `D40.yaml`, e o esquema, a `catalog/schema.yaml`; a pasta `catalog/indicadores/` deixou de existir. `docs/indicadores.md` passou a `docs/catalogo.md`. Os 43 critérios, com nível, justificativa do nível e escala de grau, ficam só no histórico do git (versão 0.4.0).
+2. **Módulos removidos.** `levels.py`, `report.py`, `html.py`, `relatorio_template.html`, `scaffold.py`, `status.py`, `merge.py`, `diff.py`, `catalog.py` e `render.py`, com `tests/test_levels.py`, `test_report.py`, `test_scaffold.py`, `test_status.py`, `test_merge.py`, `test_diff.py` e `test_catalog.py`. Os nomes dos módulos novos de 5.15, item 1, foram mantidos: `indicadores.py` carrega e valida o catálogo (`load_indicadores`), e `render_indicadores.py` gera `docs/catalogo.md` e `docs/catalogo.tex`. `validate.py` ficou com a leitura de YAML, a validação de `definicoes.yaml` e o lint do glossário.
+3. **Opções de transição removidas.** `build_catalog.py --indicadores` e `vygolint_scaffold.py --indicadores` deixaram de existir: o comando sem opção faz o que a opção fazia. As linhas de comando não detectam mais o modelo pelo arquivo.
+4. **Arquivo da 0.4.0 é recusado com mensagem própria.** `vygolint_report.py` recusa o `avaliacao.yaml` com a chave `criterios`, e `vygolint_diff.py` recusa o `resultado.yaml` com o mapa `criterios`; os dois dizem que o arquivo é da versão 0.4.0. Consequência para o piloto (4.7): a comparação com o relatório atual da Corrida Antártica, feito na 0.4.0, não sai de `vygolint_diff.py`; os dois modelos não têm a mesma medida, e a comparação é descritiva.
+5. **`docs/catalogo.tex`.** A tabela resumo para a dissertação continua sendo gerada, agora com as colunas ID, Categoria, Diretriz e Indicador (o nome do indicador), no lugar da coluna de critérios com nível. A fórmula não entra na tabela, porque usa os sinais ÷ e ×, que dependem do preâmbulo do documento LaTeX.
+6. **Marca `em_transicao`.** Saiu de `catalog/definicoes.yaml` (11 termos) e do validador; o campo agora é recusado como desconhecido. O sinal † e a nota sobre termos em transição saíram de `docs/catalogo.md`.
+7. **Exemplo.** `docs/exemplo/` recebeu o conteúdo de `docs/exemplo-indicadores/`, que deixou de existir. O exemplo da 0.4.0 fica no histórico do git.
+8. **Testes.** Os testes do lint de provas, do build, da renderização e do lint do glossário foram reescritos sobre o modelo de indicadores, com os mesmos comportamentos. Saíram dois testes de `test_indicadores.py` que comparavam o catálogo novo com o antigo (fontes de evidência e campos da diretriz iguais), porque o antigo não existe mais; a conferência valeu durante a migração. A suíte tem 350 testes (eram 487 com os dois modelos).
+9. **`NOTICE` e `README.md`.** Saíram o item "WCAG" do `NOTICE` e o item "Níveis" do `README.md`; a declaração de autoria dos dois passou a falar de indicadores; as referências a `docs/conformidade.md` passaram a `docs/regras.md`; a seção "Como funciona o nível" do `README.md` virou "Como funciona o cálculo".
+10. **O que ficou para 4.6.** As quatro skills ainda descrevem o fluxo da 0.4.0 (graus, 43 critérios, `docs/conformidade.md`, que não existe mais), e por isso não servem para avaliar um jogo até serem reescritas. O mesmo vale para a abertura, a tabela de arquivos e a tabela do fluxo do `README.md`, para os manifestos, `CITATION.cff`, `GEMINI.md`, a versão (0.4.0) e o `CHANGELOG.md`. `tests/test_skills.py` e `tests/test_manifests.py` ainda conferem esse texto antigo e mudam junto.
+
+### 5.17 Decisões tomadas ao reescrever as skills e os textos (2026-12-02)
+
+Execução de 4.6. O autor autorizou o passo; as escolhas abaixo foram feitas na implementação e informadas a ele.
+
+1. **Versão 0.5.0, com data de 2026-12-02.** A mudança é incompatível com a 0.4.0; como a versão ainda é anterior à 1.0, a incompatibilidade sobe o segundo número. A versão vale para o pacote, os manifestos, `CITATION.cff` e o `CHANGELOG.md`. O número e a data são do autor: se a versão só sair depois do piloto, a data muda nos dois arquivos.
+2. **`vygolint-indicador`.** A pasta `skills/vygolint-criterio/` passou a `skills/vygolint-indicador/`. A skill ensina a ler a forma do indicador no catálogo, a listar as unidades a partir do inventário, a registrar `atende` ou `presente` por fonte com a prova, a separar "não vimos" (item sem fonte, reduz a cobertura) de "vimos que não atende" (`false`, reduz o valor) e a escrever o conflito entre vídeo e documentação. A justificativa do conflito diz, por regra da skill, que as duas fontes divergiram.
+3. **`vygolint-avaliar`.** O passo 2 (inventário) passou a fixar as unidades e o total de cada uma antes de qualquer indicador, e pede que cada tabela diga se a lista é o jogo inteiro e que fonte mostra isso: é o que decide entre `total` com prova e `total: desconhecido`. A entrega apresenta o perfil (índice e cobertura de cada categoria, sempre juntos), proíbe somar ou tirar média dos 12 índices e proíbe apresentar cobertura baixa como defeito do jogo.
+4. **Experimento com subagentes.** Os números de `docs/experimentos/2026-11-06-subagente-por-categoria.md` foram medidos na 0.4.0, com graus. A skill os cita dizendo isso e que a concordância no modelo de indicadores não foi medida. A revisão depois da junção ganhou um item: a mesma unidade tem de ter a mesma lista e o mesmo total em todas as partes.
+5. **`vygolint-video`.** O registro ganhou tipos de evento para as unidades contadas (`cenario`, `selecao`, `transicao`, `erro`, `entrada`, `coleta`, além dos que existiam), o campo `comprimento` em cada evento `passivo` (o comprimento integral, em segundos, ou `nao_determinado` no trecho pulado) e dois campos no topo: `tempo_fora_dos_trechos_passivos` e `percorre_o_jogo_inteiro`. D10 lê os dois primeiros; o último decide se o vídeo mostra totais. Nenhum script lê esses campos: o registro é lido pelo agente, e o lint só usa o campo `video`.
+6. **Testes das skills.** Os exemplos em YAML de `vygolint-indicador` e de `vygolint-avaliar` são validados pelo validador real de `avaliacao.yaml`; a cláusula das skills é comparada com a que o relatório imprime; um teste recusa, nas quatro skills, as palavras do modelo de graus (`nao_avaliado`, `grau:`, ids `Dnn.k`, `docs/conformidade.md`, bloqueio); o exemplo de registro de vídeo é conferido como YAML, com a conta do tempo fora dos trechos passivos.
+7. **Manifestos.** A descrição em inglês passou a "Adherence evaluation of educational games with 40 socio-interactionist indicators: value, coverage and a profile of 12 category indices"; a palavra-chave `conformance` passou a `indicators`.
+8. **A nota de transição saiu de `docs/regras.md`**, que agora só diz que substitui `docs/conformidade.md`. A pendência de 5.15, item 5, sobre a skill citada no esqueleto, está resolvida.
+9. **O que não foi feito.** As skills não foram executadas em um jogo real: isso é o piloto (4.7). O relatório HTML continua sem conferência em largura de celular. Os documentos de `docs/experimentos/` e os planos e specs anteriores descrevem a 0.4.0 e ficam como estão.
+
+### 5.18 Piloto na Corrida Antártica (2026-12-02)
+
+Execução de 4.7. O relato completo, com o perfil, a comparação com a avaliação de graus e níveis, a análise de sensibilidade e as lacunas encontradas, está em `docs/experimentos/2026-12-02-piloto-indicadores.md`. Decisões tomadas na execução e informadas ao autor:
+
+1. **Só vídeo.** 4.7 pede vídeo, GDD e código; só o vídeo estava na máquina. O piloto foi feito com ele, e a divergência está dita no relato. Ficam sem teste em jogo real o conflito entre fontes, o total vindo do código e a cobertura com mais de uma fonte.
+2. **Pasta própria.** A avaliação está em `vygolint-out-indicadores/`, na pasta do jogo; a de novembro, em `vygolint-out/`, não foi tocada.
+3. **Registro de vídeo.** Refeito no formato de 5.17, item 5, a partir do registro de novembro e conferido nas folhas de contato; os quadros não foram extraídos de novo.
+4. **Total mostrado pelo vídeo.** A gravação que vai da abertura à tela final mostra o total do que está no caminho do jogo (missão, desafio, cenário, transição, ponto de seleção, tempo), e não o do que depende de ações do jogador (resposta a erro, ponto de feedback, objeto interativo, entre outros), que fica desconhecido. A regra foi adotada no inventário do piloto e não está em `docs/regras.md`.
+5. **Passo 3 em partes.** Quatro subagentes, sem acesso à conversa nem à avaliação antiga, preencheram os 40 indicadores a partir do registro e do inventário. Cada um devolveu as leituras alternativas e as lacunas da skill, que estão no relato (5.1 e 5.6).
+6. **Script novo.** `scripts/vygolint_sensibilidade.py` (módulo `sensibilidade.py`, com testes) recalcula o perfil com as três regras alternativas de 4.7. Não muda o relatório.
+7. **Correção.** `vygolint_juntar.py` contava como entrada pendente a linha de comentário do esqueleto que cita o marcador; corrigido.
+8. **Comparação com a avaliação antiga.** Descritiva, por diretriz, como previsto em 5.16, item 4.
+
+O relato termina com seis pontos a decidir (seção 6 dele); nenhum foi decidido aqui.
+
 ## 6. Ordem sugerida
 
 1. Regras e vocabulário (4.1, seção 7). Feito: `docs/regras.md`.
 2. Definições das unidades (4.3). Feito: `catalog/definicoes.yaml`.
-3. Catálogo (4.2), com a ficha de cada indicador; antes, conferir no Quadro 1 de Jannuzzi (2005) os nomes das 12 propriedades.
-4. Arquivos e scripts (4.4, 4.5).
-5. Remoção do que resta do modelo de níveis (4.8).
-6. Skills e textos (4.6).
-7. Piloto com análise de sensibilidade (4.7).
+3. Catálogo (4.2), com a ficha de cada indicador. Feito: Quadro 1 de Jannuzzi (2005) conferido, formato aprovado (5.13) e os 40 indicadores escritos em `catalog/indicadores/` (5.14, com os pontos a conferir).
+4. Arquivos e scripts (4.4, 4.5). Feito: formato de `avaliacao.yaml`, cálculo, relatório em Markdown e HTML com radar, `resultado.yaml`, esqueleto, andamento, junção de partes, comparação e exemplo (5.15).
+5. Remoção do que resta do modelo de níveis (4.8). Feito: catálogo, scripts, testes, exemplo, `docs/conformidade.md`, `NOTICE` e os trechos do `README.md` listados em 4.8 (5.16); skills, manifestos e metadados ficam para o passo 6.
+6. Skills e textos (4.6). Feito: as quatro skills, `README.md`, manifestos, `CITATION.cff`, `CHANGELOG.md` e versão 0.5.0 (5.17).
+7. Piloto com análise de sensibilidade (4.7). Feito só com vídeo: `docs/experimentos/2026-12-02-piloto-indicadores.md` (5.18). Falta repeti-lo com GDD e código.
 
 ## 7. Vocabulário
 
@@ -460,7 +660,7 @@ O que o artigo fornece:
 - **Conceito.** Indicador é medida usada para operacionalizar um conceito abstrato; ele traduz em termos operacionais as dimensões de interesse definidas por escolhas teóricas anteriores. É a base de "a diretriz não é mensurável, o indicador é".
 - **Indicador analítico e indicador sintético.** O analítico mede uma dimensão (taxa de evasão escolar); o sintético, ou índice, resume várias dimensões em uma medida (IDH). É a base do vocabulário da seção 7.
 - **Ressalvas ao indicador sintético.** O artigo discute os limites de resumir o "social" em um número. Sustenta a decisão de não ter índice geral do jogo.
-- **Propriedades desejáveis.** O artigo lista 12, entre elas relevância social, validade, confiabilidade, cobertura, sensibilidade, especificidade, transparência metodológica, comunicabilidade, factibilidade, periodicidade, desagregabilidade e comparabilidade. Formam a ficha de cada um dos 40 indicadores, no catálogo e na dissertação (5.9, item 6). Confiabilidade é o que a validação por kappa ou ICC mede. A lista exata e a redação de cada propriedade devem ser conferidas no Quadro 1 do artigo antes de citar.
+- **Propriedades desejáveis.** O Quadro 1 do artigo (p. 140) lista 12, com esta redação: relevância para a agenda política; validade de representação do conceito; confiabilidade da medida; cobertura populacional; sensibilidade às ações previstas; especificidade ao programa; transparência metodológica na sua construção; comunicabilidade ao público; factibilidade operacional para sua obtenção; periodicidade na sua atualização; desagregabilidade populacional e territorial; comparabilidade da série histórica. Formam a ficha de cada um dos 40 indicadores, no catálogo e na dissertação (5.9, item 6). Confiabilidade é o que a validação por kappa ou ICC mede. Lista conferida no Quadro 1 em 2026-12-01 (5.13); a versão anterior deste item dizia "relevância social", que não é a redação do quadro.
 
 Ressalva: a "cobertura" de Jannuzzi é territorial ou populacional (quanto da população o indicador representa); a do vygolint é análoga (quanto do jogo as fontes mostraram), e não a mesma. O texto final deve dizer isso. Registrado em `docs/regras.md`, seção 3.4, em 2026-12-01; a linha de cobertura do vocabulário de regras passou a trazer a fórmula.
 
@@ -478,7 +678,7 @@ O manual define o indicador composto como o que se forma quando indicadores indi
 | 4. Análise multivariada | correlação entre indicadores (por exemplo, os que dependem de multijogador) | só com vários jogos avaliados |
 | 5. Normalização | todo indicador nasce de 0 a 1, por ser razão (5.9, item 3) | resolvido por construção |
 | 6. Pesos e agregação | pesos iguais; média aritmética; Delphi previsto (5.7, item 7) | decidido; declarar |
-| 7. Incerteza e sensibilidade | recalcular o piloto com regras alternativas (4.7) | a fazer |
+| 7. Incerteza e sensibilidade | recalcular o piloto com regras alternativas (4.7) | feito no piloto só com vídeo (5.18); a repetir com mais fontes |
 | 8. Volta aos dados | relatório por indicador, com unidades e provas | previsto (4.5) |
 | 9. Ligação com outros indicadores | comparação com avaliação humana, kappa ou ICC (2.5, item 3) | depois do piloto |
 | 10. Visualização | radar dos 12 índices com a cobertura | previsto (4.5) |

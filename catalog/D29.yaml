@@ -4,44 +4,59 @@ diretriz: "O jogo deve fornecer desafios motivadores, que estimulem o jogador a 
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D29.1
-    nivel: A
-    enunciado: "Existe ao menos um cenário jogável e todos os cenários jogáveis têm ao menos um incentivo de exploração"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Em Vigotski a motivação é função da atividade e o conhecimento se constrói na atividade do sujeito sobre o meio; um cenário que permite explorar (D05), mas nada oferece fora do caminho obrigatório, dá ao jogador razão apenas para seguir a missão. D29 trata do incentivo (recompensa, descoberta ou informação obtida só fora do caminho obrigatório), e não da permissão de acesso (D05) nem da motivação do jogador, que varia e não é medida. Para que o critério não se reduza a D05, a descoberta é conteúdo do cenário que não existe no caminho obrigatório, e não a área em si, e a informação exclui a mera descrição do objeto ou da área visitados e exige relação com objetivo de aprendizagem ou com a missão. Cenário sem missão em curso (hub, sandbox) não tem caminho obrigatório contra o qual medir o incentivo e fica fora do critério. A essencialidade é alta porque a exploração é a atividade pela qual o jogador opera sobre o mundo do jogo. Posicionar ao menos um incentivo em cada cenário é decisão de projeto de baixo custo; viabilidade alta."
-    evidencia:
-      codigo:
-        procedimento: "Identificar os cenários em que há missão em curso (hub e sandbox sem missão em curso ficam excluídos) e localizar em cada um as recompensas (itens colecionáveis, desbloqueios, conquistas), as descobertas (cenas, personagens, objetos interativos, eventos) e as informações (textos, falas, dados) que ficam fora do caminho obrigatório; verificar, para cada uma, se nenhum objetivo ou condição de conclusão da missão exige obtê-la e se o jogador que segue apenas o caminho obrigatório não a recebe, e verificar ainda se a descoberta não existe no caminho obrigatório e se a informação não é apenas a descrição do objeto ou da área visitados e se relaciona a objetivo de aprendizagem do GDD ou a missão do jogo. Regra de desempate: se as fontes divergirem sobre um cenário, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um cenário conta como sem código para esse cenário, e GDD que não descreve um cenário conta como sem GDD para esse cenário"
-        indicadores:
-          - "todos os cenários jogáveis (com missão em curso) foram listados, cada um com os incentivos de exploração que contém, e os cenários sem missão em curso foram anotados como excluídos (mínimo 0 incentivos por cenário)"
-          - "em cada cenário listado, ao menos um incentivo de exploração, isto é, recompensa, descoberta (conteúdo que não existe no caminho obrigatório, e não a área em si) ou informação (que não é apenas a descrição do objeto ou da área visitados e se relaciona a objetivo de aprendizagem do GDD ou a missão do jogo) que nenhum objetivo nem condição de conclusão da missão exige obter"
-          - "esse incentivo não é concedido ao jogador que segue apenas o caminho obrigatório"
-          - "se ao menos um cenário tem incentivo de exploração e ao menos outro cenário não tem, anotar (indica o estado parcial)"
-      documentacao:
-        procedimento: "Verificar no GDD ou nos mapas de nível quais cenários têm missão em curso (os demais, como hub e sandbox, ficam excluídos) e, para cada cenário jogável, os objetivos que compõem o caminho obrigatório e as recompensas, descobertas e informações descritas como obtidas fora dele, com a descoberta e a informação classificadas nos termos das definições. Regra de desempate: se as fontes divergirem sobre um cenário, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um cenário conta como sem código para esse cenário, e GDD que não descreve um cenário conta como sem GDD para esse cenário"
-        indicadores:
-          - "o GDD ou mapa lista os cenários jogáveis (com missão em curso) e, para cada um, os incentivos de exploração, e anota como excluídos os cenários sem missão em curso (mínimo 0 incentivos por cenário)"
-          - "em cada cenário listado, o GDD descreve ao menos um incentivo de exploração, isto é, recompensa, descoberta (conteúdo que não existe no caminho obrigatório, e não a área em si) ou informação (que não é apenas a descrição do objeto ou da área visitados e se relaciona a objetivo de aprendizagem do GDD ou a missão do jogo) que nenhum objetivo da missão exige"
-          - "o GDD descreve que esse incentivo só é obtido fora do caminho obrigatório"
-          - "se o GDD descreve incentivo em ao menos um cenário e em ao menos outro não descreve, anotar (indica o estado parcial)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: mostra os incentivos que o jogador gravado obtém, e a ausência de incentivo no vídeo não prova que o jogo não o oferece. Registrar os momentos em que o jogador obtém recompensa, descoberta ou informação, o cenário e se há missão em curso nele, o que foi obtido, a classificação da obtenção como recompensa, descoberta ou informação nos termos das definições e se o objetivo da missão em curso exigia o que foi obtido (objetivo listado no GDD ou, sem GDD, o anunciado pelo jogo). Regra de desempate: se as fontes divergirem sobre um cenário, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um cenário conta como sem código para esse cenário, e GDD que não descreve um cenário conta como sem GDD para esse cenário"
-        indicadores:
-          - "cada obtenção de recompensa, descoberta ou informação foi registrada com timestamp, cenário e o que foi obtido (mínimo 0 obtenções)"
-          - "cada obtenção registrada foi classificada como incentivo de exploração, quando nenhum objetivo da missão em curso exigia o que foi obtido e o jogador estava fora do caminho obrigatório, ou como obtenção exigida pelo caminho obrigatório; a descoberta só é classificada como incentivo quando o conteúdo não existe no caminho obrigatório, e a informação só quando não é apenas a descrição do objeto ou da área visitados e se relaciona a objetivo de aprendizagem do GDD ou a missão do jogo; só as classificadas como incentivo confirmam o estado atendido para o cenário em que ocorrem, desde que haja missão em curso nele"
-    escala:
-      atendido: "Existe ao menos um cenário jogável e todos os cenários jogáveis têm ao menos um incentivo de exploração, nos termos do enunciado e das definições"
-      parcial: "Ao menos um cenário jogável tem incentivo de exploração, nos termos do enunciado e das definições, e ao menos outro cenário jogável não tem"
-      nao_atendido: "Nenhum cenário jogável tem incentivo de exploração, nos termos do enunciado e das definições (inclui cenário em que o acesso fora do caminho obrigatório não rende recompensa, descoberta nem informação, e jogo sem nenhum cenário em que haja missão em curso)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a lista de cenários jogáveis, com os cenários sem missão em curso anotados como excluídos. Registrar, para cada cenário jogável, ao menos um incentivo de exploração (recompensa, descoberta ou informação) que nenhum objetivo da missão exige. Registrar que cada um desses incentivos só é obtido fora do caminho obrigatório"
-      design: "Definir ao menos um cenário em que haja missão em curso, quando o jogo não tem nenhum. Incluir, em cada cenário jogável sem incentivo de exploração, ao menos um incentivo de exploração, nos termos das definições, fora do caminho obrigatório. Definir que nenhum objetivo nem condição de conclusão da missão exija obter esse incentivo e que o jogador que segue apenas o caminho obrigatório não o receba"
-      codigo: "Acrescentar ao menos um cenário em que haja missão em curso, quando o jogo não tem nenhum. Acrescentar, em cada cenário jogável sem incentivo de exploração, ao menos um incentivo de exploração, nos termos das definições, fora do caminho obrigatório e obtido por ação do jogador. Remover das condições de conclusão da missão a exigência de obter esse incentivo. Remover a concessão desse incentivo dos trechos do caminho obrigatório"
-    depende_de: []
-    definicoes:
-      glossario: [missao, cenario_jogavel, caminho_obrigatorio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "incentivo de exploração": "uma recompensa (item, pontos, desbloqueio ou conquista concedido pelo jogo), uma descoberta (cena, personagem, objeto interativo ou evento do cenário que não existe no caminho obrigatório; a área fora do caminho, por si só, não é descoberta) ou uma informação (texto, fala ou dado do jogo que não é apenas a descrição do objeto ou da área visitados e que cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem do GDD ou documento equivalente, ou trata de objetivo, evento ou personagem de uma missão do jogo) que o jogador obtém por ação própria fora do caminho obrigatório e não obtém seguindo apenas o caminho obrigatório; poder acessar áreas fora do caminho é tratado em D05, e o acesso a uma área sem recompensa, descoberta ou informação obtida não é incentivo de exploração"
+indicador:
+  nome: "Incentivo à exploração"
+  enunciado: "Cada cenário jogável tem ao menos um incentivo de exploração fora do caminho obrigatório"
+  forma: unidades
+  calculo: razao
+  unidade: cenario_jogavel
+  numerador: "cenários jogáveis com ao menos um incentivo de exploração"
+  denominador: "cenários jogáveis"
+  cobertura: "cenários jogáveis observados ÷ cenários jogáveis existentes"
+  denominador_zero: "O jogo não tem nenhum espaço em que o jogador execute ações com uma missão em curso: não há cenário jogável"
+  definicoes:
+    glossario: [cenario_jogavel, missao, caminho_obrigatorio, objeto_interativo, documentacao_equivalente, objetivo_de_aprendizagem]
+    locais:
+      "incentivo de exploração": "uma recompensa (item, pontos, desbloqueio ou conquista concedido pelo jogo), uma descoberta (cena, personagem, objeto interativo ou evento do cenário que não existe no caminho obrigatório; a área fora do caminho, por si só, não é descoberta) ou uma informação (texto, fala ou dado do jogo que não é apenas a descrição do objeto ou da área visitados e que cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem do GDD ou documento equivalente, ou trata de objetivo, evento ou personagem de uma missão do jogo) que o jogador obtém por ação própria fora do caminho obrigatório e não obtém seguindo apenas o caminho obrigatório"
+      "escopo": "este indicador mede o incentivo, e não a permissão de acesso: poder acessar áreas fora do caminho obrigatório é medido em D05, e o acesso a uma área sem recompensa, descoberta ou informação obtida não é incentivo de exploração"
+  evidencia:
+    codigo:
+      procedimento: "Listar os cenários em que há missão em curso (hub e sandbox sem missão em curso não são cenário jogável). Em cada um, localizar as recompensas (itens colecionáveis, desbloqueios, conquistas), as descobertas (cenas, personagens, objetos interativos, eventos) e as informações (textos, falas, dados) que ficam fora do caminho obrigatório. Para cada uma, verificar se nenhum objetivo ou condição de conclusão da missão exige obtê-la e se o jogador que segue apenas o caminho obrigatório não a recebe. Marcar, em cada cenário, se há ao menos um incentivo de exploração. O código mostra o total de cenários jogáveis e decide cada um, inclusive o que não tem incentivo"
+      sinais:
+        - "o cenário tem ao menos uma recompensa, descoberta ou informação que nenhum objetivo nem condição de conclusão da missão exige obter"
+        - "esse incentivo não é concedido ao jogador que segue apenas o caminho obrigatório"
+        - "a descoberta é conteúdo que não existe no caminho obrigatório, e não a área em si"
+        - "a informação não é apenas a descrição do objeto ou da área visitados, e se relaciona a objetivo de aprendizagem listado no GDD ou a uma missão do jogo"
+        - "o cenário sem missão em curso foi anotado como fora da contagem"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente, inclusive nos mapas, quais cenários têm missão em curso e, para cada cenário jogável, os objetivos que compõem o caminho obrigatório e as recompensas, descobertas e informações descritas como obtidas fora dele. Marcar, em cada cenário, se o documento descreve ao menos um incentivo de exploração. O documento mostra o total de cenários jogáveis quando lista todos, e só permite afirmar que um cenário não tem incentivo quando descreve tudo o que há nele"
+      sinais:
+        - "o documento descreve, para o cenário, ao menos uma recompensa, descoberta ou informação que nenhum objetivo da missão exige"
+        - "o documento descreve que esse incentivo só é obtido fora do caminho obrigatório"
+        - "a descoberta e a informação descritas se enquadram na definição de incentivo de exploração"
+        - "o cenário citado só pelo nome, sem a descrição do que há fora do caminho obrigatório, conta como existente e não observado"
+    video:
+      procedimento: "Registrar, com o instante, cada momento em que o jogador obtém recompensa, descoberta ou informação: o cenário, se há missão em curso nele, o que foi obtido e se o objetivo da missão em curso exigia o que foi obtido (o objetivo listado no GDD ou, sem GDD, o anunciado pelo jogo). O vídeo mostra os incentivos que o jogador gravado obteve: o cenário em que ele obtém um incentivo fora do caminho obrigatório está observado e conta no numerador; o cenário em que ele não obtém nenhum conta como não observado, porque a falta de incentivo no vídeo não prova que o jogo não o oferece. Sem código ou documentação, o total de cenários jogáveis é desconhecido"
+      sinais:
+        - "o jogador está fora do caminho obrigatório, e nenhum objetivo da missão em curso exigia o que foi obtido"
+        - "o que foi obtido é recompensa, descoberta ou informação nos termos da definição de incentivo de exploração"
+        - "há missão em curso no cenário em que a obtenção ocorre"
+        - "a obtenção exigida pelo caminho obrigatório não é incentivo de exploração"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a lista de cenários jogáveis. Registrar, para cada cenário jogável, ao menos um incentivo de exploração (recompensa, descoberta ou informação) que nenhum objetivo da missão exige. Registrar que cada um desses incentivos só é obtido fora do caminho obrigatório"
+    design: "Incluir, em cada cenário jogável sem incentivo de exploração, ao menos um incentivo de exploração, nos termos das definições, fora do caminho obrigatório. Definir que nenhum objetivo nem condição de conclusão da missão exija obter esse incentivo e que o jogador que segue apenas o caminho obrigatório não o receba"
+    codigo: "Acrescentar, em cada cenário jogável sem incentivo de exploração, ao menos um incentivo de exploração, nos termos das definições, fora do caminho obrigatório e obtido por ação do jogador. Remover das condições de conclusão da missão a exigência de obter esse incentivo. Remover a concessão desse incentivo dos trechos do caminho obrigatório"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D29 de Carvalho (2020), da categoria Lúdico. Explorar é a atividade pela qual o jogador opera sobre o mundo do jogo, e o incentivo é o que dá a ele razão para sair do caminho da missão. O valor diz à equipe de desenvolvimento em quais cenários nada espera o jogador que explora."
+    validade: "Em Vigotski a motivação é função da atividade e o conhecimento se constrói na atividade do sujeito sobre o meio; um cenário que permite explorar (D05), mas nada oferece fora do caminho obrigatório, dá ao jogador razão apenas para seguir a missão. O indicador operacionaliza «estimular o jogador a explorar» como o cenário jogável que tem ao menos um incentivo (recompensa, descoberta ou informação) obtido só fora do caminho obrigatório. Para que o indicador não se reduza a D05, a descoberta é conteúdo que não existe no caminho obrigatório, e não a área em si, e a informação exclui a mera descrição do objeto ou da área visitados. Ele mede a presença do incentivo; não mede a motivação do jogador, que varia, nem se o incentivo vale o desvio. O cenário sem missão em curso (hub, sandbox) não tem caminho obrigatório contra o qual medir o incentivo e fica de fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em delimitar o caminho obrigatório de uma missão; em separar a descoberta da simples área fora do caminho; e em decidir se uma informação se relaciona a objetivo de aprendizagem ou a uma missão. As definições de caminho obrigatório e de incentivo de exploração tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo que tem ao menos um espaço em que o jogador age com uma missão em curso. Não alcança o jogo sem cenário jogável: nele o denominador é zero e o valor é 0, com o motivo registrado. Hub e sandbox sem missão em curso ficam fora da contagem."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada cenário jogável que ganha um incentivo de exploração sobe o valor em 1 ÷ número de cenários jogáveis. Acrescentar um segundo incentivo a um cenário que já tem um não muda o valor."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Basta um incentivo por cenário: uma moeda escondida em cada cenário leva o valor a 100% sem que a exploração tenha ficado mais rica. O valor não distingue recompensa de informação ligada ao conteúdo. Dividir ou fundir cenários muda o valor sem que os incentivos tenham mudado."
+    transparencia_metodologica: "A fórmula e a definição de incentivo de exploração estão neste arquivo, e as de cenário jogável e caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: basta um incentivo por cenário; os três tipos de incentivo valem o mesmo; a área fora do caminho, por si só, não é descoberta; o cenário sem missão em curso não entra; no vídeo, a falta de incentivo não prova ausência."
+    comunicabilidade: "Lê-se como «em tantos por cento dos cenários do jogo, o jogador que sai do caminho da missão encontra algo que não encontraria seguindo só a missão». O relatório lista, por cenário, o incentivo encontrado."
+    factibilidade: "Com o código, o custo é médio a alto: é preciso reconstruir o caminho obrigatório de cada missão e conferir cada item, cena e texto contra ele. Com o GDD, depende de o documento ter mapas ou descrição de cada cenário. Com o vídeo, só se confirmam os incentivos que o jogador gravado obteve, e o total de cenários continua desconhecido."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por cenário jogável e, entre os que contam, pelo tipo de incentivo (recompensa, descoberta, informação). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

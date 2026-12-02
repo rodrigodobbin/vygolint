@@ -4,46 +4,56 @@ diretriz: "O jogador deve coletar informações"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D11.1
-    nivel: A
-    enunciado: "O jogador coleta ao menos uma informação e ao menos uma informação coletada é usada depois em missão ou desafio"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Em Vigotski, as funções psicológicas superiores, como a memória e a atenção voluntárias, se desenvolvem com apoio de instrumentos e signos externos, e registros guardados funcionam como esse apoio. A coleta é o ato pelo qual o jogador se apropria desses signos e instrumentos: sem ela o conteúdo é entregue pronto pelo jogo, e não construído pelo jogador. Coletar informação que será necessária mais tarde, em missão ou desafio com objetivo e condição de conclusão próprios, obriga o jogador a selecionar, reter e relacionar dados em vez de reagir ao que está na tela. Um mecanismo de inventário ou de registro é padrão no desenvolvimento de jogos; viabilidade alta."
-    evidencia:
-      codigo:
-        procedimento: "Localizar a mecânica de coleta (inventário, diário, caderno, painel) e as verificações dessas estruturas nas missões e desafios. Verificar, para cada item guardado, se o código o associa a objetivo de aprendizagem (campo, identificador ou etiqueta) ou se o GDD, quando fornecido, o associa"
-        indicadores:
-          - "uma ação do jogador (interação, seleção, resposta) adiciona uma informação a uma estrutura persistente do jogo (inventário, diário, caderno ou painel)"
-          - "a informação coletada é relativa a ao menos um objetivo de aprendizagem do GDD ou documento equivalente, ou está marcada no código com esse objetivo"
-          - "uma condição de missão ou desafio posterior à coleta verifica a posse, o valor ou o conteúdo da informação coletada"
-          - "se existe estrutura de guarda mas nenhum item guardado é relativo a objetivo de aprendizagem, anotar (indica o estado nao_atendido)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente a mecânica de coleta e o uso das informações coletadas"
-        indicadores:
-          - "o GDD descreve o que o jogador coleta, como o jogo o guarda e a qual objetivo de aprendizagem a informação é relativa"
-          - "o GDD descreve a missão ou desafio posterior que exige a posse, o valor ou o conteúdo da informação coletada"
-          - "se o GDD descreve itens guardados que não são relativos a nenhum objetivo de aprendizagem listado, anotar (indica o estado nao_atendido)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou documentação: a ausência de coleta ou de uso no vídeo não prova que o jogo não os tem, e o vídeo não decide se a informação é relativa a objetivo de aprendizagem, o que vem do código ou da documentação. Registrar os momentos de coleta e os momentos em que a informação coletada é exigida"
-        indicadores:
-          - "ao menos um momento em que o jogador obtém por ação própria uma informação e ela passa a constar em inventário, diário, caderno ou painel"
-          - "ao menos um momento posterior em que uma missão ou desafio exige a posse, o valor ou o conteúdo da informação coletada para ser resolvido ou avançado"
-          - "a relação da informação coletada com objetivo de aprendizagem foi verificada no código ou na documentação e não no vídeo"
-    escala:
-      atendido: "O jogador coleta ao menos uma informação, nos termos do enunciado e das definições, e ao menos uma informação coletada é usada depois em missão ou desafio, nos termos do enunciado e das definições"
-      parcial: "O jogador coleta ao menos uma informação, nos termos do enunciado e das definições, mas nenhuma informação coletada é usada depois em missão ou desafio, nos termos do enunciado e das definições"
-      nao_atendido: "O jogador não coleta nenhuma informação, nos termos do enunciado e das definições: nada é obtido por ação própria e guardado pelo jogo, ou o que é guardado não é relativo a objetivo de aprendizagem"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente o que o jogador coleta, como o jogo o guarda e a qual objetivo de aprendizagem cada informação é relativa. Registrar a missão ou desafio posterior que exige a posse, o valor ou o conteúdo da informação coletada"
-      design: "Definir ao menos uma informação relativa a um objetivo de aprendizagem que o jogador obtenha por ação própria e que o jogo guarde em inventário, diário, caderno ou painel. Incluir, em missão ou desafio posterior à coleta, uma condição que exija a posse, o valor ou o conteúdo dessa informação"
-      codigo: "Fazer uma ação do jogador adicionar a informação a uma estrutura persistente (inventário, diário, caderno ou painel). Marcar o item guardado com o objetivo de aprendizagem a que se relaciona (campo, identificador ou etiqueta). Acrescentar a uma condição de missão ou desafio posterior à coleta a verificação da posse, do valor ou do conteúdo dessa informação"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "informação": "um item, dado, texto, imagem ou medida relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo"
-        "coletar": "obter a informação por ação própria de modo que o jogo a guarde (inventário, diário, caderno ou painel) para consulta ou uso posterior"
-        "uso posterior": "um trecho de missão ou desafio posterior ao momento da coleta que só pode ser resolvido ou avançado com a posse, o valor ou o conteúdo dessa informação"
+indicador:
+  nome: "Coleta de informações"
+  enunciado: "Cada informação coletável do jogo é usada, depois de coletada, em missão ou desafio"
+  forma: unidades
+  calculo: razao
+  unidade: informacao_coletavel
+  numerador: "informações coletáveis que, depois de coletadas, têm uso posterior em missão ou desafio"
+  denominador: "informações coletáveis"
+  cobertura: "informações coletáveis observadas ÷ informações coletáveis existentes"
+  denominador_zero: "O jogo não tem informação coletável: nada que seja relativo a um objetivo de aprendizagem é obtido pelo jogador por ação própria e guardado pelo jogo, ou o GDD ou documento equivalente não lista objetivos de aprendizagem"
+  definicoes:
+    glossario: [informacao_coletavel, objetivo_de_aprendizagem, documentacao_equivalente, missao, minijogo, desafio]
+    locais:
+      "uso posterior": "um trecho de missão ou desafio, posterior ao momento da coleta, que só pode ser resolvido ou avançado com a posse, o valor ou o conteúdo da informação"
+      "escopo": "este indicador mede a coleta e o uso do que foi coletado: a organização das informações pelo jogador é medida em D36"
+  evidencia:
+    codigo:
+      procedimento: "Localizar a mecânica de coleta (inventário, diário, caderno ou painel) e listar cada item que uma ação do jogador adiciona a essas estruturas. Separar as informações coletáveis: os itens que o código marca com objetivo de aprendizagem (campo, identificador ou etiqueta) ou que o GDD ou documento equivalente, quando fornecido, associa a um objetivo. Para cada informação coletável, procurar nas missões e desafios posteriores à coleta uma condição que verifique a posse, o valor ou o conteúdo dela, e marcar se há uso posterior. O código mostra o total de informações coletáveis e decide as que não têm uso posterior"
+      sinais:
+        - "uma ação do jogador (interação, seleção ou resposta) adiciona o item a uma estrutura persistente do jogo"
+        - "o item está marcado no código com um objetivo de aprendizagem, ou o GDD ou documento equivalente o associa a um"
+        - "uma condição de missão ou desafio posterior à coleta verifica a posse, o valor ou o conteúdo da informação: há uso posterior"
+        - "o item guardado que nenhuma fonte associa a objetivo de aprendizagem não é informação coletável e não entra na conta"
+    documentacao:
+      procedimento: "Listar no GDD ou documento equivalente o que o jogador coleta, como o jogo guarda cada item e a que objetivo de aprendizagem cada um é relativo. Para cada informação coletável, verificar se o documento descreve a missão ou o desafio posterior que exige a posse, o valor ou o conteúdo dela. O documento mostra o total quando lista tudo o que o jogador coleta"
+      sinais:
+        - "o documento descreve o item coletado, onde o jogo o guarda e o objetivo de aprendizagem a que é relativo"
+        - "o documento descreve a missão ou o desafio posterior que exige a informação: há uso posterior"
+        - "a informação coletável cujo uso o documento não descreve conta como existente e não observada"
+    video:
+      procedimento: "Registrar, com o instante, cada momento em que o jogador obtém um item por ação própria e o item passa a constar em inventário, diário, caderno ou painel, e cada momento posterior em que uma missão ou desafio exige a posse, o valor ou o conteúdo de um item coletado. O vídeo não decide se o item é relativo a objetivo de aprendizagem: isso vem do código ou da documentação. O vídeo mostra o uso posterior; a falta de uso no vídeo não prova que o jogo não usa a informação. Sem código ou documentação, o total de informações coletáveis é desconhecido"
+      sinais:
+        - "o item obtido passa a constar em inventário, diário, caderno ou painel"
+        - "em momento posterior, uma missão ou desafio só avança com a posse, o valor ou o conteúdo do item coletado: há uso posterior"
+        - "a informação coletável cuja coleta o vídeo mostra, sem mostrar o uso, conta como não observada"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente o que o jogador coleta, como o jogo o guarda e a qual objetivo de aprendizagem cada informação é relativa. Registrar, para cada informação coletável, a missão ou o desafio posterior que exige a posse, o valor ou o conteúdo dela"
+    design: "Incluir, para cada informação coletável que não tem uso posterior, uma condição em missão ou desafio posterior à coleta que exija a posse, o valor ou o conteúdo dela. No jogo sem informação coletável, definir ao menos uma informação relativa a um objetivo de aprendizagem que o jogador obtenha por ação própria e que o jogo guarde em inventário, diário, caderno ou painel"
+    codigo: "Fazer uma ação do jogador adicionar cada informação a uma estrutura persistente (inventário, diário, caderno ou painel) e marcar o item guardado com o objetivo de aprendizagem a que se relaciona (campo, identificador ou etiqueta). Acrescentar a uma condição de missão ou desafio posterior à coleta a verificação da posse, do valor ou do conteúdo de cada informação coletável"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D11 de Carvalho (2020), da categoria Interação. Coletar é o que faz o jogador buscar o conteúdo em vez de recebê-lo pronto. O valor diz à equipe de desenvolvimento quais informações o jogo manda coletar e depois não usa, e ao professor quanto do que o aluno reúne no jogo volta a ser exigido dele."
+    validade: "Em Vigotski, as funções psicológicas superiores, como a memória e a atenção voluntárias, se desenvolvem com apoio de instrumentos e signos externos, e registros guardados funcionam como esse apoio. A coleta é o ato pelo qual o jogador se apropria desses signos e instrumentos: sem ela o conteúdo é entregue pronto pelo jogo, e não construído pelo jogador. Coletar informação que será necessária mais tarde obriga o jogador a selecionar, reter e relacionar dados em vez de reagir ao que está na tela. O indicador operacionaliza «coletar informações» como a fração das informações coletáveis que o jogo volta a exigir. Ele não mede quantas informações o jogo oferece, se o jogador de fato as coleta nem se ele as compreende. O que o jogador coleta sem relação com objetivo de aprendizagem fica fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em decidir se um item guardado é relativo a um objetivo de aprendizagem, quando a associação não está marcada no código nem escrita no documento; em contar como uma ou como várias as informações de um mesmo tipo (dez fichas de animais); e em decidir se um trecho posterior só avança com a informação ou apenas a menciona. As definições de informação coletável e de uso posterior tratam do primeiro e do terceiro. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança o jogo que tem ao menos uma informação coletável, o que exige objetivos de aprendizagem listados no GDD ou documento equivalente, ou marcados no código. No jogo sem lista de objetivos, ou em que nada relativo a eles é coletado, o denominador é zero e o valor é 0, com o motivo registrado. Não alcança o que o jogador coleta sem relação com o conteúdo (moedas, pontos)."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada informação coletável que passa a ser exigida depois sobe o valor em 1 ÷ número de informações coletáveis. No jogo sem coleta, criar a primeira informação coletável e usá-la leva o valor de 0% a 100%."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que o jogo passe a usar mais o que o jogador coleta, quando o jogo deixa de guardar as informações que não usa: tirá-las do diário sobe o valor. O jogo com uma única informação coletável, usada, sai com 100%, igual ao jogo com vinte, todas usadas; por isso o relatório mostra o numerador e o denominador."
+    transparencia_metodologica: "A fórmula e a definição de uso posterior estão neste arquivo, e a de informação coletável, em catalog/definicoes.yaml. Escolhas declaradas: só conta a informação relativa a objetivo de aprendizagem; coletar sem usar depois não conta no numerador; toda informação coletável pesa igual; a falta de uso no vídeo ou no documento não prova que o jogo não usa a informação, e só o código decide que ela não é usada."
+    comunicabilidade: "Lê-se como «de cada 100 informações sobre o conteúdo que o jogador pode coletar, tantas voltam a ser exigidas em missão ou desafio». O relatório lista as informações usadas e as não usadas, com a prova de cada uma."
+    factibilidade: "Com o código, o custo é médio: é preciso listar o que entra no inventário ou no diário e procurar onde cada item é verificado depois. Com o GDD, o custo é baixo quando o documento lista o que se coleta e para quê. O vídeo sozinho não serve: não diz se o item é relativo a objetivo de aprendizagem, e só mostra o uso que o jogador gravado chegou a fazer."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por informação coletável e, agrupando, por objetivo de aprendizagem e por missão ou minijogo em que a coleta ocorre. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

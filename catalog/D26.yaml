@@ -4,47 +4,62 @@ diretriz: "O jogo deve aproximar os jogadores pela competição"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D26.1
-    nivel: AAA
-    enunciado: "Existe ao menos uma competição com comparação visível aos jogadores, isto é, uma regra do jogo que compara os resultados de dois ou mais jogadores diferentes e uma tela que exibe essa comparação ao jogador"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: baixa
-      texto: "Para Vigotski a interação social é a origem das funções psicológicas superiores, e na competição o resultado de outro jogador serve de referência para o próprio, o que aproxima os jogadores sem que um precise ajudar o outro. A essencialidade é média porque a competição produz comparação e não necessariamente mediação por pares, que ocorre de modo mais direto na colaboração (D27) e na comunicação entre jogadores (D06, D07). Exige identificar jogadores e guardar ou compartilhar resultados entre eles (servidor, banco de dados ou mesma tela); viabilidade baixa."
-    evidencia:
-      codigo:
-        procedimento: "Localizar as regras que guardam um resultado por identificador de jogador ou de equipe e as comparam (ordenação, ranking, comparação de pontuações, definição de vencedor) e as telas que leem esses resultados para exibi-los. Regra de desempate: se as fontes divergirem sobre uma competição, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma competição conta como sem código para essa competição, e GDD que não descreve uma competição conta como sem GDD para essa competição"
-        indicadores:
-          - "existe regra que guarda um resultado por identificador de jogador ou de equipe e compara os resultados de dois ou mais jogadores diferentes, diretamente ou por suas equipes (ordenação, placar ou definição de vencedor)"
-          - "a comparação é entre jogadores, ou entre equipes de jogadores, e não entre o jogador e o resultado anterior dele mesmo ou o de personagem não jogável"
-          - "alguma tela lê esses resultados e exibe ao jogador o resultado de ao menos um outro jogador identificado junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, exibe o resultado de ao menos uma outra equipe identificada junto do da equipe do jogador, ou a ordenação das equipes por resultado (indica o estado atendido)"
-          - "se a regra de comparação existe mas nenhuma tela exibe a comparação ao jogador, anotar (indica o estado parcial)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente as regras de competição entre jogadores e as telas descritas para exibi-las. Regra de desempate: se as fontes divergirem sobre uma competição, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma competição conta como sem código para essa competição, e GDD que não descreve uma competição conta como sem GDD para essa competição"
-        indicadores:
-          - "o GDD descreve regra que compara os resultados de dois ou mais jogadores diferentes (ranking, placar ou disputa) para determinar qual tem o melhor resultado"
-          - "o GDD descreve tela que exibe ao jogador o resultado de ao menos um outro jogador identificado junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, descreve tela que exibe o resultado de ao menos uma outra equipe identificada junto do da equipe do jogador, ou a ordenação das equipes por resultado (indica o estado atendido)"
-          - "se o GDD descreve a regra de comparação mas nenhuma tela que a exiba ao jogador, anotar (indica o estado parcial)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: mostra a tela de comparação, mas não mostra a regra que a produz, e a ausência de comparação no vídeo não prova que o jogo não a oferece. Registrar as telas em que aparecem resultados de mais de um jogador. Regra de desempate: se as fontes divergirem sobre uma competição, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre uma competição conta como sem código para essa competição, e GDD que não descreve uma competição conta como sem GDD para essa competição"
-        indicadores:
-          - "cada tela gravada que exibe resultados de jogadores foi registrada com timestamp (mínimo 0 telas)"
-          - "em ao menos uma tela registrada, o resultado de ao menos um outro jogador identificado aparece junto do resultado do jogador gravado, ou os jogadores aparecem ordenados por resultado; quando o resultado é de equipe, o resultado de outra equipe identificada aparece junto do da equipe do jogador gravado, ou as equipes aparecem ordenadas por resultado"
-          - "os nomes, apelidos ou números exibidos nessa tela correspondem a jogadores, e não a personagens não jogáveis; se o vídeo não permite verificar essa correspondência, a verificação fica a cargo do código ou do GDD e, sem eles, a tela não confirma o estado atendido"
-    escala:
-      atendido: "Existe ao menos uma competição com comparação visível aos jogadores, nos termos do enunciado e das definições"
-      parcial: "Existe competição, nos termos do enunciado e das definições, mas nenhuma tela do jogo exibe a comparação ao jogador (o jogo compara os resultados de dois ou mais jogadores diferentes sem exibir a comparação)"
-      nao_atendido: "O jogo não compara os resultados de dois ou mais jogadores diferentes, nos termos do enunciado e das definições (inclui jogo de um só jogador e jogo em que o resultado é comparado apenas com o anterior do próprio jogador ou com personagem não jogável)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a regra que compara os resultados de dois ou mais jogadores diferentes, ou de suas equipes, para determinar qual tem o melhor resultado. Registrar a tela que exibe ao jogador uma comparação visível, nos termos das definições"
-      design: "Definir ao menos uma regra que compare os resultados de dois ou mais jogadores diferentes, ou de suas equipes, para determinar qual tem o melhor resultado, e não o resultado do jogador com o resultado anterior dele mesmo nem com o de personagem não jogável. Definir uma tela que exiba ao jogador uma comparação visível, nos termos das definições"
-      codigo: "Acrescentar, quando não existe, uma regra que guarde o resultado por identificador de jogador ou de equipe e compare os resultados de dois ou mais jogadores diferentes, ou de suas equipes (ordenação, placar ou definição de vencedor). Acrescentar uma tela que leia esses resultados e exiba ao jogador uma comparação visível, nos termos das definições"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "jogador": "uma pessoa que joga, e personagem não jogável não conta"
-        "resultado": "uma medida que o jogo atribui a cada jogador (pontuação, tempo, posição, quantidade de itens ou de desafios concluídos) e, quando o jogo atribui a medida a uma equipe identificada (nome, cor ou número) de dois ou mais jogadores, o resultado da equipe a que o jogador pertence conta como resultado desse jogador"
-        "competição": "uma regra do jogo que compara os resultados de dois ou mais jogadores diferentes, na mesma sessão ou em sessões diferentes, para determinar qual tem o melhor resultado (ranking, placar ou disputa); a comparação entre o resultado do jogador e o resultado anterior dele mesmo, ou o de personagem não jogável, não é competição"
-        "comparação visível": "aquela em que alguma tela do jogo mostra ao jogador o resultado de ao menos um outro jogador identificado (nome, apelido ou número) junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, é aquela em que alguma tela mostra o resultado de ao menos uma outra equipe identificada junto do da equipe do jogador, ou a ordenação das equipes por resultado"
+indicador:
+  nome: "Competição"
+  enunciado: "Em cada missão, o resultado do jogador entra em uma competição com comparação visível aos jogadores"
+  forma: unidades
+  calculo: razao
+  unidade: missao
+  numerador: "missões cujo resultado entra em uma competição com comparação visível"
+  denominador: "missões"
+  cobertura: "missões observadas ÷ missões existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [missao, minijogo, desafio, documentacao_equivalente]
+    locais:
+      "jogador": "uma pessoa que joga, e personagem não jogável não conta"
+      "resultado": "uma medida que o jogo atribui a cada jogador (pontuação, tempo, posição, quantidade de itens ou de desafios concluídos) e, quando o jogo atribui a medida a uma equipe identificada (nome, cor ou número) de dois ou mais jogadores, o resultado da equipe a que o jogador pertence conta como resultado desse jogador"
+      "competição": "uma regra do jogo que compara os resultados de dois ou mais jogadores diferentes, na mesma sessão ou em sessões diferentes, para determinar qual tem o melhor resultado (ranking, placar ou disputa); a comparação entre o resultado do jogador e o resultado anterior dele mesmo, ou o de personagem não jogável, não é competição"
+      "comparação visível": "aquela em que alguma tela do jogo mostra ao jogador o resultado de ao menos um outro jogador identificado (nome, apelido ou número) junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, é aquela em que alguma tela mostra o resultado de ao menos uma outra equipe identificada junto do da equipe do jogador, ou a ordenação das equipes por resultado"
+      "resultado que entra em uma competição": "o resultado que o jogo atribui ao jogador na missão é o que a competição compara, ou é somado a um resultado acumulado que a competição compara (por exemplo, a pontuação da missão somada à pontuação total de um ranking geral)"
+      "escopo": "este indicador mede só a comparação de resultados entre jogadores: a missão em que o jogo compara os resultados sem exibir a comparação conta no denominador e não no numerador, e a colaboração entre jogadores é medida em D27"
+  evidencia:
+    codigo:
+      procedimento: "Localizar as regras que guardam um resultado por identificador de jogador ou de equipe e as comparam (ordenação, ranking, comparação de pontuações, definição de vencedor) e as telas que leem esses resultados para exibi-los. Para cada missão, verificar se o resultado que ela atribui entra em uma dessas regras e se alguma tela exibe a comparação ao jogador. O código mostra o total de missões e decide cada uma, inclusive a que não entra em competição alguma"
+      sinais:
+        - "existe regra que guarda um resultado por identificador de jogador ou de equipe e compara os resultados de dois ou mais jogadores diferentes, diretamente ou por suas equipes (ordenação, placar ou definição de vencedor)"
+        - "a comparação é entre jogadores, ou entre equipes de jogadores, e não entre o jogador e o resultado anterior dele mesmo ou o de personagem não jogável"
+        - "o resultado da missão é o que a regra compara, ou é somado ao resultado acumulado que ela compara"
+        - "alguma tela lê esses resultados e exibe ao jogador o resultado de ao menos um outro jogador identificado junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, o mesmo vale para as equipes"
+        - "a regra de comparação existe, mas nenhuma tela exibe a comparação ao jogador: a missão não conta no numerador"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente as regras de competição entre jogadores, as missões cujo resultado elas comparam e as telas descritas para exibir a comparação. O documento mostra o total de missões quando lista todas; o documento que declara o jogo como de um só jogador, sem ranking entre jogadores, permite afirmar que nenhuma missão conta no numerador"
+      sinais:
+        - "o documento descreve regra que compara os resultados de dois ou mais jogadores diferentes (ranking, placar ou disputa) para determinar qual tem o melhor resultado"
+        - "o documento diz de que missões vem o resultado comparado"
+        - "o documento descreve tela que exibe ao jogador o resultado de ao menos um outro jogador identificado junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, o mesmo vale para as equipes"
+        - "o documento descreve a regra de comparação e nenhuma tela que a exiba ao jogador: a missão não conta no numerador"
+    video:
+      procedimento: "Registrar, com o instante, cada tela em que aparecem resultados de mais de um jogador e a missão de que esses resultados vêm. O vídeo mostra a tela de comparação, e não a regra que a produz: sozinho, não permite afirmar que uma missão não entra em competição, e a missão sem tela de comparação gravada conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista"
+      sinais:
+        - "na tela registrada, o resultado de ao menos um outro jogador identificado aparece junto do resultado do jogador gravado, ou os jogadores aparecem ordenados por resultado; quando o resultado é de equipe, o mesmo vale para as equipes"
+        - "os nomes, apelidos ou números exibidos correspondem a jogadores, e não a personagens não jogáveis; se o vídeo não permite verificar essa correspondência, a missão conta como não observada"
+        - "a tela exibe o resultado da missão gravada, ou um resultado acumulado a que ele foi somado"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a regra que compara os resultados de dois ou mais jogadores diferentes, ou de suas equipes, para determinar qual tem o melhor resultado, e as missões cujo resultado ela compara. Registrar a tela que exibe ao jogador uma comparação visível, nos termos das definições"
+    design: "Definir, para cada missão cujo resultado não entra em competição, uma regra que compare esse resultado entre dois ou mais jogadores diferentes, ou entre suas equipes, e não com o resultado anterior do próprio jogador nem com o de personagem não jogável. Definir uma tela que exiba ao jogador uma comparação visível, nos termos das definições"
+    codigo: "Acrescentar, quando não existe, uma regra que guarde o resultado de cada missão por identificador de jogador ou de equipe e compare os resultados de dois ou mais jogadores diferentes, ou de suas equipes (ordenação, placar ou definição de vencedor). Acrescentar uma tela que leia esses resultados e exiba ao jogador uma comparação visível, nos termos das definições"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D26 de Carvalho (2020), da categoria Socialização. A competição é um dos dois meios que as diretrizes nomeiam para aproximar os jogadores; o outro é a colaboração (D27). O valor diz à equipe de desenvolvimento em que parte do jogo o resultado de um jogador fica visível para os outros."
+    validade: "Para Vigotski a interação social é a origem das funções psicológicas superiores, e na competição o resultado de outro jogador serve de referência para o próprio, o que aproxima os jogadores sem que um precise ajudar o outro. A competição produz comparação, e não necessariamente mediação por pares, que ocorre de modo mais direto na colaboração (D27) e na comunicação entre jogadores (D06, D07). O indicador operacionaliza «aproximar pela competição» como a missão cujo resultado é comparado entre jogadores diferentes e exibido a eles. Ele mede se a comparação existe e é visível; não mede se os jogadores a consultam, se ela os aproxima de fato nem se a competição é saudável para a turma."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em decidir se o resultado de uma missão entra no resultado acumulado de um ranking geral; em distinguir, só com vídeo, nomes de jogadores de nomes de personagens não jogáveis; e na contagem das missões. As definições locais e a de missão tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador sem ranking, que sai com 0%: não existe «não se aplica» por falta de recurso. Alcança todas as missões, e não os minijogos jogados à parte delas."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada missão cujo resultado passa a entrar em uma comparação visível sobe o valor em 1 ÷ número de missões. Um ranking geral que soma a pontuação de todas as missões leva o valor de 0% a 100% de uma vez."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Como basta o resultado da missão ser somado a um ranking geral, o valor tende a 0% ou a 100%, e distingue pouco o jogo com um placar ao fim de cada missão do jogo com um único ranking geral. Dividir ou fundir missões muda o valor sem que a competição tenha mudado."
+    transparencia_metodologica: "A fórmula e as definições de resultado, competição e comparação visível estão neste arquivo. Escolhas declaradas: a missão em que o jogo compara sem exibir não conta; o resultado somado a um ranking geral conta para a missão de que veio; a comparação com o próprio resultado anterior ou com personagem não jogável não é competição; toda missão pesa igual."
+    comunicabilidade: "Lê-se como «em tantos por cento das missões, o jogador vê o seu resultado comparado com o de outros jogadores». O relatório lista as missões que contam, com a regra de comparação e a tela que a exibe."
+    factibilidade: "Com o código, o custo é baixo: a regra de comparação e a tela de ranking estão em poucos pontos do programa, e a ausência delas decide todas as missões. Com o GDD, basta a seção de multijogador ou de ranking. Com o vídeo, é preciso que a gravação mostre a tela de comparação, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."
