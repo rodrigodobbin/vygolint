@@ -4,39 +4,55 @@ diretriz: "O jogador deve explorar livremente o cenário"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D05.1
-    nivel: A
-    enunciado: "Em todos os cenários jogáveis, o jogador alcança áreas ou objetos que não pertencem ao caminho da missão em curso, sem que o jogo o impeça ou o conduza de volta ao objetivo"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Em Vigotski o conhecimento se constrói na atividade do sujeito sobre o meio, e é o jogador quem decide o que investigar. Um cenário reduzido ao caminho da missão limita essa atividade ao que o jogo prescreve e converte a exploração em seguimento de instruções. Construir áreas além do caminho principal acrescenta trabalho de arte e de nível; viabilidade média."
-    evidencia:
-      codigo:
-        procedimento: "Localizar, em cada cenário jogável, os acessos a áreas ou objetos que nenhum objetivo da missão exige (portas, colisores, gatilhos, verificações do estado da missão) e verificar se alguma condição impede o acesso, interrompe o jogador ou o reposiciona no caminho da missão"
-        indicadores:
-          - "existem áreas ou objetos fora do caminho da missão com acesso ou interação ativos"
-          - "nenhuma verificação do estado da missão bloqueia o acesso a essas áreas ou objetos"
-          - "nenhuma lógica interrompe o jogador ou o reposiciona no caminho da missão quando ele se afasta dele"
-      documentacao:
-        procedimento: "Identificar no GDD ou nos mapas de nível, para cada cenário, os objetivos que compõem o caminho da missão e as áreas ou objetos que nenhum desses objetivos exige"
-        indicadores:
-          - "o GDD ou mapa descreve áreas ou objetos acessíveis fora do caminho da missão"
-          - "o GDD descreve o deslocamento do jogador até essas áreas durante a missão"
-          - "o GDD descreve essas áreas ou objetos como acessíveis em qualquer estado da missão e descreve que o jogador pode sair do caminho e voltar a ele sem ser interrompido nem reposicionado"
-      video:
-        procedimento: "Nos momentos em que o jogador deixa o caminho da missão, registrar o que o jogo faz em seguida. O vídeo só confirma a evidência de código ou documentação: a ausência de saída do caminho no vídeo não é evidência de restrição nem de liberdade, e interrupção, bloqueio ou reposicionamento observados valem como evidência de restrição"
-        indicadores:
-          - "em cada saída do caminho da missão registrada no vídeo (mínimo 0), o jogo não interrompe, bloqueia nem reposiciona o jogador"
-    escala:
-      atendido: "Todos os cenários jogáveis têm áreas ou objetos fora do caminho da missão acessíveis sem bloqueio"
-      parcial: "Ao menos um cenário tem áreas ou objetos acessíveis fora do caminho da missão e ao menos outro cenário restringe o jogador ao caminho"
-      nao_atendido: "Nenhum cenário permite alcançar áreas ou objetos fora do caminho da missão em curso"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada cenário jogável, os objetivos que compõem o caminho da missão e as áreas ou objetos que nenhum desses objetivos exige. Descrever o deslocamento do jogador até essas áreas durante a missão. Registrar que essas áreas ou objetos são acessíveis em qualquer estado da missão e que o jogador sai do caminho e volta a ele sem ser interrompido nem reposicionado"
-      design: "Incluir, em cada cenário jogável que restringe o jogador ao caminho da missão, áreas ou objetos que nenhum objetivo da missão exige. Permitir o acesso a essas áreas ou objetos em qualquer estado da missão, sem interromper nem reposicionar o jogador"
-      codigo: "Ativar o acesso ou a interação das áreas ou objetos fora do caminho da missão. Remover as verificações do estado da missão que bloqueiam esse acesso. Remover a lógica que interrompe o jogador ou o reposiciona no caminho da missão quando ele se afasta dele"
-    depende_de: []
-    definicoes:
-      glossario: [missao, cenario_jogavel, caminho_obrigatorio, documentacao_equivalente]
+indicador:
+  nome: "Exploração livre"
+  enunciado: "Em cada cenário jogável, o jogador alcança áreas ou objetos que não pertencem ao caminho da missão em curso, sem que o jogo o impeça ou o conduza de volta ao objetivo"
+  forma: unidades
+  calculo: razao
+  unidade: cenario_jogavel
+  numerador: "cenários jogáveis com áreas ou objetos fora do caminho da missão que o jogador alcança sem bloqueio, interrupção ou reposicionamento"
+  denominador: "cenários jogáveis"
+  cobertura: "cenários jogáveis observados ÷ cenários jogáveis existentes"
+  denominador_zero: "O jogo não tem espaço em que o jogador executa ações com uma missão em curso: não há cenário jogável"
+  definicoes:
+    glossario: [cenario_jogavel, caminho_obrigatorio, missao, documentacao_equivalente]
+    locais:
+      "escopo": "este indicador mede só se o jogador pode sair do caminho da missão: o que ele ganha fora do caminho é medido em D29"
+  evidencia:
+    codigo:
+      procedimento: "Localizar, em cada cenário jogável, os acessos a áreas ou objetos que nenhum objetivo da missão exige (portas, colisores, gatilhos, verificações do estado da missão) e verificar se alguma condição impede o acesso, interrompe o jogador ou o reposiciona no caminho da missão. Marcar o cenário que tem área ou objeto fora do caminho com acesso livre. O código mostra o total de cenários jogáveis"
+      sinais:
+        - "existem áreas ou objetos fora do caminho da missão com acesso ou interação ativos"
+        - "nenhuma verificação do estado da missão bloqueia o acesso a essas áreas ou objetos"
+        - "nenhuma lógica interrompe o jogador ou o reposiciona no caminho da missão quando ele se afasta dele"
+        - "o cenário não tem área nem objeto além do que os objetivos da missão exigem: não atende"
+    documentacao:
+      procedimento: "Identificar no GDD ou documento equivalente, inclusive nos mapas, para cada cenário jogável, os objetivos que compõem o caminho da missão e as áreas ou objetos que nenhum desses objetivos exige, e verificar se o documento os descreve como acessíveis durante a missão. O documento mostra o total de cenários jogáveis quando lista todos os espaços de todas as missões"
+      sinais:
+        - "o documento ou o mapa descreve áreas ou objetos acessíveis fora do caminho da missão"
+        - "o documento descreve essas áreas ou objetos como acessíveis em qualquer estado da missão, e o jogador sai do caminho e volta a ele sem ser interrompido nem reposicionado"
+        - "o cenário cujo mapa ou descrição não permite separar o caminho da missão do restante conta como existente e não observado"
+    video:
+      procedimento: "Registrar, com o instante, cada momento em que o jogador deixa o caminho da missão e o que o jogo faz em seguida. O cenário atende quando o jogador alcança área ou objeto fora do caminho sem ser impedido; não atende quando o jogo o interrompe, bloqueia ou reposiciona, e, se o vídeo mostra as duas coisas no mesmo cenário, vale a restrição. O cenário em que o jogador gravado não deixa o caminho conta como não observado: a falta de saída do caminho não prova restrição nem liberdade"
+      sinais:
+        - "o jogador se afasta do caminho da missão e alcança área ou objeto que nenhum objetivo exige"
+        - "o jogo não interrompe, não bloqueia nem reposiciona o jogador"
+        - "no cenário de percurso ou rolagem automáticos, em que a gravação não mostra o jogador tentar sair do caminho da missão nem o jogo impedi-lo, o cenário conta como não observado: o vídeo sozinho não decide a restrição"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada cenário jogável, os objetivos que compõem o caminho da missão e as áreas ou objetos que nenhum desses objetivos exige. Descrever o deslocamento do jogador até essas áreas durante a missão. Registrar que essas áreas ou objetos são acessíveis em qualquer estado da missão e que o jogador sai do caminho e volta a ele sem ser interrompido nem reposicionado"
+    design: "Incluir, em cada cenário jogável que restringe o jogador ao caminho da missão, áreas ou objetos que nenhum objetivo da missão exige. Permitir o acesso a essas áreas ou objetos em qualquer estado da missão, sem interromper nem reposicionar o jogador"
+    codigo: "Ativar o acesso ou a interação das áreas ou objetos fora do caminho da missão. Remover as verificações do estado da missão que bloqueiam esse acesso. Remover a lógica que interrompe o jogador ou o reposiciona no caminho da missão quando ele se afasta dele"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D05 de Carvalho (2020), da categoria Interação. Explorar é decidir o que investigar, e essa decisão é parte da atividade do jogador. O valor diz à equipe de desenvolvimento quais cenários prendem o jogador ao caminho da missão."
+    validade: "Em Vigotski o conhecimento se constrói na atividade do sujeito sobre o meio, e é o jogador quem decide o que investigar. Um cenário reduzido ao caminho da missão limita essa atividade ao que o jogo prescreve e converte a exploração em seguimento de instruções. O indicador operacionaliza «explorar livremente» como o cenário jogável que tem áreas ou objetos fora do caminho da missão e não impede o jogador de alcançá-los. Ele mede a possibilidade de sair do caminho; não mede o tamanho do que há fora dele, se há algo a ganhar lá (D29) nem se o jogador explora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos cenários jogáveis; em traçar o caminho da missão, isto é, em decidir o que os objetivos exigem; e em classificar como bloqueio uma barreira que é só o limite do mapa. A definição de caminho obrigatório trata do segundo. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo que tem ao menos um cenário jogável, em todos os cenários jogáveis. Não alcança os espaços sem missão em curso (hub, sandbox), que não têm caminho obrigatório. No jogo sem cenário jogável, o denominador é zero e o valor é 0, com o motivo registrado."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada cenário que ganha área ou objeto acessível fora do caminho, ou que perde o bloqueio, sobe o valor em 1 ÷ número de cenários jogáveis."
+    especificidade: "O valor não muda com gráficos ou narrativa. Muda, sem que a liberdade tenha mudado, quando o jogo é dividido em mais ou em menos cenários. Uma única área vazia fora do caminho basta para o cenário contar, de modo que o valor não distingue o cenário amplo do cenário com um canto a mais."
+    transparencia_metodologica: "A fórmula está neste arquivo, e as definições de cenário jogável e de caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: basta uma área ou um objeto fora do caminho; o cenário conta por inteiro ou não conta; todo cenário pesa igual; no vídeo, a restrição observada vale mais que a saída livre observada no mesmo cenário."
+    comunicabilidade: "Lê-se como «de cada 100 cenários do jogo, em tantos o jogador pode sair do caminho da missão e ir a outros lugares ou objetos sem ser impedido». O relatório lista os cenários e, em cada um, a área ou o bloqueio encontrado."
+    factibilidade: "Com o código, o custo é médio: é preciso reconstruir o caminho da missão e conferir colisores, gatilhos e verificações de estado. Com o GDD, depende de haver mapa ou descrição dos espaços. Com o vídeo, o cenário só é observado quando o jogador gravado deixa o caminho, o que gravações comuns raramente mostram em todos os cenários."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por cenário jogável e, agrupando os cenários, por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

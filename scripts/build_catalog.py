@@ -23,8 +23,7 @@ def main(argv=None):
             print(e, file=sys.stderr)
         print(f"{len(errors)} erro(s). Nada foi gerado.", file=sys.stderr)
         return 1
-    n_d, n_c = contagem(args.catalog)
-    print(f"OK: {n_d} diretrizes, {n_c} critérios -> {args.docs}/catalogo.md, {args.docs}/catalogo.tex")
+    print(f"OK: {contagem(args.catalog)} indicadores -> {args.docs}/catalogo.md, {args.docs}/catalogo.tex")
     return 0
 
 

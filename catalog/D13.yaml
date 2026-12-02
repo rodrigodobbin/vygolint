@@ -4,47 +4,59 @@ diretriz: "O jogo permite o desenvolvimento de tarefas e missões em grupo"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D13.1
-    nivel: AAA
-    enunciado: "Existe ao menos uma missão que só se conclui quando cada um de dois ou mais jogadores diferentes realiza ao menos uma ação prevista para ela, na mesma sessão ou em sessões diferentes"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: baixa
-      texto: "Em Vigotski, a interação social é a origem das funções psicológicas superiores, e uma missão que só se conclui com a ação de mais de um jogador cria a situação em que a ZDP entre pares pode se formar. A essencialidade é média porque a interação também ocorre por comunicação entre jogadores (D06, D07) e fora do jogo. Exige multijogador, estado compartilhado entre jogadores e uma condição de conclusão que dependa de mais de uma pessoa, com identificação de cada jogador; viabilidade baixa."
-    evidencia:
-      codigo:
-        procedimento: "Localizar a condição de conclusão das missões e verificar se ela lê ações ou contribuições de mais de um identificador de jogador"
-        indicadores:
-          - "existe missão cuja condição de conclusão verifica ações de dois ou mais identificadores de jogador diferentes"
-          - "se a missão aceita dois ou mais jogadores mas a condição de conclusão verifica a ação de apenas um deles, anotar (indica o estado parcial)"
-          - "a conclusão não é registrada se a ação prevista de algum desses jogadores não ocorreu"
-          - "existe sessão, sala ou registro compartilhado que aceita dois ou mais jogadores diferentes na mesma missão"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente as missões em grupo"
-        indicadores:
-          - "o GDD descreve missão com ações previstas para dois ou mais jogadores"
-          - "o GDD descreve que a missão só se conclui depois da ação prevista de cada um desses jogadores"
-          - "se o GDD descreve missão que aceita dois ou mais jogadores mas cuja conclusão depende da ação de apenas um deles, anotar (indica o estado parcial)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou documentação: ele não mostra que a conclusão exige mais de um jogador. Registrar missão em que dois ou mais jogadores diferentes atuam, na mesma gravação ou em gravações distintas, as ações de cada um e o momento da conclusão"
-        indicadores:
-          - "dois ou mais jogadores diferentes atuam na mesma missão, na mesma gravação ou em gravações distintas"
-          - "a conclusão da missão é registrada depois da ação de cada um desses jogadores"
-          - "se a conclusão é registrada com a ação de apenas um dos jogadores que a missão aceita, anotar (indica o estado parcial)"
-    escala:
-      atendido: "Existe ao menos uma missão que só se conclui depois da ação prevista de cada um de dois ou mais jogadores diferentes, nos termos do enunciado e das definições"
-      parcial: "Existe missão que aceita dois ou mais jogadores, nos termos do enunciado e das definições, mas o jogo registra a conclusão com a ação de apenas um deles"
-      nao_atendido: "Nenhuma missão aceita dois ou mais jogadores, nos termos do enunciado e das definições"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente uma missão com ações previstas para dois ou mais jogadores diferentes, com a ação prevista para cada um deles. Registrar que essa missão só se conclui depois da ação prevista de cada um deles"
-      design: "Definir ao menos uma missão com ações previstas para dois ou mais jogadores diferentes. Condicionar a conclusão dessa missão à ação prevista de cada um deles, na mesma sessão ou em sessões diferentes"
-      codigo: "Criar sessão, sala ou registro compartilhado que aceite dois ou mais jogadores na mesma missão. Fazer a condição de conclusão verificar as ações de cada identificador de jogador previsto. Impedir o registro da conclusão enquanto a ação prevista de algum desses jogadores não ocorrer"
-    depende_de:
-      - [D06.1, D07.1]
-    definicoes:
-      glossario: [missao, documentacao_equivalente]
-      locais:
-        "jogador": "uma pessoa que joga, e personagem não jogável não conta"
-        "missão exige mais de um jogador": "quando a conclusão só é registrada depois da ação prevista de cada um de ao menos dois jogadores diferentes"
-        "missão aceita dois ou mais jogadores": "quando o jogo permite que dois ou mais jogadores diferentes atuem nela, na mesma sessão ou em sessões diferentes"
+indicador:
+  nome: "Missões em grupo"
+  enunciado: "Cada missão só se conclui quando cada um de dois ou mais jogadores diferentes realiza ao menos uma ação prevista para ela, na mesma sessão ou em sessões diferentes"
+  forma: unidades
+  calculo: razao
+  unidade: missao
+  numerador: "missões que exigem a ação de dois ou mais jogadores"
+  denominador: "missões"
+  cobertura: "missões observadas ÷ missões existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "jogador": "uma pessoa que joga; personagem não jogável não conta"
+      "exige a ação de dois ou mais jogadores": "a conclusão da missão só é registrada depois da ação prevista de cada um de ao menos dois jogadores diferentes; a missão que aceita dois ou mais jogadores, mas cuja conclusão é registrada com a ação de apenas um deles, não exige"
+      "aceita dois ou mais jogadores": "o jogo permite que dois ou mais jogadores diferentes atuem na missão, na mesma sessão ou em sessões diferentes"
+      "escopo": "este indicador mede só se a conclusão depende de mais de um jogador: o objetivo compartilhado e a interdependência das ações são medidos em D27"
+  evidencia:
+    codigo:
+      procedimento: "Localizar a condição de conclusão de cada missão e verificar se ela lê ações ou contribuições de mais de um identificador de jogador. Marcar a missão cuja conclusão só é registrada depois da ação prevista de cada um de dois ou mais jogadores diferentes. O código mostra o total de missões e decide as missões que não exigem mais de um jogador"
+      sinais:
+        - "a condição de conclusão verifica ações de dois ou mais identificadores de jogador diferentes, e a conclusão não é registrada enquanto a ação prevista de algum deles não ocorre"
+        - "existe sessão, sala ou registro compartilhado que aceita dois ou mais jogadores diferentes na mesma missão"
+        - "a missão aceita dois ou mais jogadores, mas a condição de conclusão verifica a ação de apenas um: não conta no numerador"
+        - "não há identificador de jogador nem estado compartilhado entre jogadores: nenhuma missão conta no numerador"
+    documentacao:
+      procedimento: "Listar no GDD ou documento equivalente as missões e, em cada uma, as ações previstas para cada jogador e a condição de conclusão. Marcar a missão que o documento descreve como concluída só depois da ação prevista de cada um de dois ou mais jogadores. O documento que declara o jogo como de um só jogador decide todas as missões. O documento mostra o total quando lista todas as missões"
+      sinais:
+        - "o documento descreve, na missão, ações previstas para dois ou mais jogadores"
+        - "o documento diz que a missão só se conclui depois da ação prevista de cada um desses jogadores"
+        - "o documento descreve missão que aceita dois ou mais jogadores e se conclui com a ação de apenas um: não conta no numerador"
+    video:
+      procedimento: "Registrar, com o instante, cada missão que aparece no vídeo, quantos jogadores diferentes atuam nela, as ações de cada um e o momento da conclusão, na mesma gravação ou em gravações distintas. O vídeo sozinho não mostra que a conclusão exige mais de um jogador: a missão em que dois ou mais atuam só conta no numerador quando o código ou a documentação confirmam a exigência. O vídeo mostra que a missão não exige mais de um jogador quando a registra do início à conclusão com um só jogador atuando, sem contribuição de outro exibida na tela"
+      sinais:
+        - "dois ou mais jogadores diferentes atuam na mesma missão, e a conclusão é registrada depois da ação de cada um: observação a confirmar no código ou na documentação"
+        - "a missão vai do início à conclusão com a ação de um só jogador: não conta no numerador"
+        - "a missão de que o vídeo mostra só um trecho conta como não observada"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada missão, as ações previstas para dois ou mais jogadores diferentes, com a ação prevista para cada um deles. Registrar que a missão só se conclui depois da ação prevista de cada um deles"
+    design: "Definir, em cada missão que um jogador conclui sozinho, ações previstas para dois ou mais jogadores diferentes. Condicionar a conclusão da missão à ação prevista de cada um deles, na mesma sessão ou em sessões diferentes"
+    codigo: "Criar sessão, sala ou registro compartilhado que aceite dois ou mais jogadores na mesma missão. Fazer a condição de conclusão de cada missão verificar as ações de cada identificador de jogador previsto. Impedir o registro da conclusão enquanto a ação prevista de algum desses jogadores não ocorrer"
+  depende_de:
+    - [D06, D07]
+  ficha:
+    relevancia: "Responde à diretriz D13 de Carvalho (2020), da categoria Interação. A missão em grupo é o lugar em que os jogadores precisam uns dos outros dentro do jogo, e não só conversam. O valor diz à equipe de desenvolvimento que parte do jogo depende de mais de um jogador e ao professor quanto do jogo pede trabalho conjunto."
+    validade: "Em Vigotski, a interação social é a origem das funções psicológicas superiores, e uma missão que só se conclui com a ação de mais de um jogador cria a situação em que a zona de desenvolvimento proximal entre pares pode se formar. A interação também ocorre por comunicação entre jogadores (D06, D07) e fora do jogo. O indicador operacionaliza «tarefas e missões em grupo» como a missão cuja conclusão exige a ação de dois ou mais jogadores. A diretriz diz «permite»; o indicador conta a missão que exige, porque a missão que só aceita outros jogadores pode ser concluída sem que eles ajam. Ele não mede a qualidade da colaboração nem a interdependência das ações, que é de D27."
+    confiabilidade: "No código, a condição de conclusão é verificável, e a divergência esperada é pequena. Dois avaliadores podem divergir em decidir se a contribuição de um segundo jogador é exigida ou só aceita, quando o documento é vago, e na contagem das missões. O vídeo sozinho não decide a exigência. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador, que sai com 0%: não existe «não se aplica» por falta de recurso. Alcança as missões, e não os minijogos."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada missão que passa a exigir a ação de dois ou mais jogadores sobe o valor em 1 ÷ número de missões. Abrir uma missão a mais jogadores, sem condicionar a conclusão à ação de cada um, não muda o valor."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que haja mais trabalho em grupo, quando o jogo é dividido em mais ou em menos missões. O jogo em que toda missão pode ser jogada sozinho ou em grupo, à escolha, sai com 0%, igual ao jogo sem multijogador: o indicador não vê o grupo opcional. O valor de 100% pede que nenhuma missão possa ser concluída sozinho, o que a diretriz não exige."
+    transparencia_metodologica: "A fórmula e as definições de jogador e de exigir a ação de dois ou mais jogadores estão neste arquivo. Escolhas declaradas: conta a missão que exige, e não a que só aceita outros jogadores; a ação dos jogadores pode ser na mesma sessão ou em sessões diferentes; toda missão pesa igual; a diretriz, que pedia ao menos uma missão em grupo, passa a ser medida como fração das missões."
+    comunicabilidade: "Lê-se como «de cada 100 missões do jogo, tantas só se concluem com a ação de dois ou mais jogadores». O relatório lista as missões que contam e as que não contam, com a prova de cada uma."
+    factibilidade: "Com o código, o custo é baixo: a ausência de identificador de jogador e de estado compartilhado decide todas as missões, e, havendo multijogador, basta ler a condição de conclusão de cada missão. Com o GDD, depende de o documento descrever a condição de conclusão. O vídeo exige gravação com dois ou mais jogadores e não confirma a exigência sozinho."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

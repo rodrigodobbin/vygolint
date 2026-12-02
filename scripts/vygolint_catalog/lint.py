@@ -13,8 +13,9 @@ validate_avaliacao checks the shape of the evaluation; this module checks it aga
 - no proof cites a document that inventario.md classifies as "não conta";
 - no placeholder left by the scaffold remains, in avaliacao.yaml or in inventario.md.
 
-Findings are warnings: they never change a grade, and the report is still generated unless the
-caller asks for strict mode.
+Findings are warnings: they never change a value, and the report is still generated unless the
+caller asks for strict mode. Proofs sit under each item and each total of an indicator (see
+avaliacao.provas_da_avaliacao).
 """
 
 import os
@@ -25,8 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from .report import FONTES
-from .scaffold import PLACEHOLDER
+from .avaliacao import FONTES, PLACEHOLDER, provas_da_avaliacao
 
 _SEP = re.compile(r"\s+[—–]\s+|\s+-\s+")
 _TS = r"\d{1,2}:\d{2}:\d{2}"
@@ -269,6 +269,34 @@ def _lint_video(lugar, bases, duracao):
 _POR_FONTE = {"codigo": _lint_codigo, "documentacao": _lint_documentacao, "video": _lint_video}
 
 
+def _contem(valor, texto):
+    """True when some string inside a YAML value contains `texto`."""
+    if isinstance(valor, str):
+        return texto in valor
+    if isinstance(valor, dict):
+        return any(_contem(v, texto) for v in valor.values())
+    if isinstance(valor, list):
+        return any(_contem(v, texto) for v in valor)
+    return False
+
+
+def _provas_citadas(av, avisos):
+    """[(indicator id, source, number of the proof within the source, text)]."""
+    citadas = []
+    indicadores = av.get("indicadores")
+    if isinstance(indicadores, dict):
+        for iid in sorted(indicadores, key=str):
+            if _contem(indicadores[iid], PLACEHOLDER):
+                avisos.append(
+                    f"aviso {iid}: a entrada ainda contém {PLACEHOLDER}; conte os itens do indicador ou escreva a observação"
+                )
+        numero = {}
+        for iid, fonte, prova in provas_da_avaliacao(av):
+            numero[(iid, fonte)] = numero.get((iid, fonte), 0) + 1
+            citadas.append((iid, fonte, numero[(iid, fonte)], prova))
+    return citadas
+
+
 def lint_avaliacao(av, bases, duracao=duracao_ffprobe, pasta=None):
     """Return warning strings (`aviso ...`).
 
@@ -304,39 +332,22 @@ def lint_avaliacao(av, bases, duracao=duracao_ffprobe, pasta=None):
         return cache[path]
 
     ausentes = {}
-    criterios = av.get("criterios")
-    for cid in sorted(criterios) if isinstance(criterios, dict) else ():
-        entrada = criterios[cid]
-        if not isinstance(entrada, dict):
+    for cid, fonte, i, prova in _provas_citadas(av, avisos):
+        caminho, msgs = _POR_FONTE[fonte](_lugar(prova), bases, duracao_cache)
+        for msg in msgs:
+            avisos.append(f"aviso {cid}: fonte {fonte}: prova {i}: {msg}")
+        if not caminho:
             continue
-        if isinstance(entrada.get("razao"), str) and PLACEHOLDER in entrada["razao"]:
-            avisos.append(f"aviso {cid}: razao ainda contém {PLACEHOLDER}; gradue o critério ou escreva a razão")
-        fontes = entrada.get("fontes")
-        if not isinstance(fontes, dict):
+        alvo = _resolver(caminho, bases)
+        if alvo is None:
+            ausentes.setdefault(caminho, []).append(cid)
             continue
-        for fonte in FONTES:
-            dados = fontes.get(fonte)
-            provas = dados.get("provas") if isinstance(dados, dict) else None
-            if not isinstance(provas, list):
-                continue
-            for i, prova in enumerate(provas, start=1):
-                if not isinstance(prova, str) or not prova.strip():
-                    continue
-                caminho, msgs = _POR_FONTE[fonte](_lugar(prova), bases, duracao_cache)
-                for msg in msgs:
-                    avisos.append(f"aviso {cid}: fonte {fonte}: prova {i}: {msg}")
-                if not caminho:
-                    continue
-                alvo = _resolver(caminho, bases)
-                if alvo is None:
-                    ausentes.setdefault(caminho, []).append(cid)
-                    continue
-                real = alvo.resolve()
-                citados[fonte].add(real)
-                if fonte == "documentacao":
-                    docs_citados.setdefault(_norm(caminho), []).append(cid)
-                if fonte in raizes and not _dentro(real, raizes[fonte]):
-                    fora.setdefault((fonte, caminho), []).append(cid)
+        real = alvo.resolve()
+        citados[fonte].add(real)
+        if fonte == "documentacao":
+            docs_citados.setdefault(_norm(caminho), []).append(cid)
+        if fonte in raizes and not _dentro(real, raizes[fonte]):
+            fora.setdefault((fonte, caminho), []).append(cid)
 
     def _provas(cids):
         unicos = list(dict.fromkeys(cids))

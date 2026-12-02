@@ -4,46 +4,57 @@ diretriz: "O jogador decide, com base em seus interesses e motivações, qual co
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D25.1
-    nivel: AA
-    enunciado: "Existem ao menos dois conteúdos opcionais disponíveis ao mesmo tempo que tratam de objetivos de aprendizagem diferentes, de modo que o jogador escolhe qual explorar"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: media
-      texto: "Em Vigotski a motivação é função da atividade: o sentido que o jogador atribui ao que faz orienta sua ação, e escolher o que explorar permite que o interesse dirija a atividade em vez de ser dirigido apenas pelo jogo. A essencialidade é média por este argumento: a escolha de meios (D24) e de ordem das atividades (D03.1) já dá ao jogador autonomia sobre como e quando agir dentro da atividade obrigatória, e a escolha de conteúdo opcional acrescenta autonomia sobre o que explorar, mas incide sobre conteúdo dispensável para a missão, de modo que a atividade exigida ocorre sem ela. Exigem-se dois conteúdos opcionais sobre objetivos diferentes porque, com um só, o jogador decide apenas explorar ou não, e não qual conteúdo explorar; o critério verifica a existência da escolha, e não os interesses do jogador, que variam. Por esse mesmo limite D25 não se confunde com D03.1 (ordem entre atividades obrigatórias) nem com D24 (meios para o mesmo desafio). Produzir conteúdo além do exigido pela missão tem custo de roteiro e de arte; viabilidade média."
-    evidencia:
-      codigo:
-        procedimento: "Localizar as partes do jogo acessíveis fora do caminho da missão (missões secundárias, minijogos, textos, glossários, objetos e áreas) e, para cada uma, o objetivo de aprendizagem que trata, o que a libera e se alguma condição de conclusão da missão em curso lê o acesso a ela. Regra de desempate: se as fontes divergirem sobre um conteúdo, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um conteúdo conta como sem código para esse conteúdo, e GDD que não descreve um conteúdo conta como sem GDD para esse conteúdo"
-        indicadores:
-          - "todas as partes do jogo acessíveis fora do caminho da missão foram listadas, cada uma com o objetivo de aprendizagem que trata, ou com a anotação nenhum quando não trata objetivo listado, caso em que a parte não é conteúdo opcional (mínimo 0 partes)"
-          - "nenhuma condição de conclusão da missão em curso lê o acesso a essas partes, de modo que são conteúdos opcionais, nos termos da definição"
-          - "ao menos dois conteúdos opcionais que tratam de objetivos de aprendizagem diferentes podem ser acessados em um mesmo estado do jogo, por ação do jogador (indica o estado atendido)"
-          - "se existe ao menos um conteúdo opcional e nenhum par de conteúdos opcionais que tratam de objetivos de aprendizagem diferentes pode ser acessado em um mesmo estado do jogo, anotar (indica o estado parcial; inclui um só conteúdo opcional, conteúdos opcionais que tratam de um único objetivo de aprendizagem e conteúdos opcionais de objetivos diferentes que nunca estão disponíveis ao mesmo tempo)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente os objetivos de aprendizagem e as partes do jogo descritas como não exigidas pelo caminho da missão, o objetivo que cada uma trata e a forma de acesso. Regra de desempate: se as fontes divergirem sobre um conteúdo, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um conteúdo conta como sem código para esse conteúdo, e GDD que não descreve um conteúdo conta como sem GDD para esse conteúdo"
-        indicadores:
-          - "o GDD lista os objetivos de aprendizagem e as partes do jogo que o caminho da missão não exige, cada uma com o objetivo de aprendizagem que trata, ou com a anotação nenhum quando não trata objetivo listado, caso em que a parte não é conteúdo opcional (mínimo 0 partes)"
-          - "o GDD descreve ao menos dois conteúdos opcionais que tratam de objetivos de aprendizagem diferentes, acessíveis ao mesmo tempo por ação do jogador (indica o estado atendido)"
-          - "o GDD descreve que a missão se conclui sem acessar esses conteúdos"
-          - "se o GDD descreve ao menos um conteúdo opcional e nenhum par de conteúdos opcionais que tratam de objetivos de aprendizagem diferentes acessíveis em um mesmo estado do jogo, anotar (indica o estado parcial; inclui um só conteúdo opcional, conteúdos opcionais que tratam de um único objetivo de aprendizagem e conteúdos opcionais de objetivos diferentes que nunca estão disponíveis ao mesmo tempo)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: mostra o que a interface oferece, mas não mostra se a missão exigia o conteúdo, e a ausência de conteúdo opcional no vídeo não prova que o jogo não o oferece. Registrar os conteúdos que a interface oferece fora do caminho da missão, o objetivo de aprendizagem que cada um trata e a forma de acesso. Regra de desempate: se as fontes divergirem sobre um conteúdo, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um conteúdo conta como sem código para esse conteúdo, e GDD que não descreve um conteúdo conta como sem GDD para esse conteúdo"
-        indicadores:
-          - "cada conteúdo oferecido fora do caminho da missão foi registrado com timestamp, objetivo de aprendizagem que trata e forma de acesso (mínimo 0 conteúdos)"
-          - "em ao menos um ponto gravado, a interface oferece ao mesmo tempo o acesso a dois ou mais conteúdos que tratam de objetivos de aprendizagem diferentes"
-          - "o vídeo confirma que um conteúdo é opcional quando mostra a missão em curso concluída sem que o jogador o tenha acessado, estando ele oferecido pela interface; a ausência dessa conclusão no vídeo não prova que o conteúdo seja exigido"
-    escala:
-      atendido: "Existem ao menos dois conteúdos opcionais disponíveis ao mesmo tempo que tratam de objetivos de aprendizagem diferentes, nos termos do enunciado e das definições"
-      parcial: "Existe ao menos um conteúdo opcional, mas não existem dois conteúdos opcionais disponíveis ao mesmo tempo que tratem de objetivos de aprendizagem diferentes, nos termos do enunciado e das definições (inclui um só conteúdo opcional, conteúdos opcionais que tratam de um único objetivo de aprendizagem e conteúdos opcionais de objetivos diferentes que nunca estão disponíveis ao mesmo tempo)"
-      nao_atendido: "Não existe nenhum conteúdo opcional, nos termos do enunciado e das definições (inclui o jogo em que todo conteúdo é exigido pelo caminho da missão e o jogo em que as partes não exigidas pelo caminho não tratam de nenhum objetivo de aprendizagem listado)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a lista de objetivos de aprendizagem e as partes do jogo que o caminho da missão não exige, cada uma com o objetivo de aprendizagem que trata. Registrar ao menos dois desses conteúdos opcionais, de objetivos de aprendizagem diferentes, acessíveis ao mesmo tempo por ação do jogador. Registrar que a missão se conclui sem acessar esses conteúdos opcionais"
-      design: "Incluir conteúdos opcionais (missão secundária, minijogo, texto, glossário, objeto ou área) até que existam ao menos dois que tratem de objetivos de aprendizagem diferentes, sem que nenhum objetivo do caminho da missão exija o acesso a eles. Definir um mesmo estado do jogo em que o jogador acesse esses dois conteúdos opcionais por ação própria (menu, interação ou deslocamento), e não por disparo automático"
-      codigo: "Acrescentar, fora do caminho da missão, as partes do jogo (missão secundária, minijogo, texto, glossário, objeto ou área) que faltarem para que existam ao menos dois conteúdos opcionais que tratem de objetivos de aprendizagem diferentes. Remover das condições de conclusão da missão em curso a leitura do acesso a esses conteúdos opcionais. Alterar as condições de liberação desses conteúdos opcionais para que fiquem acessíveis em um mesmo estado do jogo por ação do jogador (menu, interação ou deslocamento), e não por disparo automático"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, caminho_obrigatorio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "conteúdo opcional": "uma parte do jogo (missão secundária, minijogo, texto, glossário, objeto ou área) que trata de um objetivo de aprendizagem, isto é, cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem, e cujo acesso nenhum objetivo do caminho da missão em curso exige, de modo que o jogador conclui a missão sem acessá-lo"
-        "conteúdos opcionais disponíveis ao mesmo tempo": "conteúdos opcionais que o jogador pode acessar em um mesmo estado do jogo, por ação própria (menu, interação ou deslocamento) e não por disparo automático; escolher a ordem de atividades obrigatórias é tratado em D03 e escolher entre recursos para o mesmo desafio é tratado em D24, e nenhum dos dois é escolha de conteúdo opcional"
+indicador:
+  nome: "Escolha de conteúdo"
+  enunciado: "Para cada objetivo de aprendizagem, existe ao menos um conteúdo opcional que trata dele e que o jogador acessa por escolha própria"
+  forma: unidades
+  calculo: razao
+  unidade: objetivo_de_aprendizagem
+  numerador: "objetivos de aprendizagem com ao menos um conteúdo opcional acessível por escolha do jogador"
+  denominador: "objetivos de aprendizagem"
+  cobertura: "objetivos de aprendizagem observados ÷ objetivos de aprendizagem existentes"
+  denominador_zero: "O GDD ou documento equivalente não lista objetivos de aprendizagem: não há objetivo de aprendizagem a contar"
+  definicoes:
+    glossario: [objetivo_de_aprendizagem, documentacao_equivalente, caminho_obrigatorio, missao, minijogo]
+    locais:
+      "conteúdo opcional": "uma parte do jogo (missão secundária, minijogo, texto, glossário, objeto ou área) que trata de um objetivo de aprendizagem, isto é, cita ou descreve conceito, fato ou procedimento listado entre os objetivos de aprendizagem, e cujo acesso nenhum objetivo do caminho da missão em curso exige, de modo que o jogador conclui a missão sem acessá-lo; um conteúdo opcional que trata de mais de um objetivo conta para cada um deles"
+      "acessível por escolha do jogador": "o jogador acessa o conteúdo opcional por ação própria (menu, interação ou deslocamento), e não por disparo automático do jogo"
+      "escopo": "este indicador mede a escolha do que explorar além do exigido: a escolha da ordem entre missões e minijogos é medida em D03, e a escolha entre recursos para resolver, em D24"
+  evidencia:
+    codigo:
+      procedimento: "Localizar as partes do jogo acessíveis fora do caminho da missão (missões secundárias, minijogos, textos, glossários, objetos e áreas). Para cada uma, identificar o objetivo de aprendizagem de que trata, o que a libera, se o acesso é por ação do jogador e se alguma condição de conclusão da missão em curso lê o acesso a ela. Marcar, para cada objetivo de aprendizagem da lista do GDD ou documento equivalente, se ao menos um conteúdo opcional acessível por escolha do jogador trata dele. O código percorre o jogo inteiro e por isso decide também o objetivo sem conteúdo opcional; a lista de objetivos vem do documento"
+      sinais:
+        - "a parte do jogo cita ou descreve conceito, fato ou procedimento de um objetivo de aprendizagem"
+        - "nenhuma condição de conclusão da missão em curso lê o acesso a essa parte: é conteúdo opcional"
+        - "o acesso é disparado por entrada do jogador (menu, interação ou deslocamento), e não automaticamente"
+        - "a parte fora do caminho da missão que não trata de nenhum objetivo de aprendizagem listado não é conteúdo opcional"
+    documentacao:
+      procedimento: "Tomar a lista de objetivos de aprendizagem do GDD ou documento equivalente. Localizar as partes do jogo descritas como não exigidas pelo caminho da missão, o objetivo de que cada uma trata e a forma de acesso. Marcar, para cada objetivo de aprendizagem, se ao menos um conteúdo opcional acessível por escolha do jogador trata dele. O documento mostra o total de objetivos de aprendizagem; o documento que descreve todas as partes do jogo decide também o objetivo sem conteúdo opcional"
+      sinais:
+        - "o documento descreve a parte do jogo, o objetivo de aprendizagem de que ela trata e a forma de acesso"
+        - "o documento diz que a missão se conclui sem acessar essa parte"
+        - "a parte descrita sem dizer se a missão a exige não decide o objetivo de que trata"
+    video:
+      procedimento: "Registrar, com o instante, os conteúdos que a interface oferece fora do caminho da missão, o objetivo de aprendizagem de que cada um trata e a forma de acesso. O vídeo mostra que um conteúdo é opcional quando mostra a missão em curso concluída sem que o jogador o tenha acessado, estando ele oferecido pela interface. Cada conteúdo opcional assim confirmado faz o seu objetivo de aprendizagem contar no numerador. O vídeo, sozinho, não permite afirmar que um objetivo não tem conteúdo opcional, e o objetivo sem conteúdo opcional confirmado na gravação conta como não observado. A lista de objetivos vem do GDD ou documento equivalente"
+      sinais:
+        - "a interface oferece o conteúdo e o jogador o acessa, ou pode acessá-lo, por ação própria"
+        - "a missão em curso é concluída sem que o jogador tenha acessado o conteúdo"
+        - "o conteúdo cita ou descreve conceito, fato ou procedimento de um objetivo de aprendizagem"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a lista de objetivos de aprendizagem e as partes do jogo que o caminho da missão não exige, cada uma com o objetivo de aprendizagem de que trata e a forma de acesso. Registrar que a missão se conclui sem acessar esses conteúdos opcionais"
+    design: "Incluir, para cada objetivo de aprendizagem sem conteúdo opcional, uma parte do jogo (missão secundária, minijogo, texto, glossário, objeto ou área) que trate dele, sem que nenhum objetivo do caminho da missão exija o acesso a ela. Definir que o jogador acesse cada conteúdo opcional por ação própria (menu, interação ou deslocamento), e não por disparo automático"
+    codigo: "Acrescentar, fora do caminho da missão, para cada objetivo de aprendizagem sem conteúdo opcional, uma parte do jogo (missão secundária, minijogo, texto, glossário, objeto ou área) que trate dele. Remover das condições de conclusão da missão em curso a leitura do acesso a esses conteúdos opcionais. Liberar o acesso a eles por ação do jogador (menu, interação ou deslocamento), e não por disparo automático"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D25 de Carvalho (2020), da categoria Autonomia. Escolher o que explorar deixa o interesse do jogador dirigir parte da atividade. O valor diz à equipe de desenvolvimento sobre quais conteúdos o jogo só oferece o caminho exigido e ao professor que conteúdos o aluno pode aprofundar por conta própria."
+    validade: "Em Vigotski a motivação é função da atividade: o sentido que o jogador atribui ao que faz orienta sua ação, e escolher o que explorar permite que o interesse dirija a atividade em vez de ser dirigido apenas pelo jogo. A escolha de conteúdo opcional acrescenta autonomia sobre o que explorar, além da autonomia sobre os meios (D24) e sobre a ordem (D03). O indicador operacionaliza «decide qual conteúdo explorar» como a fração dos objetivos de aprendizagem que têm conteúdo opcional acessível por ação do jogador. Ele verifica a existência da escolha, e não os interesses do jogador, que variam; não mede se o conteúdo opcional é bom nem se o jogador o acessa."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em decidir se uma parte do jogo trata de um objetivo de aprendizagem; em decidir se o caminho da missão exige o acesso a ela, sobretudo só com vídeo; e em separar o acesso por ação do jogador do disparo automático. As definições de conteúdo opcional e de caminho obrigatório tratam dos três. A lista de objetivos de aprendizagem vem do documento e não depende do avaliador. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança o jogo cujo GDD ou documento equivalente lista objetivos de aprendizagem. Sem essa lista o denominador é zero e o valor é 0, com o motivo registrado. O conteúdo opcional que não trata de objetivo listado fica de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada objetivo de aprendizagem que ganha um conteúdo opcional sobe o valor em 1 ÷ número de objetivos de aprendizagem. Com 4 objetivos listados, cada um vale 25 pontos percentuais."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que o jogo tenha mudado, quando a lista de objetivos de aprendizagem do documento é alterada. Sobe também quando o jogo tira do caminho da missão um conteúdo antes exigido, o que aumenta a escolha e reduz o que todo jogador vê. O segundo conteúdo opcional sobre o mesmo objetivo não muda o valor."
+    transparencia_metodologica: "A fórmula e as definições de conteúdo opcional e de acesso por escolha do jogador estão neste arquivo, e a de caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: a unidade é o objetivo de aprendizagem; basta um conteúdo opcional por objetivo; não se exige que dois conteúdos opcionais estejam disponíveis ao mesmo tempo; o conteúdo liberado por disparo automático não conta; todo objetivo pesa igual."
+    comunicabilidade: "Lê-se como «de cada 100 conteúdos que o jogo se propõe a ensinar, tantos têm material opcional que o jogador pode ir buscar se quiser». O relatório lista os objetivos com conteúdo opcional e os sem, com a parte do jogo que serve de prova."
+    factibilidade: "Sem o GDD ou documento equivalente não há lista de objetivos, e o indicador não se calcula. Com o código, o custo é médio: é preciso separar o que as condições de conclusão exigem do que não exigem. Com o vídeo, só conta o conteúdo que a gravação mostra oferecido e não exigido, e a cobertura tende a ser baixa."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por objetivo de aprendizagem. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

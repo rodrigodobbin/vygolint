@@ -4,36 +4,48 @@ diretriz: "Os desafios do jogo devem ser direcionados a resolução de problemas
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D01.1
-    nivel: A
-    enunciado: "Cada missão ou minijogo apresenta uma situação-problema cuja resolução exige uma decisão do jogador, e não apenas a repetição de uma mesma ação"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Para Vigotski a aprendizagem nasce da atividade do sujeito sobre um problema, e o conhecimento é construído quando o jogador precisa operar com os conceitos, não quando os reproduz. Em um desafio de repetição mecânica o jogador executa a mesma ação sem escolher entre alternativas, de modo que a atividade não exige operar com o conteúdo. Estruturar desafios como situações-problema é uma decisão de projeto, sem custo técnico adicional."
-    evidencia:
-      codigo: null
-      documentacao:
-        procedimento: "Listar no documento de design (GDD) ou documento equivalente cada missão e minijogo e identificar a situação-problema (estado inicial, objetivo e ações possíveis) e as decisões previstas"
-        indicadores:
-          - "cada missão ou minijogo descreve uma situação-problema"
-          - "a resolução descrita exige uma decisão do jogador e não se reduz a repetir uma mesma ação nem a escolher entre alternativas prontas, sem estado inicial a ser transformado pelas ações do jogador"
-      video:
-        procedimento: "Registrar o início e o fim de cada missão ou minijogo observado, anotar o estado inicial, o objetivo e as ações disponíveis ao jogador e anotar qual decisão ele tomou para concluí-lo"
-        indicadores:
-          - "todas as missões e minijogos presentes no vídeo foram registrados (mínimo 1)"
-          - "cada um apresenta uma situação-problema, com estado inicial visível, objetivo e mais de uma ação disponível ao jogador"
-          - "o jogador resolve a situação por ações que transformam o estado inicial, e não apenas escolhendo entre alternativas prontas"
-          - "concluir o desafio não depende de repetir a mesma ação até o fim"
-    escala:
-      atendido: "Todas as missões e minijogos observados ou documentados apresentam uma situação-problema, nos termos do enunciado e das definições, cuja resolução exige uma decisão do jogador"
-      parcial: "Ao menos uma missão ou minijogo apresenta uma situação-problema, nos termos do enunciado e das definições, e ao menos outra não apresenta, por se resolver repetindo uma ação ou escolhendo entre alternativas prontas sem estado inicial a ser transformado"
-      nao_atendido: "Nenhuma missão ou minijogo apresenta uma situação-problema, nos termos do enunciado e das definições"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada missão e minijogo, a situação-problema com estado inicial, objetivo e ações possíveis. Registrar também a decisão do jogador que a resolução exige"
-      design: "Converter cada missão ou minijogo que se resolve repetindo uma ação ou escolhendo entre alternativas prontas em situação-problema, nos termos das definições. Condicionar a conclusão a uma decisão do jogador entre as ações disponíveis"
-      codigo: null
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, situacao_problema, documentacao_equivalente]
+indicador:
+  nome: "Resolução de problemas"
+  enunciado: "Cada desafio apresenta uma situação-problema cuja resolução exige uma decisão do jogador, e não apenas a repetição de uma mesma ação"
+  forma: unidades
+  calculo: razao
+  unidade: desafio
+  numerador: "desafios que apresentam uma situação-problema"
+  denominador: "desafios"
+  cobertura: "desafios observados ÷ desafios existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [desafio, missao, minijogo, situacao_problema, documentacao_equivalente]
+  evidencia:
+    codigo: null
+    documentacao:
+      procedimento: "Listar no GDD ou documento equivalente cada missão e cada minijogo. Para cada um, identificar o estado inicial, o objetivo, as ações possíveis e a decisão que a resolução exige, e marcar se apresenta uma situação-problema. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos"
+      sinais:
+        - "o desafio descreve estado inicial, objetivo e mais de uma ação possível"
+        - "a resolução descrita exige uma decisão do jogador, e não se reduz a repetir uma mesma ação nem a escolher entre alternativas prontas, sem estado inicial a ser transformado pelas ações do jogador"
+        - "o desafio citado só pelo nome, sem a descrição do que o jogador faz, conta como existente e não observado"
+    video:
+      procedimento: "Registrar o início e o fim de cada missão ou minijogo que aparece no vídeo. Para cada um, anotar o estado inicial, o objetivo, as ações disponíveis ao jogador e a decisão que ele tomou para concluí-lo, e marcar se apresenta uma situação-problema. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
+      sinais:
+        - "o estado inicial é visível, há objetivo e há mais de uma ação disponível ao jogador"
+        - "o jogador resolve por ações que transformam o estado inicial, e não apenas escolhendo entre alternativas prontas"
+        - "concluir o desafio não depende de repetir a mesma ação até o fim"
+        - "o desafio de que o vídeo mostra só um trecho, sem a conclusão, conta como não observado"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada missão e minijogo, a situação-problema com estado inicial, objetivo e ações possíveis. Registrar também a decisão do jogador que a resolução exige"
+    design: "Converter cada missão ou minijogo que se resolve repetindo uma ação ou escolhendo entre alternativas prontas em situação-problema, nos termos das definições. Condicionar a conclusão a uma decisão do jogador entre as ações disponíveis"
+    codigo: null
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D01 de Carvalho (2020), da categoria Interação. A resolução de problemas sustenta as demais diretrizes: sem problema a resolver, não há atividade do jogador a mediar. O valor diz à equipe de desenvolvimento quais desafios reformular e ao professor que parte do jogo exige decisão do aluno."
+    validade: "Para Vigotski a aprendizagem nasce da atividade do sujeito sobre um problema, e o conhecimento é construído quando o jogador precisa operar com os conceitos, não quando os reproduz. Em um desafio de repetição mecânica o jogador executa a mesma ação sem escolher entre alternativas, de modo que a atividade não exige operar com o conteúdo. O indicador operacionaliza «direcionado a resolução de problemas» como o desafio que é situação-problema: tem estado inicial, objetivo, mais de uma ação possível e exige decisão. Ele mede a estrutura do desafio; não mede se o problema é difícil, se trata do conteúdo a ser aprendido (D31) nem se o jogador o resolve."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios (o que é missão e o que é só trecho de missão); em decidir se as ações disponíveis são mais de uma ação possível ou variações da mesma ação; e em separar a decisão que transforma o estado inicial da escolha entre alternativas prontas, nos desafios de pergunta e resposta. As definições de missão, minijogo e situação-problema tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: o jogo sem divisão em missões conta como uma única missão, de modo que sempre há ao menos um desafio. Alcança todas as missões e minijogos, e não o que o jogador faz fora deles (menus, hub)."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada desafio convertido em situação-problema sobe o valor em 1 ÷ número de desafios. Em um jogo com 5 desafios, cada conversão vale 20 pontos percentuais; no jogo com uma só missão, o valor só pode ser 0% ou 100%."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que os desafios tenham mudado, quando o jogo é dividido em mais ou em menos missões: fundir em uma só duas fases que não são situação-problema sobe o valor. Por isso a comparação entre versões deve olhar o numerador e o denominador, e não só o percentual."
+    transparencia_metodologica: "A fórmula está neste arquivo, e as definições de missão, minijogo, desafio e situação-problema, em catalog/definicoes.yaml. Escolhas declaradas: todo desafio pesa igual, seja uma fase longa ou um minijogo curto; o desafio conta por inteiro ou não conta, sem meio-termo; a escolha entre alternativas prontas, sem estado inicial a transformar, não conta como situação-problema."
+    comunicabilidade: "Lê-se como «de cada 100 desafios do jogo, tantos exigem que o jogador decida como resolver um problema». O relatório lista os desafios que contam e os que não contam, com a prova de cada um."
+    factibilidade: "O código não é fonte deste indicador: a estrutura do problema não se lê nele com segurança. Com o GDD, o custo é baixo quando o documento descreve cada missão e minijogo. Com o vídeo, o custo cresce com o número de desafios, e é preciso que a gravação mostre cada um do início à conclusão."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

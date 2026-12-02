@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ARQUIVO GERADO por scripts/vygolint_report.py a partir de avaliacao.yaml. Não edite à mão. -->
+<title>Relatório vygolint</title>
+<style>
+/* One reading column (max 900px) with a sticky section index. No external resource: the page opens from disk. */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#10232e; --fg2:#4d6270; --fg3:#7d8f9a; --line:#d7e0e5;
+  --ink:#0d3b57; --accent:#0d6a8c; --accent-soft:#dcedf3; --coral:#c9472f;
+  --good:#0ca30c; --warn:#fab219; --crit:#d03b3b; --na:#8a9aa4; --ctx:#c3ced5;
+  --good-ink:#0a6b0a; --warn-ink:#7a5300; --crit-ink:#9c2626;
+  --good-soft:#e6f5e6; --warn-soft:#fdf2d6; --crit-soft:#f9e3e3; --na-soft:#eef1f3;
+  --display:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  --mono:Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e171d; --surface:#15222a; --fg:#e8eef1; --fg2:#b4c2ca; --fg3:#87969f; --line:#2a3a44;
+  --ink:#cfe6f2; --accent:#5fb6d6; --accent-soft:#163542; --coral:#ef7b63;
+  --na:#7b8b95; --ctx:#4a5a64; --good-ink:#8fe08f; --warn-ink:#f3cf6e; --crit-ink:#f1a3a3;
+  --good-soft:#15301a; --warn-soft:#3a2f12; --crit-soft:#3b1a1a; --na-soft:#1e2a31; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171d; --surface:#15222a; --fg:#e8eef1; --fg2:#b4c2ca; --fg3:#87969f; --line:#2a3a44;
+  --ink:#cfe6f2; --accent:#5fb6d6; --accent-soft:#163542; --coral:#ef7b63;
+  --na:#7b8b95; --ctx:#4a5a64; --good-ink:#8fe08f; --warn-ink:#f3cf6e; --crit-ink:#f1a3a3;
+  --good-soft:#15301a; --warn-soft:#3a2f12; --crit-soft:#3b1a1a; --na-soft:#1e2a31; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:56px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:700}
+h2{font-size:22px;font-weight:700;margin-top:44px;margin-bottom:12px}
+h3{font-size:17px;font-weight:700;margin-top:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.9em}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);font-weight:700}
+header{padding-block:28px 8px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--fg2);font-size:14px;margin-top:10px}
+.foot{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);color:var(--fg3);font-size:12px}
+.foot a{color:inherit}
+.clause{border-left:3px solid var(--coral);padding:8px 14px;margin:18px 0;color:var(--fg2);font-style:italic;max-width:72ch}
+nav.index{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding-block:8px;margin-bottom:8px}
+nav.index a{white-space:nowrap;text-decoration:none;color:var(--fg2);padding:6px 11px;border-radius:999px;font-weight:700;font-size:14px}
+nav.index a:hover{background:var(--accent-soft)}
+nav.index a:focus-visible,summary:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.l-faz{color:var(--good-ink);background:var(--good-soft)}
+.l-faz_no_que_vimos{color:var(--warn-ink);background:var(--warn-soft)}
+.l-nao_faz,.l-denominador_zero{color:var(--crit-ink);background:var(--crit-soft)}
+.l-quase_nao_vimos,.l-sem_evidencia{color:var(--fg2);background:var(--na-soft)}
+.l-fora_do_contexto{color:var(--fg3);background:var(--na-soft);border:1px dashed var(--ctx)}
+.radar{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;margin:12px 0}
+.radar svg{display:block;width:100%;height:auto;max-height:560px}
+.radar .rg{fill:none;stroke:var(--line);stroke-width:1}
+.radar .rg.cut{stroke:var(--fg3);stroke-dasharray:2 4}
+.radar .ax{stroke:var(--line);stroke-width:1}
+.radar .tick{fill:var(--fg3);font-size:10px;font-family:var(--body)}
+.radar .s-ind{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+.radar .s-cob{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:7 5;stroke-linejoin:round}
+.radar .m-ind{fill:var(--accent)}
+.radar .m-cob{fill:var(--surface);stroke:var(--coral);stroke-width:2}
+.radar .lb{fill:var(--fg);font-size:12.5px;font-weight:700;font-family:var(--body)}
+.radar .lb2{fill:var(--fg2);font-size:11.5px;font-weight:400}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--fg2);margin:6px 0 14px;align-items:center}
+.legend svg{width:34px;height:12px;vertical-align:-1px;margin-right:6px}
+.legend .k-ind{stroke:var(--accent);stroke-width:2.2} .legend .k-ind-m{fill:var(--accent)}
+.legend .k-cob{stroke:var(--coral);stroke-width:2;stroke-dasharray:5 3} .legend .k-cob-m{fill:var(--surface);stroke:var(--coral);stroke-width:1.6}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3)}
+td.num{font-variant-numeric:tabular-nums}
+table.inds{table-layout:fixed;min-width:640px}
+table.inds col.c-ind{width:44%} table.inds col.c-val{width:15%} table.inds col.c-cob{width:19%} table.inds col.c-lei{width:22%}
+td .big{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+td .sub,.sub{color:var(--fg2);font-size:13px}
+tr.part td{border-bottom-style:dashed;background:transparent}
+tr.part td:first-child{padding-left:26px}
+.meter{height:6px;border-radius:3px;background:var(--na-soft);margin-top:4px;min-width:72px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--accent)}
+.meter.cob span{background:repeating-linear-gradient(135deg,var(--coral) 0 4px,transparent 4px 7px)}
+.id{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:6px;padding:12px 14px;margin:10px 0}
+.card.b-faz{border-left-color:var(--good)} .card.b-faz_no_que_vimos{border-left-color:var(--warn)} .card.b-nao_faz,.card.b-denominador_zero{border-left-color:var(--crit)}
+.card.b-quase_nao_vimos,.card.b-sem_evidencia{border-left-color:var(--na)} .card.b-fora_do_contexto{border-left-color:var(--ctx)}
+.card .head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.card .name{font-weight:700}
+.card .nums{color:var(--fg2);font-size:14px;margin:0 0 6px}
+.card .nums b{color:var(--fg);font-variant-numeric:tabular-nums}
+.card ul{margin:4px 0 8px;padding-left:18px;font-size:14.5px}
+.card li{margin:3px 0}
+.k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin-top:10px}
+.obs{color:var(--fg2);font-size:14px}
+.rec{display:grid;gap:6px;margin-top:6px;font-size:14.5px}
+.rec div{padding-left:10px;border-left:2px solid var(--accent-soft)}
+.rec b{color:var(--accent)}
+details{margin:6px 0}
+details.proof{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+summary .sub{font-weight:400}
+.node{border-left:2px solid var(--line);padding-left:10px;margin:8px 0}
+.node .nm{font-weight:700;font-size:14.5px}
+.node ul{margin:2px 0 6px;padding-left:18px;font-size:14px}
+.plain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;margin:10px 0;max-width:76ch}
+.plain p:last-child{margin-bottom:0}
+.srcs{font-size:14px;color:var(--fg2)}
+.empty{color:var(--fg3);font-size:14px}
+@media print{nav.index{display:none} details.proof{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Relatório vygolint · aderência</div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="clause" id="clausula"></div>
+</header>
+
+<nav class="index" aria-label="Seções do relatório">
+  <a href="#perfil">Perfil</a>
+  <a href="#indicadores">Indicadores</a>
+  <a href="#mudar">O que mudar</a>
+  <a href="#avaliar">Para avaliar</a>
+  <a href="#conflitos">Fontes em conflito</a>
+  <a href="#avisos">Avisos</a>
+  <a href="#provas">Provas</a>
+</nav>
+
+<section id="perfil">
+  <h2>Perfil</h2>
+  <p>O resultado do jogo é o perfil: o índice de cada uma das 12 categorias, com a cobertura ao lado. O índice é a média dos valores dos indicadores da categoria; a cobertura diz quanto do que se conta as fontes mostraram. Não há índice geral do jogo.</p>
+  <div class="radar" id="radar"></div>
+  <div class="legend">
+    <span><svg viewBox="0 0 34 12" aria-hidden="true"><line class="k-ind" x1="1" y1="6" x2="33" y2="6"/><circle class="k-ind-m" cx="17" cy="6" r="3.5"/></svg>índice da categoria (linha contínua, ponto redondo)</span>
+    <span><svg viewBox="0 0 34 12" aria-hidden="true"><line class="k-cob" x1="1" y1="6" x2="33" y2="6"/><rect class="k-cob-m" x="13.5" y="2.5" width="7" height="7"/></svg>cobertura da categoria (linha tracejada, ponto quadrado)</span>
+    <span id="legenda-sem-total" hidden>† a categoria tem indicador com itens vistos e total desconhecido: a cobertura dele conta 0, o que não quer dizer que nada foi visto (ver a tabela)</span>
+  </div>
+  <div class="tablewrap"><table id="perfil-table"></table></div>
+  <h3>Como ler</h3>
+  <p>O valor e a cobertura são lidos juntos. O corte entre alto e baixo é 50% para os dois, e 50% conta como alto; é uma convenção provisória do vygolint.</p>
+  <div class="tablewrap"><table id="leituras"></table></div>
+  <h3>Fontes</h3>
+  <p class="srcs" id="srcs"></p>
+</section>
+
+<section id="indicadores">
+  <h2>Indicadores por categoria</h2>
+  <p>Cada indicador traz o valor em percentual, a contagem de que ele saiu, a cobertura e a leitura. O indicador sem nenhum item observado vale 0% e leva o rótulo "sem evidência": o 0% não diz que o jogo não faz.</p>
+  <div id="por-categoria"></div>
+</section>
+
+<section id="mudar">
+  <h2>O que mudar</h2>
+  <p>Indicadores com valor abaixo de 100% e alguma evidência, começando pelos de valor baixo e cobertura alta. A recomendação é a do catálogo, nas vias que cabem às fontes desta avaliação, com os itens que não atendem.</p>
+  <div id="mudar-list"></div>
+</section>
+
+<section id="avaliar">
+  <h2>Para avaliar</h2>
+  <p>Indicadores com cobertura abaixo de 100%: o que falta para avaliá-los. O que cada fonte precisa mostrar é o procedimento do catálogo.</p>
+  <div id="avaliar-list"></div>
+</section>
+
+<section id="conflitos">
+  <h2>Fontes em conflito</h2>
+  <p>Itens em que duas fontes deram resultados diferentes. O código decide contra vídeo e documentação; entre vídeo e documentação, sem código, vale o resultado que o avaliador adotou, com a justificativa.</p>
+  <div id="conflitos-list"></div>
+</section>
+
+<section id="avisos">
+  <h2>Avisos de consistência e indicadores fora do contexto</h2>
+  <h3>Avisos de consistência</h3>
+  <div id="avisos-list"></div>
+  <h3>Fora do contexto</h3>
+  <div id="fora-list"></div>
+</section>
+
+<section id="provas">
+  <h2>Provas por indicador</h2>
+  <p>O que o avaliador registrou em <code>avaliacao.yaml</code>: os itens examinados, o resultado em cada fonte e o lugar de cada prova.</p>
+  <div id="provas-list"></div>
+</section>
+
+<footer class="foot">Gerado pelo <a href="https://github.com/rodrigodobbin/vygolint">vygolint</a>, de Rodrigo Dobbin Fellows. Indicadores, definições e recomendações são do vygolint; o texto das diretrizes é de Carvalho (2020).</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+const FN = {codigo:"código",documentacao:"documentação",video:"vídeo"};
+const FNE = {codigo:"código-fonte",documentacao:"GDD ou documento equivalente",video:"vídeo de gameplay"};
+const VN = {documentacao:"Documentação",design:"Design",codigo:"Código"};
+const EST = {sem_evidencia:"sem evidência",denominador_zero:"denominador zero",fora_do_contexto:"fora do contexto"};
+const DEC = {codigo:"o código",justificativa:"justificativa do avaliador",desempate_de_duracao:"desempate de duração de D10 (código, depois documentação, depois vídeo)"};
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const I = {}; DATA.indicadores.forEach(i=>I[i.id]=i);
+const L = DATA.leituras;
+const plural = (n,um,varios) => n===1?um:varios;
+const empty = t => `<p class="empty">${t}</p>`;
+
+// What to show as the reading of an indicator, a part or a category: a state label wins over the quadrant.
+const chave = x => EST[x.estado] ? x.estado : (x.leitura||"");
+function pill(x){
+  const k = chave(x);
+  if (!k) return "";
+  const rot = EST[k] || (L[k]?L[k].rotulo:k);
+  return `<span class="pill l-${k}">${esc(rot)}</span>`;
+}
+const meter = (v,cls) => v==null ? "" : `<div class="meter ${cls||""}"><span style="width:${Math.max(0,Math.min(1,v))*100}%"></span></div>`;
+
+// header
+document.title = `${DATA.jogo} · relatório vygolint`;
+$("title").textContent = DATA.jogo;
+$("clausula").textContent = DATA.clausula;
+$("meta").innerHTML = [
+  `Data ${esc(DATA.data)}`, `Avaliador ${esc(DATA.avaliador)}`,
+  `Fontes: ${DATA.fontes.map(f=>FN[f]||f).join(", ")}`, `Aplicado em sala de aula: ${DATA.sala_de_aula?"sim":"não"}`
+].map(s=>`<span>${s}</span>`).join("");
+
+// 2. perfil: radar with the two series, then the table with the same numbers
+function radar(){
+  const cats = DATA.categorias, n = cats.length;
+  const W = 700, H = 520, cx = W/2, cy = H/2 + 2, R = 168;
+  const ang = i => -Math.PI/2 + i*2*Math.PI/n;
+  const pt = (i,v) => [cx + R*v*Math.cos(ang(i)), cy + R*v*Math.sin(ang(i))];
+  const f = x => x.toFixed(1);
+  const poly = vs => vs.map((v,i)=>pt(i,v).map(f).join(",")).join(" ");
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="radar-t radar-d"><title id="radar-t">Perfil do jogo</title><desc id="radar-d">Gráfico radar com o índice e a cobertura das ${n} categorias. Os mesmos números estão na tabela abaixo.</desc>`;
+  [0.25,0.5,0.75,1].forEach(v=>{
+    s += `<polygon class="rg${v===0.5?" cut":""}" points="${poly(cats.map(()=>v))}"/>`;
+    s += `<text class="tick" x="${f(cx+4)}" y="${f(cy - R*v - 3)}">${v*100}%</text>`;
+  });
+  cats.forEach((c,i)=>{const [x,y]=pt(i,1); s += `<line class="ax" x1="${f(cx)}" y1="${f(cy)}" x2="${f(x)}" y2="${f(y)}"/>`;});
+  s += `<polygon class="s-ind" points="${poly(cats.map(c=>c.indice??0))}"/>`;
+  s += `<polygon class="s-cob" points="${poly(cats.map(c=>c.cobertura??0))}"/>`;
+  cats.forEach((c,i)=>{
+    if (c.indice!=null){const [x,y]=pt(i,c.indice); s += `<circle class="m-ind" cx="${f(x)}" cy="${f(y)}" r="4"/>`;}
+    if (c.cobertura!=null){const [x,y]=pt(i,c.cobertura); s += `<rect class="m-cob" x="${f(x-3.5)}" y="${f(y-3.5)}" width="7" height="7"/>`;}
+    const co = Math.cos(ang(i)), si = Math.sin(ang(i));
+    const [lx,ly] = [cx + (R+16)*co, cy + (R+16)*si];
+    const anchor = co>0.25 ? "start" : co<-0.25 ? "end" : "middle";
+    const dy = si<-0.5 ? -16 : si>0.5 ? 12 : 0;
+    const semTotal = (c.vistos_sem_total||[]).length;
+    const nums = c.indice==null ? "—" : `${c.indice_pct} · cobertura ${c.cobertura_pct}${semTotal?" †":""}`;
+    s += `<text class="lb" text-anchor="${anchor}" x="${f(lx)}" y="${f(ly+dy)}">${esc(c.nome)}<tspan class="lb2" x="${f(lx)}" dy="14">${esc(nums)}</tspan></text>`;
+  });
+  return s + `</svg>`;
+}
+$("radar").innerHTML = radar();
+if (DATA.categorias.some(c=>(c.vistos_sem_total||[]).length)) $("legenda-sem-total").hidden = false;
+$("perfil-table").innerHTML = `<tr><th>Categoria</th><th>Índice</th><th>Cobertura</th><th>Indicadores</th><th>Itens vistos, total desconhecido</th><th>Leitura</th></tr>` + DATA.categorias.map(c=>{
+  const semTotal = (c.vistos_sem_total||[]).map(esc).join(", ") || "—";
+  const fora = c.indicadores.length - c.calculados;
+  const qtd = `${c.calculados}${fora?` (${fora} fora do contexto)`:""}`;
+  if (c.indice==null) return `<tr><td>${esc(c.nome)}</td><td class="num">—</td><td class="num">—</td><td class="num">${qtd}</td><td>—</td><td></td></tr>`;
+  return `<tr><td><a href="#cat-${c.chave}">${esc(c.nome)}</a></td><td class="num"><span class="big">${c.indice_pct}</span>${meter(c.indice)}</td><td class="num">${c.cobertura_pct}${meter(c.cobertura,"cob")}</td><td class="num">${qtd}</td><td>${semTotal}</td><td>${pill(c)}</td></tr>`;
+}).join("");
+$("leituras").innerHTML = `<tr><th>Leitura</th><th>Quando</th></tr>` + Object.keys(L).map(k=>`<tr><td><span class="pill l-${k}">${esc(L[k].rotulo)}</span></td><td>${esc(L[k].texto)}</td></tr>`).join("")
+  + `<tr><td><span class="pill l-sem_evidencia">sem evidência</span></td><td>nenhum item observado: o valor 0% é regra, e não medida</td></tr>`
+  + `<tr><td><span class="pill l-denominador_zero">denominador zero</span></td><td>as fontes mostram que o jogo não tem nenhuma unidade do que o indicador conta; o valor é 0%, com o motivo, e a cobertura é 100%, porque o denominador inteiro foi visto</td></tr>`
+  + `<tr><td><span class="pill l-fora_do_contexto">fora do contexto</span></td><td>a aplicabilidade do indicador não é satisfeita no contexto declarado; ele não é calculado e não entra no índice</td></tr>`;
+const art = Object.entries(DATA.artefatos).map(([k,v])=>`${FN[k]||k}: <code>${esc(v.join(", "))}</code>`).join("; ");
+const ext = Object.entries(DATA.fontes_externas||{}).map(([k,v])=>`${FN[k]||k}: ${esc(v.join("; "))}`).join("; ");
+const semFonte = ["codigo","documentacao","video"].filter(k=>!DATA.fontes.includes(k));
+$("srcs").innerHTML = `Fontes usadas: ${art||"nenhuma declarada"} (uma pasta põe no escopo todos os arquivos dentro dela). ${ext?`Fontes externas, fora desta máquina: ${ext}. `:""}${semFonte.length?`Sem ${semFonte.map(k=>FN[k]).join(" nem ")}. `:""}A falta de evidência reduz a cobertura, e não o valor; por isso nenhum valor é lido sem a cobertura.`;
+
+// 3. indicadores por categoria
+function linha(x, rotulo, cls){
+  if (x.estado==="fora_do_contexto") return `<tr class="${cls||""}"><td>${rotulo}</td><td class="num">—</td><td class="num">—</td><td>${pill(x)}<div class="sub">${esc(x.razao||"")}</div></td></tr>`;
+  const motivo = x.estado==="denominador_zero" && x.motivo ? `<div class="sub">${esc(x.motivo)}</div>` : "";
+  return `<tr class="${cls||""}"><td>${rotulo}</td><td class="num"><span class="big">${x.valor_pct}</span><div class="sub">${esc(x.contagem)}</div>${meter(x.valor)}</td><td class="num">${esc(x.cobertura_texto)}${meter(x.cobertura,"cob")}</td><td>${pill(x)}${motivo}</td></tr>`;
+}
+$("por-categoria").innerHTML = DATA.categorias.map(c=>{
+  const cab = c.indice==null ? "sem indicador calculado" : `índice ${c.indice_pct} · cobertura ${c.cobertura_pct}`;
+  const linhas = c.indicadores.map(id=>{
+    const i = I[id];
+    let h = linha(i, `<span class="id">${i.id}</span> <b>${esc(i.nome)}</b><div class="sub">${esc(i.enunciado)}</div>`);
+    (i.partes||[]).forEach(p=>{ h += linha(p, `<span class="sub">parte:</span> ${esc(p.nome)}`, "part"); });
+    return h;
+  }).join("");
+  return `<h3 id="cat-${c.chave}">${esc(c.nome)} <span class="sub">${cab}</span></h3><p class="sub">${esc(c.descricao||"")}</p><div class="tablewrap"><table class="inds"><colgroup><col class="c-ind"><col class="c-val"><col class="c-cob"><col class="c-lei"></colgroup><tr><th>Indicador</th><th>Valor</th><th>Cobertura</th><th>Leitura</th></tr>${linhas}</table></div>`;
+}).join("");
+
+// shared card head
+const partes = i => (i.partes||[]).length ? `<ul>${i.partes.map(p=>`<li><span class="sub">parte:</span> ${esc(p.nome)}: valor <b>${p.valor_pct}</b> (${esc(p.contagem)}), cobertura ${esc(p.cobertura_texto)}${EST[p.estado]?` · ${EST[p.estado]}`:""}</li>`).join("")}</ul>` : "";
+const nums = i => `<p class="nums">Valor <b>${i.valor_pct}</b> (${esc(i.contagem)}) · cobertura <b>${esc(i.cobertura_texto)}</b></p>${partes(i)}`;
+const head = i => `<div class="head"><span class="id">${i.id}</span><span class="name">${esc(i.nome)}</span>${pill(i)}</div>`;
+const lista = xs => `<ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+
+// 4. o que mudar
+$("mudar-list").innerHTML = DATA.o_que_mudar.length ? DATA.o_que_mudar.map(m=>{
+  const i = I[m.id];
+  let h = `<div class="card b-${chave(i)}">${head(i)}${nums(i)}`;
+  if (m.nao_atendem.length) h += `<div class="k">Itens que não atendem</div>${lista(m.nao_atendem)}`;
+  if (m.denominador_zero) h += `<div class="k">Denominador zero</div><p class="obs">${esc(m.denominador_zero)}</p>`;
+  if (m.vias.length) h += `<div class="k">Recomendação do catálogo</div><div class="rec">${m.vias.map(v=>`<div><b>${VN[v.via]||v.via}.</b> ${esc(v.texto)}</div>`).join("")}</div>`;
+  return h + `</div>`;
+}).join("") : empty("Nenhum indicador com evidência ficou abaixo de 100%.");
+
+// 5. para avaliar
+function caso(b){
+  const parte = b.parte ? `<b>${esc(b.parte)}.</b> ` : "";
+  const resto = b.nao_listados ? ` ${b.nao_vistos.length?"Além deles, ":""}${b.nao_listados} ${plural(b.nao_listados,"item existente não foi listado","itens existentes não foram listados")}.` : "";
+  const vistos = b.nao_vistos.length ? `<div class="k">Itens não vistos</div>${lista(b.nao_vistos)}` : "";
+  if (b.caso==="total_desconhecido" && b.contado==="tempo") return `<p>${parte}Tempo total do jogo desconhecido: nenhuma fonte usada mostra a duração do jogo inteiro. Cobertura ${esc(b.cobertura_texto)}.</p>${vistos}`;
+  if (b.caso==="total_desconhecido") return `<p>${parte}Total desconhecido: cobertura ${esc(b.cobertura_texto)}. Entregar código ou documentação para contar as unidades.</p>${vistos}`;
+  if (b.caso==="cobertura_zero") return `<p>${parte}Cobertura 0: nenhum item observado.${resto}</p>${vistos}`;
+  return `<p>${parte}Cobertura parcial: ${esc(b.cobertura_texto)}.${resto}</p>${vistos}`;
+}
+$("avaliar-list").innerHTML = DATA.para_avaliar.length ? DATA.para_avaliar.map(p=>{
+  const i = I[p.id];
+  let h = `<div class="card b-${chave(i)}">${head(i)}${nums(i)}${p.blocos.map(caso).join("")}`;
+  if (i.observacao) h += `<div class="k">Observação do avaliador</div><p class="obs">${esc(i.observacao)}</p>`;
+  h += `<div class="k">${plural(p.fontes_que_faltam.length,"Fonte que falta","Fontes que faltam")}</div>`;
+  h += p.fontes_que_faltam.length
+    ? `<div class="rec">${p.fontes_que_faltam.map(f=>`<div><b>Entregar ${esc(FNE[f.fonte]||f.fonte)}.</b> ${esc(f.procedimento)}</div>`).join("")}</div>`
+    : `<p class="obs">As fontes que o indicador aceita já foram usadas e não mostraram o que falta.</p>`;
+  return h + `</div>`;
+}).join("") : empty("Todos os indicadores calculados têm cobertura de 100%.");
+
+// 6. fontes em conflito
+$("conflitos-list").innerHTML = DATA.conflitos.length
+  ? `<div class="tablewrap"><table><tr><th>Indicador</th><th>Item</th><th>Resultado por fonte</th><th>Adotado</th><th>Decidido por</th><th>Justificativa</th></tr>` + DATA.conflitos.map(c=>{
+      const i = I[c.indicador];
+      return `<tr><td><span class="id">${esc(c.indicador)}</span> ${esc(i?i.nome:"")}</td><td>${c.parte?`<span class="sub">${esc(c.parte)}:</span> `:""}${esc(c.item)}</td><td>${c.fontes.map(f=>`${FN[f.fonte]||f.fonte}: ${esc(f.resultado)}`).join("<br>")}</td><td><b>${esc(c.adotado)}</b></td><td>${esc(DEC[c.decidido_por]||c.decidido_por)}</td><td>${esc(c.justificativa||"")}</td></tr>`;
+    }).join("") + `</table></div>`
+  : empty("Nenhum item teve resultados diferentes entre as fontes.");
+
+// 7. avisos de consistência e fora do contexto
+$("avisos-list").innerHTML = DATA.avisos.length
+  ? `<p class="sub">O aviso não muda valor: pede que a contagem seja conferida.</p><ul>` + DATA.avisos.map(a=>`<li><span class="id">${esc(a.id)}</span> ${esc(I[a.id]?I[a.id].nome:"")} tem valor ${a.valor_pct}, maior que 0, e ${a.grupo.map(g=>`<span class="id">${esc(g)}</span>`).join(" e ")} ${plural(a.grupo.length,"vale","valem")} 0%.</li>`).join("") + `</ul>`
+  : empty("Nenhum aviso de consistência.");
+$("fora-list").innerHTML = DATA.fora_do_contexto.length
+  ? DATA.fora_do_contexto.map(x=>{const i=I[x.id]; return `<div class="card b-fora_do_contexto">${head(i)}<p class="obs">Aplicabilidade: ${esc(x.aplicabilidade||"")}</p><div class="k">Razão</div><p class="obs">${esc(x.razao||"")}</p><p class="obs">O indicador não foi calculado e não entra no índice da categoria.</p></div>`;}).join("")
+  : empty("Nenhum indicador ficou fora do contexto.");
+
+// 8. provas por indicador
+const origem = x => x.fonte ? ` (${FN[x.fonte]||x.fonte}) — ${esc(x.prova)}` : "";
+function no(x){
+  let h = `<div class="node"><div class="nm">${esc(x.rotulo)}${x.texto?` <span class="sub">${esc(x.texto)}</span>`:""}</div>`;
+  if (x.total) h += `<div class="sub">Itens existentes: ${esc(x.total.texto)}${origem(x.total)}</div>`;
+  if (!x.fontes.length && !x.filhos.length) h += `<div class="sub">não observado por nenhuma fonte</div>`;
+  if (x.observacao) h += `<p class="obs">Observação do avaliador: ${esc(x.observacao)}</p>`;
+  x.fontes.forEach(f=>{
+    h += `<div class="k">${FN[f.fonte]||f.fonte}: ${esc(f.resultado)}</div>${lista(f.provas)}`;
+    if (f.observacao) h += `<p class="obs">${esc(f.observacao)}</p>`;
+  });
+  if (x.justificativa_conflito) h += `<div class="k">Conflito entre vídeo e documentação</div><p class="obs">Resultado adotado: <b>${esc(x.resultado_adotado||"")}</b>. ${esc(x.justificativa_conflito)}</p>`;
+  return h + x.filhos.map(no).join("") + `</div>`;
+}
+function bloco(b){
+  let h = b.parte ? `<h3>${esc(b.parte)}</h3>` : "";
+  b.bases.forEach(x=>{ h += `<p class="obs">${esc(x.rotulo)}: <b>${esc(x.texto)}</b>${origem(x)}</p>`; });
+  if (b.total) h += `<p class="obs">${esc(b.rotulo_total)}: <b>${esc(b.total.texto)}</b>${origem(b.total)}</p>`;
+  return h + (b.itens.length ? b.itens.map(no).join("") : `<p class="empty">Nenhum item listado.</p>`);
+}
+$("provas-list").innerHTML = DATA.indicadores.map(i=>{
+  const res = i.estado==="fora_do_contexto" ? "fora do contexto" : `${i.valor_pct} · cobertura ${i.cobertura_pct}`;
+  let h = `<details class="proof"><summary><span class="id">${i.id}</span> ${esc(i.nome)} <span class="sub">${esc(res)}${EST[i.estado]&&i.estado!=="fora_do_contexto"?` · ${EST[i.estado]}`:""}</span></summary>`;
+  h += `<p class="obs">Diretriz: ${esc(i.diretriz_texto)}</p><p class="obs">Cálculo: ${esc(i.calculo)}</p>`;
+  if (i.razao) h += `<div class="k">Razão</div><p class="obs">${esc(i.razao)}</p>`;
+  if (i.observacao) h += `<div class="k">Observação do avaliador</div><p class="obs">${esc(i.observacao)}</p>`;
+  return h + i.provas.map(bloco).join("") + `</details>`;
+}).join("");
+</script>
+</body>
+</html>

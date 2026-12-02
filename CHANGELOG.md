@@ -2,6 +2,36 @@
 
 Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/). A versão vale para o catálogo, os scripts, as skills e os manifestos de todos os harnesses (`tests/test_manifests.py` falha se divergirem).
 
+## [0.5.0] — 2026-12-02
+
+Modelo de indicadores, índices e cobertura no lugar do modelo de graus e níveis. **Incompatível com a 0.4.0**: o catálogo, o formato de `avaliacao.yaml` e de `resultado.yaml`, os relatórios e as skills mudaram, e os arquivos da 0.4.0 não são lidos.
+
+### Alterado
+
+- **Catálogo.** Cada diretriz tem um indicador (40 no total, ids `D01` a `D40`), no lugar dos 43 critérios com nível. O indicador declara a fórmula (razão sobre unidades, sobre componentes de uma lista fixa ou sobre tempo; média por unidade; média de partes), a unidade contada, a cobertura, o caso de denominador zero, as evidências por fonte (`procedimento` e `sinais`), as recomendações por via e uma ficha com as 12 propriedades do Quadro 1 de Jannuzzi (2005).
+- **Regras.** `docs/regras.md` substitui `docs/conformidade.md`: valor = itens observados que atendem ÷ itens observados; cobertura = itens observados ÷ itens existentes; índice da categoria = média dos indicadores; o resultado é um perfil de 12 índices, sem nota única. A falta de evidência reduz a cobertura, e não o valor.
+- **`avaliacao.yaml`.** O avaliador registra, por indicador, as unidades ou os componentes, se cada um atende e a prova, por fonte; não registra grau nem valor. Chave `indicadores` no lugar de `criterios`.
+- **Fontes em conflito.** Código decide contra vídeo e contra documentação; vídeo contra documentação, sem código, exige `justificativa_conflito` e `resultado_adotado` no item. Todo conflito é relatado.
+- **Relatórios.** `relatorio.md` e `relatorio.html` trazem o perfil (com radar dos 12 índices e da cobertura no HTML), os indicadores por categoria, "O que mudar", "Para avaliar", "Fontes em conflito", avisos de consistência e as provas. `resultado.yaml` guarda numerador, denominador, valor e cobertura de cada indicador e o índice de cada categoria.
+- **Scripts.** `vygolint_scaffold.py` gera uma entrada por indicador, com o modelo de preenchimento em comentário, e um `inventario.md` com uma tabela por unidade contada. `vygolint_diff.py` compara por diferença de valor, de índice e de cobertura.
+- **Glossário.** `catalog/definicoes.yaml` ganhou o vocabulário do método e os termos que servem de unidade (ponto de feedback, mensagem de feedback, resposta a erro, transição, ponto de seleção e outros), cada um com o que conta e o que não conta.
+- **Skills.** `vygolint-criterio` passa a `vygolint-indicador`. `vygolint-avaliar` conta unidades a partir do inventário; `vygolint-video` registra as unidades contáveis e os tempos de D10 (comprimento integral de cada trecho passivo e tempo gravado fora deles).
+- **Cláusula.** "O resultado de uma avaliação vygolint mede a aderência do jogo aos indicadores do vygolint, derivados das diretrizes de Carvalho (2020), e não classifica o jogo como sociointeracionista." "Conformidade" passa a "aderência", e "critério", a "indicador".
+- Descrição dos manifestos, `README.md`, `NOTICE` e `CITATION.cff` apresentam o vygolint pelos 40 indicadores.
+
+### Adicionado
+
+- `scripts/vygolint_sensibilidade.py`: recalcula o perfil com regras alternativas (indicador sem evidência fora da média, média geométrica, peso por indicador).
+- `docs/experimentos/2026-12-02-piloto-indicadores.md`: piloto do modelo na Corrida Antártica, só com vídeo.
+- O perfil lista, por categoria, os indicadores com itens vistos e total desconhecido; o indicador de denominador zero traz uma frase fixa antes da recomendação; cada item de `avaliacao.yaml` aceita `observacao` própria.
+- Decisões de contagem depois do piloto: ponto e mensagem de feedback, objeto interativo, total mostrado pela gravação inteira (`docs/regras.md`, 3.1) e sinais de D03, D05, D10, D17, D19, D28, D29, D30, D32 e D34.
+
+### Removido
+
+- Níveis A, AA e AAA, graus (atendido, parcial, não atendido, não avaliado), bloqueios e a regra que derivava o nível; com eles, a referência ao modelo de conformidade das WCAG.
+- `docs/conformidade.md` e os módulos e testes do modelo de graus e níveis.
+- Leitura de `avaliacao.yaml` e de `resultado.yaml` da 0.4.0: os scripts os recusam com mensagem própria.
+
 ## [0.4.0] — 2026-11-10
 
 Autoria, licenças e fontes declaradas; a cláusula passa a nomear os critérios do vygolint. Primeira versão com licença.
@@ -54,6 +84,7 @@ Sem tag; corresponde ao commit `98b78bb`.
 
 - Catálogo: 40 diretrizes de Carvalho (2020) em 43 critérios com nível A, AA ou AAA derivado de essencialidade e viabilidade; glossário `definicoes.yaml`; 12 categorias; validação cruzada e `docs/catalogo.md` e `docs/catalogo.tex` gerados por `scripts/build_catalog.py`.
 
+[0.5.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/rodrigodobbin/vygolint/compare/98b78bb...v0.2.0

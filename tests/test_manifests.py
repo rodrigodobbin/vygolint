@@ -50,7 +50,7 @@ class ManifestsTest(unittest.TestCase):
                 self.assertTrue((REPO / rel).exists(), rel)
         self.assertIn("Apache License", (REPO / "LICENSE").read_text(encoding="utf-8"))
         notice = (REPO / "NOTICE").read_text(encoding="utf-8")
-        for trecho in ("Rodrigo Dobbin Fellows", "CARVALHO, Diego Marques", "WCAG", "Jesse Vincent"):
+        for trecho in ("Rodrigo Dobbin Fellows", "CARVALHO, Diego Marques", "Jesse Vincent"):
             self.assertIn(trecho, notice)
         import yaml
         cff = yaml.safe_load((REPO / "CITATION.cff").read_text(encoding="utf-8"))
@@ -63,7 +63,9 @@ class ManifestsTest(unittest.TestCase):
                 self.assertEqual(m["author"]["name"], "Rodrigo Dobbin Fellows")
                 self.assertEqual(m["license"], "Apache-2.0 AND CC-BY-4.0")
                 self.assertNotIn("wcag", m["keywords"])
-                self.assertTrue(m["description"].startswith("Conformance evaluation of educational games against 43"))
+                self.assertTrue(m["description"].startswith("Adherence evaluation of educational games with 40"))
+                for sai in ("43", "levels", "criteria", "onformance"):
+                    self.assertNotIn(sai, m["description"] + " ".join(m["keywords"]))
 
     def test_names(self):
         for rel in MANIFESTOS:

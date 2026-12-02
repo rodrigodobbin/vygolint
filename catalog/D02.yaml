@@ -4,36 +4,51 @@ diretriz: "Avaliar os conteúdos ensinados no jogo de forma a transcender o cont
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D02.1
-    nivel: A
-    enunciado: "Cada conceito listado como objetivo de aprendizagem no GDD ou documento equivalente é cobrado ao menos uma vez em uma missão ou cenário com estrutura de problema diferente daquela em que foi introduzido"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Em Vigotski, conceitos científicos se consolidam quando o sujeito os generaliza e os usa de modo consciente em situações novas, e não quando os repete no contexto de origem. Avaliar apenas na situação de introdução mede memorização do contexto, não domínio do conceito. Exige planejar variações de situação para cada conteúdo, o que aumenta o esforço de conteúdo e de design; viabilidade média."
-    evidencia:
-      codigo: null
-      documentacao:
-        procedimento: "Extrair do GDD ou documento equivalente a lista de objetivos de aprendizagem e mapear, para cada conceito, a missão ou cenário de introdução e as missões ou cenários em que ele é cobrado. Se o documento não lista objetivos de aprendizagem, registrar a ausência e classificar o critério como nao_atendido. Considerar estrutura de problema diferente quando mudam o objetivo da missão ou o conjunto de objetos ou dados que o jogador manipula; mudar apenas o mapa ou a aparência do cenário não conta"
-        indicadores:
-          - "tabela ou lista associando cada conceito do GDD ou documento equivalente, a missão ou cenário de introdução e a missão ou cenário de avaliação"
-          - "para cada conceito, a missão de avaliação tem objetivo ou conjunto de objetos ou dados manipulados diferente do da missão de introdução"
-      video:
-        procedimento: "Para cada conceito listado no GDD ou documento equivalente, registrar a missão e o momento em que ele é introduzido e a missão em que o mesmo conceito é cobrado depois, comparando o objetivo e os objetos manipulados nas duas"
-        indicadores:
-          - "o conceito aparece em duas missões ou cenários diferentes"
-          - "o desafio da segunda missão só se resolve aplicando o conceito apresentado na primeira e tem objetivo ou objetos manipulados diferentes"
-    escala:
-      atendido: "Todos os conceitos listados como objetivo de aprendizagem no GDD ou documento equivalente são cobrados ao menos uma vez em missão ou cenário com estrutura de problema diferente da de introdução"
-      parcial: "Ao menos um conceito listado é cobrado em missão ou cenário com estrutura de problema diferente da de introdução, e ao menos outro conceito listado não é cobrado fora da situação em que foi apresentado (inclui o conceito que não é cobrado em nenhuma missão ou cenário)"
-      nao_atendido: "Nenhum conceito listado é cobrado fora da situação em que foi introduzido (inclui o conceito que não é cobrado em nenhuma missão ou cenário), ou o GDD ou documento equivalente não lista objetivos de aprendizagem"
-    recomendacao:
-      documentacao: "Listar no GDD ou documento equivalente os objetivos de aprendizagem. Registrar, para cada conceito listado, a missão ou cenário de introdução e a missão ou cenário de avaliação, com o objetivo e os objetos ou dados manipulados em cada uma"
-      design: "Incluir, para cada conceito listado como objetivo de aprendizagem que não é cobrado fora da situação de introdução, ao menos uma missão ou cenário em que ele seja cobrado com objetivo ou conjunto de objetos ou dados manipulados diferente do da introdução"
-      codigo: null
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente, objetivo_de_aprendizagem]
-      termos_comuns:
-        "cenário": "lugar ou situação do jogo em que o conceito é introduzido ou cobrado («missão ou cenário», «aparência do cenário»), e não o cenário jogável"
+indicador:
+  nome: "Transposição de conceitos"
+  enunciado: "Cada objetivo de aprendizagem é cobrado ao menos uma vez em uma missão ou cenário com estrutura de problema diferente daquela em que foi introduzido"
+  forma: unidades
+  calculo: razao
+  unidade: objetivo_de_aprendizagem
+  numerador: "objetivos de aprendizagem cobrados em missão ou cenário com estrutura de problema diferente da de introdução"
+  denominador: "objetivos de aprendizagem listados"
+  cobertura: "objetivos de aprendizagem observados ÷ objetivos de aprendizagem listados; o objetivo está observado quando alguma fonte mostra onde ele é introduzido e onde é cobrado, ou mostra que ele não é cobrado fora da introdução"
+  denominador_zero: "O GDD ou documento equivalente não lista objetivos de aprendizagem: não há objetivo a contar"
+  definicoes:
+    glossario: [objetivo_de_aprendizagem, documentacao_equivalente, missao]
+    locais:
+      "cobrado": "a missão ou cenário só se resolve aplicando o conceito, o fato ou o procedimento do objetivo"
+      "estrutura de problema diferente": "a missão ou cenário de cobrança tem objetivo, ou conjunto de objetos ou dados que o jogador manipula, diferente do da introdução; mudar apenas o mapa ou a aparência do cenário não conta"
+    termos_comuns:
+      "cenário": "lugar ou situação do jogo em que o objetivo é introduzido ou cobrado («missão ou cenário», «aparência do cenário»), e não o cenário jogável"
+  evidencia:
+    codigo: null
+    documentacao:
+      procedimento: "Extrair do GDD ou documento equivalente a lista de objetivos de aprendizagem. Para cada objetivo, localizar a missão ou cenário em que ele é introduzido e as missões ou cenários em que é cobrado, comparar o objetivo da missão e os objetos ou dados manipulados em cada um e marcar se alguma cobrança tem estrutura de problema diferente da de introdução. Quando o documento descreve todas as missões, o objetivo que ele não mostra cobrado fora da introdução, ou não mostra cobrado em parte alguma, conta como observado e não atende. A lista do documento é o total de objetivos"
+      sinais:
+        - "o documento associa o objetivo à missão ou cenário de introdução e à missão ou cenário de cobrança"
+        - "a cobrança tem objetivo de missão, ou conjunto de objetos ou dados manipulados, diferente do da introdução"
+        - "o objetivo cuja introdução ou cobrança o documento não localiza, sem descrever todas as missões, conta como existente e não observado"
+    video:
+      procedimento: "Para cada objetivo de aprendizagem listado no GDD ou documento equivalente, registrar a missão e o instante em que ele é introduzido e a missão e o instante em que é cobrado depois, e comparar o objetivo da missão e os objetos manipulados nas duas. O vídeo mostra o objetivo cobrado em outra estrutura; sozinho, não mostra que um objetivo não é cobrado em parte alguma do jogo, e o objetivo que ele não mostra cobrado conta como não observado"
+      sinais:
+        - "o objetivo aparece em duas missões ou cenários diferentes"
+        - "a segunda missão só se resolve aplicando o que foi apresentado na primeira, e tem objetivo ou objetos manipulados diferentes"
+  recomendacao:
+    documentacao: "Listar no GDD ou documento equivalente os objetivos de aprendizagem. Registrar, para cada objetivo listado, a missão ou cenário de introdução e a missão ou cenário de cobrança, com o objetivo da missão e os objetos ou dados manipulados em cada uma"
+    design: "Incluir, para cada objetivo de aprendizagem que não é cobrado fora da situação de introdução, ao menos uma missão ou cenário em que ele seja cobrado com objetivo de missão, ou conjunto de objetos ou dados manipulados, diferente do da introdução"
+    codigo: null
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D02 de Carvalho (2020), da categoria Interação. A transposição é o que distingue o conteúdo aprendido do conteúdo decorado no contexto em que apareceu. O valor diz à equipe de desenvolvimento para quais objetivos de aprendizagem falta uma segunda situação e ao professor quanto do conteúdo o jogo cobra fora do contexto de origem."
+    validade: "Em Vigotski, conceitos científicos se consolidam quando o sujeito os generaliza e os usa de modo consciente em situações novas, e não quando os repete no contexto de origem. Avaliar apenas na situação de introdução mede memorização do contexto, não domínio do conceito. O indicador operacionaliza a transposição como o objetivo cobrado ao menos uma vez em missão ou cenário com objetivo, ou com material manipulado, diferente do da introdução. Ele mede se a segunda situação existe; não mede quão distante ela é da primeira, quantas vezes o objetivo é cobrado nem se o jogador transpõe de fato. Depende inteiramente da lista de objetivos do GDD ou documento equivalente: o conteúdo que o jogo ensina e a lista não traz fica de fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: em ligar um trecho do jogo a um objetivo da lista; em separar o momento em que o objetivo é introduzido do momento em que é cobrado; e em decidir se a segunda situação muda o objetivo ou o material manipulado, ou só a aparência. As definições locais de «cobrado» e de «estrutura de problema diferente» tratam dos dois últimos. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança só o jogo cujo GDD ou documento equivalente lista objetivos de aprendizagem. Sem a lista, o denominador é zero e o valor é 0, com o motivo registrado. Alcança todos os objetivos da lista, e nenhum conteúdo fora dela."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada objetivo que ganha uma cobrança em estrutura diferente sobe o valor em 1 ÷ número de objetivos listados. Com 4 objetivos, cada um vale 25 pontos percentuais."
+    especificidade: "O valor não muda com gráficos ou narrativa. Muda, sem que o jogo tenha mudado, quando a lista do documento muda: tirar da lista um objetivo que não é transposto sobe o valor. Uma segunda situação que só troca os objetos manipulados já basta para o objetivo contar, de modo que o valor não distingue a transposição próxima da distante."
+    transparencia_metodologica: "A fórmula e as definições locais estão neste arquivo, e a de objetivo de aprendizagem, em catalog/definicoes.yaml. Escolhas declaradas: basta uma cobrança em estrutura diferente; a diferença é de objetivo da missão ou de material manipulado, e não de aparência; a lista do documento é o único universo de objetivos; o objetivo que não é cobrado em parte alguma conta como não atendendo."
+    comunicabilidade: "Lê-se como «de cada 100 objetivos de aprendizagem do jogo, tantos são cobrados em uma situação diferente daquela em que foram ensinados». O relatório lista, por objetivo, a missão de introdução e a de cobrança."
+    factibilidade: "O código não é fonte deste indicador. Com o GDD, o custo é baixo quando o documento já associa objetivos a missões; quando não associa, o avaliador monta a tabela a partir da descrição das missões. Com o vídeo, é preciso que a gravação mostre a introdução e a cobrança de cada objetivo, e ele não prova que um objetivo não é cobrado."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por objetivo de aprendizagem. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

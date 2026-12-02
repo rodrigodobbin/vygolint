@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Compare two resultado.yaml files written by vygolint_report.py and list which criteria changed grade."""
+"""Compare two resultado.yaml files written by vygolint_report.py.
+
+The comparison is the difference of value and of coverage of each indicator and of each category index.
+"""
 
 import argparse
 import sys
@@ -9,7 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from vygolint_catalog.diff import comparar, render_diff, resumo  # noqa: E402
+from vygolint_catalog.comparar import comparar, render_diff, resumo  # noqa: E402
 
 
 def _carregar(caminho):
@@ -20,9 +23,14 @@ def _carregar(caminho):
         return None, f"{p}: não foi possível ler o arquivo: {exc}"
     except yaml.YAMLError as exc:
         return None, f"{p}: YAML inválido: {exc}"
-    if not isinstance(doc, dict) or not isinstance(doc.get("criterios"), dict):
-        return None, f"{p}: não é um resultado.yaml (falta o mapa `criterios`)"
-    return doc, None
+    if isinstance(doc, dict) and isinstance(doc.get("indicadores"), dict):
+        return doc, None
+    if isinstance(doc, dict) and isinstance(doc.get("criterios"), dict):
+        return None, (
+            f"{p}: resultado do vygolint 0.4.0 (critérios e níveis), que esta versão não compara; "
+            "refaça a avaliação no modelo de indicadores"
+        )
+    return None, f"{p}: não é um resultado.yaml (falta o mapa `indicadores`)"
 
 
 def main(argv=None):
@@ -47,10 +55,10 @@ def main(argv=None):
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(texto, encoding="utf-8")
-        print(f"OK: nível {d['nivel'][0]} → {d['nivel'][1]}; {resumo(d)}. Comparação em {out}")
+        print(f"OK: {resumo(d)}. Comparação em {out}")
     else:
         print(texto, end="")
-        print(f"OK: nível {d['nivel'][0]} → {d['nivel'][1]}; {resumo(d)}")
+        print(f"OK: {resumo(d)}")
     return 0
 
 

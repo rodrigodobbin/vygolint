@@ -4,37 +4,57 @@ diretriz: "O jogo deve fornecer meios do jogador solicitar ajuda de outros jogad
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D16.1
-    nivel: AA
-    enunciado: "Existe uma ação explícita de pedir ajuda que encaminha a solicitação do jogador a outro jogador"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: media
-      texto: "Mediação por pares é a forma mais direta da zona de desenvolvimento proximal entre jogadores, mas a mediação também é oferecida pelo próprio jogo (D17 a D21). Exige um canal entre jogadores (D06 ou D07) e uma ação dedicada; viabilidade média."
-    evidencia:
-      codigo:
-        procedimento: "Localizar ação, botão ou comando de pedir ajuda e verificar para onde a solicitação é enviada"
-        indicadores:
-          - "ação de ajuda distinta do chat geral"
-          - "solicitação chega a outro jogador, não só ao sistema"
-      documentacao:
-        procedimento: "Verificar no GDD a mecânica de pedido de ajuda"
-        indicadores:
-          - "fluxo descrito: quem pede, quem recebe, o que acontece"
-      video:
-        procedimento: "Observar o jogador acionar o pedido de ajuda e o que ocorre em seguida"
-        indicadores:
-          - "pedido de ajuda enviado a outro jogador"
-    escala:
-      atendido: "Ação de pedir ajuda existe e chega a outro jogador"
-      parcial: "Ação existe, mas a resposta vem só do sistema ou de personagem não jogável"
-      nao_atendido: "Não há meio de pedir ajuda a outros jogadores"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a ação de pedir ajuda, com quem pede, quem recebe e o que acontece depois do pedido. Registrar que a solicitação chega a outro jogador, e não só ao sistema ou a personagem não jogável"
-      design: "Definir uma ação de pedir ajuda, distinta do chat geral, que encaminhe a solicitação do jogador a outro jogador, e não só ao sistema ou a personagem não jogável"
-      codigo: "Acrescentar uma ação, botão ou comando de pedir ajuda distinto do chat geral. Fazer o manipulador de evento (handler) dessa ação enviar a solicitação a outro jogador, e não só ao sistema ou a personagem não jogável"
-    depende_de:
-      - [D06.1, D07.1]
-    definicoes:
-      glossario: [documentacao_equivalente]
+indicador:
+  nome: "Pedir ajuda a jogadores"
+  enunciado: "Existe uma ação explícita de pedir ajuda que encaminha a solicitação do jogador a outro jogador"
+  forma: componentes
+  calculo: razao
+  componentes:
+    - chave: acao_de_pedir
+      texto: "existe ação explícita de pedir ajuda (botão, comando ou opção), distinta do chat geral"
+    - chave: chega_a_jogador
+      texto: "o pedido de ajuda chega a outro jogador, e não só ao sistema ou a personagem não jogável"
+  justificativa_da_forma: "O pedido de ajuda é um recurso do jogo inteiro: existe ou não existe, e não varia de uma missão para outra. Contado por missão, o valor seria sempre 0% ou 100%. Os dois componentes separam haver um meio de pedir ajuda de esse meio alcançar outro jogador, e o valor assume 0%, 50% ou 100%"
+  cobertura: "componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código ou a documentação permitem afirmar que está ausente"
+  definicoes:
+    glossario: [missao, documentacao_equivalente]
+    locais:
+      "pedido de ajuda": "a solicitação que o jogador envia pela ação explícita de pedir ajuda; sem essa ação, o segundo componente está ausente, ainda que os jogadores possam pedir ajuda pelo chat geral"
+      "escopo": "este indicador mede a ajuda pedida a outros jogadores: as pistas e as demonstrações que o próprio jogo oferece são medidas em D20 e D21"
+  evidencia:
+    codigo:
+      procedimento: "Localizar ação, botão ou comando de pedir ajuda e verificar para onde a solicitação é enviada: a outro jogador, ao sistema ou a personagem não jogável. O código decide os dois componentes, como presentes ou como ausentes"
+      sinais:
+        - "existe ação de pedir ajuda distinta do chat geral: o primeiro componente está presente"
+        - "o manipulador de evento dessa ação envia a solicitação a outro jogador: o segundo componente está presente"
+        - "a ação existe, mas a resposta vem só do sistema ou de personagem não jogável: o primeiro componente está presente e o segundo, ausente"
+        - "não há ação de pedir ajuda: os dois componentes estão ausentes"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente a mecânica de pedido de ajuda: quem pede, quem recebe e o que acontece depois do pedido. O documento que descreve todos os meios de ajuda do jogo, ou que declara o jogo como de um só jogador, permite afirmar ausente o componente que ele não descreve"
+      sinais:
+        - "o documento descreve a ação de pedir ajuda e quem recebe o pedido"
+        - "o documento diz que o pedido é atendido só pelo sistema ou por personagem não jogável: o segundo componente está ausente"
+    video:
+      procedimento: "Registrar, com o instante, o momento em que o jogador aciona o pedido de ajuda e o que ocorre em seguida: se o pedido aparece para outro jogador ou se quem responde é o próprio jogo. O vídeo mostra componente presente; sozinho, não permite afirmar que um componente está ausente"
+      sinais:
+        - "o jogador aciona uma ação de pedir ajuda distinta do chat geral"
+        - "o pedido aparece para outro jogador, na mesma gravação ou em gravação de outro perfil"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a ação de pedir ajuda, com quem pede, quem recebe e o que acontece depois do pedido. Registrar que a solicitação chega a outro jogador, e não só ao sistema ou a personagem não jogável"
+    design: "Definir uma ação de pedir ajuda, distinta do chat geral, que encaminhe a solicitação do jogador a outro jogador, e não só ao sistema ou a personagem não jogável"
+    codigo: "Acrescentar uma ação, botão ou comando de pedir ajuda distinto do chat geral. Fazer o manipulador de evento dessa ação enviar a solicitação a outro jogador, e não só ao sistema ou a personagem não jogável"
+  depende_de:
+    - [D06, D07]
+  ficha:
+    relevancia: "Responde à diretriz D16 de Carvalho (2020), da categoria Mediação. Pedir ajuda a um colega é a forma mais direta de um jogador ser mediado por outro. O valor diz à equipe de desenvolvimento se o jogo tem um meio próprio para isso e se esse meio alcança pessoas, e não só o sistema."
+    validade: "Mediação por pares é a forma mais direta da zona de desenvolvimento proximal entre jogadores, mas a mediação também é oferecida pelo próprio jogo (D17 a D21). O indicador operacionaliza «meios de solicitar ajuda de outros jogadores» em dois componentes: existir uma ação explícita de pedir ajuda e o pedido chegar a outro jogador. Ele mede o recurso que o jogo oferece; não mede se o pedido é atendido, se a ajuda recebida é boa nem se os jogadores usam o recurso. A ajuda pedida pelo chat geral, sem ação própria, e a ajuda pedida fora do jogo ficam de fora."
+    confiabilidade: "Os dois componentes são verificáveis no código, e a divergência esperada é pequena. Dois avaliadores podem divergir em decidir se um botão de dica, atendido pelo sistema, é ação de pedir ajuda, e, só com vídeo, em decidir se quem responde é outro jogador ou um personagem do jogo. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Aplica-se a todo jogo, inclusive ao de um só jogador, que não passa de 50%: não existe «não se aplica» por falta de recurso. Trata do jogo inteiro, e não de cada missão."
+    sensibilidade: "O valor só assume 0%, 50% e 100%. Responde às duas mudanças que a diretriz pede (criar a ação de pedir ajuda; encaminhar o pedido a outro jogador) e a nenhuma mudança menor que essas."
+    especificidade: "O valor só muda quando um dos dois componentes muda. O jogo de um só jogador com botão de ajuda atendido pelo sistema sai com 50%, embora não ofereça ajuda de outros jogadores, que é o que a diretriz pede: o primeiro componente não distingue a quem o pedido se dirige. Por isso o relatório mostra os componentes, e o aviso de consistência com D06 e D07 aponta o caso."
+    transparencia_metodologica: "Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: a ação de pedir ajuda atendida só pelo sistema vale metade; o chat geral não conta como ação de pedir ajuda; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência."
+    comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes do pedido de ajuda a outros jogadores»: 0% é sem ação de pedir ajuda, 50% é ajuda que vem só do sistema, 100% é pedido que chega a outro jogador."
+    factibilidade: "Com o código, o custo é baixo: basta procurar a ação de ajuda e seguir para onde ela envia o pedido. Com o GDD, basta a descrição da mecânica de ajuda. Com o vídeo, é preciso que o jogador gravado peça ajuda e que a gravação mostre quem recebe o pedido, e ele não decide ausência."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

@@ -4,34 +4,49 @@ diretriz: "O jogador deve trocar informações com os mecanismos do jogo"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D08.1
-    nivel: A
-    enunciado: "Em ao menos uma situação do jogo, um personagem não jogável ou mecanismo entrega informação ao jogador e em seguida recebe dele uma resposta, escolha ou item que altera o que o jogo exibe a seguir"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Em Vigotski, a interação com o meio é mediada por signos e instrumentos, e uma troca de mão dupla com o jogo faz do sistema um interlocutor, e não um painel de exibição. Se o jogo só emite informação, o jogador permanece receptor. Uma situação com troca de mão dupla já estabelece essa relação, e diálogos com escolhas e entrega de itens são mecânicas comuns e de baixo custo."
-    evidencia:
-      codigo:
-        procedimento: "Localizar diálogos, quadros de pergunta e mecanismos de entrega ou recebimento de itens e verificar se a resposta do jogador é registrada e muda o estado ou o conteúdo seguinte; confirmar no código que duas entradas diferentes levam a saídas diferentes"
-        indicadores:
-          - "o mecanismo emite informação ao jogador"
-          - "a entrada do jogador (escolha, resposta, item) é lida pelo mecanismo"
-          - "a entrada do jogador altera a próxima saída do mecanismo ou o estado do jogo, com ao menos duas entradas possíveis levando a saídas diferentes"
-      documentacao: null
-      video:
-        procedimento: "Registrar uma troca entre o jogador e personagem ou mecanismo em duas tentativas (ou duas gravações) com entradas diferentes, anotando a informação recebida, a entrada do jogador e o que o jogo exibe depois em cada tentativa"
-        indicadores:
-          - "uma troca completa observada (informação recebida, entrada do jogador, resposta do jogo)"
-          - "a mesma troca repetida com outra entrada do jogador"
-          - "o que o jogo exibe depois difere entre as duas tentativas"
-    escala:
-      atendido: "Em ao menos uma situação, o mecanismo entrega informação, recebe a entrada do jogador e altera o que o jogo exibe a seguir conforme essa entrada"
-      parcial: "Em ao menos uma situação, o mecanismo recebe a entrada do jogador, mas o que o jogo exibe a seguir é o mesmo para qualquer entrada"
-      nao_atendido: "Os mecanismos apenas emitem informação ao jogador, sem receber entrada dele"
-    recomendacao:
-      documentacao: null
-      design: "Definir ao menos uma situação em que um personagem não jogável ou mecanismo entregue informação ao jogador e receba dele uma resposta, escolha ou item. Prever, para essa situação, duas ou mais entradas possíveis do jogador que levem a saídas diferentes do jogo"
-      codigo: "Ler no diálogo ou mecanismo a entrada do jogador (escolha, resposta ou item). Fazer a próxima saída do mecanismo ou o estado do jogo depender dessa entrada, com ao menos duas entradas levando a saídas diferentes"
-    depende_de: []
+indicador:
+  nome: "Troca com mecanismos"
+  enunciado: "Em cada situação de troca, a resposta, a escolha ou o item que o jogador entrega altera o que o jogo exibe a seguir"
+  forma: unidades
+  calculo: razao
+  unidade: situacao_de_troca
+  numerador: "situações de troca em que a entrada do jogador altera o que o jogo exibe a seguir"
+  denominador: "situações de troca"
+  cobertura: "situações de troca observadas ÷ situações de troca existentes"
+  denominador_zero: "Nenhum personagem não jogável ou mecanismo do jogo entrega informação ao jogador e recebe dele uma entrada: não há situação de troca"
+  definicoes:
+    glossario: [situacao_de_troca]
+    locais:
+      "altera o que o jogo exibe a seguir": "existem ao menos duas entradas possíveis do jogador que levam a saídas diferentes do personagem ou mecanismo, ou a estados diferentes do jogo; a situação em que o jogo exibe o mesmo para qualquer entrada não atende"
+  evidencia:
+    codigo:
+      procedimento: "Localizar os diálogos, os quadros de pergunta e os mecanismos de entrega e recebimento de itens em que o jogo entrega informação ao jogador e depois lê uma entrada dele. Cada um é uma situação de troca. Em cada situação, verificar se a entrada do jogador é registrada e se duas entradas diferentes levam a saídas diferentes ou a estados diferentes do jogo. O código mostra o total de situações de troca"
+      sinais:
+        - "o personagem ou mecanismo emite informação ao jogador e lê a entrada dele (escolha, resposta ou item)"
+        - "ao menos duas entradas possíveis levam a saídas diferentes do mecanismo ou a estados diferentes do jogo: a situação atende"
+        - "o código lê a entrada, mas segue para a mesma saída e o mesmo estado, qualquer que seja ela: a situação não atende"
+    documentacao: null
+    video:
+      procedimento: "Registrar, com o instante, cada troca entre o jogador e um personagem ou mecanismo: a informação recebida, a entrada do jogador e o que o jogo exibe depois. A situação de troca só fica observada quando o vídeo, ou duas gravações, a mostram em duas tentativas com entradas diferentes; a situação vista uma só vez conta como não observada. Sem código, o total de situações de troca é desconhecido"
+      sinais:
+        - "uma troca completa aparece no vídeo: informação recebida, entrada do jogador e resposta do jogo"
+        - "a mesma troca aparece de novo com outra entrada do jogador"
+        - "o que o jogo exibe depois difere entre as duas tentativas: a situação atende; é igual nas duas: não atende"
+  recomendacao:
+    documentacao: null
+    design: "Prever, em cada situação em que um personagem não jogável ou mecanismo entrega informação ao jogador e recebe dele uma resposta, escolha ou item, duas ou mais entradas possíveis que levem a saídas diferentes do jogo"
+    codigo: "Fazer, em cada diálogo ou mecanismo que lê a entrada do jogador (escolha, resposta ou item), a próxima saída do mecanismo ou o estado do jogo depender dessa entrada, com ao menos duas entradas levando a saídas diferentes"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D08 de Carvalho (2020), da categoria Interação. A troca de mão dupla com o jogo é a forma de interação disponível a qualquer jogo, inclusive ao de um só jogador. O valor diz à equipe de desenvolvimento em quais diálogos e mecanismos a entrada do jogador não faz diferença."
+    validade: "Em Vigotski, a interação com o meio é mediada por signos e instrumentos, e uma troca de mão dupla com o jogo faz do sistema um interlocutor, e não um painel de exibição. Se o jogo só emite informação, o jogador permanece receptor. O indicador operacionaliza «trocar informações com os mecanismos» como a situação de troca em que a entrada do jogador muda o que vem depois. Ele mede se a entrada tem consequência; não mede a qualidade da informação trocada, se ela trata do conteúdo a ser aprendido nem quanto do jogo é feito de trocas: o jogo com uma única situação de troca, que atende, sai com 100%."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem das situações de troca (se dois diálogos com o mesmo personagem são uma situação ou duas); em aceitar como entrada o gesto de avançar a fala; e em decidir se duas saídas são diferentes quando só muda uma palavra. A definição de situação de troca trata dos dois primeiros, e a definição local, do terceiro. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo em que algum personagem não jogável ou mecanismo entrega informação e recebe entrada do jogador. Não alcança o jogo cujos mecanismos só emitem informação: nele o denominador é zero e o valor é 0, com o motivo registrado. Não trata da troca entre jogadores, medida em D06 e D07."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada situação de troca que passa a responder de modo diferente a entradas diferentes sobe o valor em 1 ÷ número de situações de troca."
+    especificidade: "O valor não muda com gráficos ou narrativa. Muda, sem que a troca tenha melhorado, quando o jogo remove uma situação de troca em que a entrada não tem efeito: tirar do personagem a pergunta de enfeite sobe o valor. Duas saídas que só diferem em uma frase bastam para a situação contar. Por isso a comparação entre versões deve olhar o numerador e o denominador, e não só o percentual."
+    transparencia_metodologica: "A fórmula e a definição local estão neste arquivo, e a de situação de troca, em catalog/definicoes.yaml. Escolhas declaradas: a diretriz, que o catálogo anterior lia como «ao menos uma situação», passa a ser lida como fração de todas as situações de troca; toda situação pesa igual; bastam duas entradas com saídas diferentes; a situação repetida conta uma vez."
+    comunicabilidade: "Lê-se como «de cada 100 situações em que o jogo pede uma resposta, uma escolha ou um item ao jogador, em tantas o que ele entrega muda o que acontece depois». O relatório lista as situações que contam e as que não contam."
+    factibilidade: "Com o código, o custo é médio: diálogos e mecanismos de itens são localizáveis, e é preciso seguir os ramos de cada um. A documentação não é fonte deste indicador. Com o vídeo, o custo é alto: cada situação precisa aparecer duas vezes com entradas diferentes, o que gravações comuns quase nunca trazem, e o total continua desconhecido."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por situação de troca e, agrupando as situações, por personagem ou mecanismo e por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

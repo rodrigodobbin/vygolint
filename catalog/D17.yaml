@@ -4,37 +4,54 @@ diretriz: "O jogo deve exibir feedback construtivo para as ações do jogador"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D17.1
-    nivel: A
-    enunciado: "Toda ação incorreta do jogador recebe mensagem que indica o que fazer em seguida, e não apenas que errou"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Mediação é o núcleo da zona de desenvolvimento proximal: o jogo faz o papel do outro mais experiente. Feedback que só sinaliza acerto ou erro é reforço behaviorista, exatamente o que as diretrizes querem afastar. Implementação de baixo custo em qualquer motor de jogo."
-    evidencia:
-      codigo:
-        procedimento: "Localizar os tratadores de erro ou falha de missão e minijogo e listar o texto exibido em cada um"
-        indicadores:
-          - "mensagem contém orientação de próxima ação"
-          - "mensagem referencia o conteúdo ou objeto envolvido no erro"
-      documentacao:
-        procedimento: "Verificar no documento de design (GDD) a especificação de feedback por tipo de erro"
-        indicadores:
-          - "tabela ou lista de erros com a mensagem orientadora correspondente"
-      video:
-        procedimento: "Registrar o timestamp de cada erro cometido pelo jogador e classificar o feedback exibido"
-        indicadores:
-          - "ao menos 3 ocorrências de erro observadas"
-          - "cada ocorrência mostra orientação, não só sinal de erro"
-    escala:
-      atendido: "Todas as ocorrências de erro observadas recebem feedback que orienta a próxima ação"
-      parcial: "Algumas ocorrências orientam; outras só sinalizam erro ou não recebem feedback"
-      nao_atendido: "O feedback só sinaliza acerto ou erro, ou não existe"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a tabela de ações incorretas previstas com a mensagem exibida em cada uma e a próxima ação que essa mensagem indica"
-      design: "Definir, para cada ação incorreta prevista, a próxima ação que a mensagem indica ao jogador"
-      codigo: "Trocar, em cada manipulador de erro, a mensagem que só sinaliza o erro por uma que indica a próxima ação. Acrescentar, em cada manipulador de erro que não exibe mensagem, uma mensagem que indica a próxima ação"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, documentacao_equivalente]
+indicador:
+  nome: "Feedback construtivo"
+  enunciado: "Em cada ponto de feedback, as mensagens de feedback que o jogo exibe em resposta às ações do jogador, corretas ou incorretas, orientam a próxima ação"
+  forma: unidades
+  calculo: media_por_unidade
+  unidade: ponto_de_feedback
+  item: mensagem_de_feedback
+  numerador: "mensagens de feedback do ponto que orientam a próxima ação"
+  denominador: "mensagens de feedback do ponto"
+  cobertura: "mensagens de feedback observadas ÷ mensagens de feedback existentes, somadas em todos os pontos de feedback"
+  denominador_zero: "O jogo não exibe, em texto ou fala, mensagem em resposta a ações do jogador: não há ponto de feedback"
+  definicoes:
+    glossario: [ponto_de_feedback, mensagem_de_feedback, missao, minijogo, documentacao_equivalente]
+    locais:
+      "orienta a próxima ação": "a mensagem diz ao jogador o que fazer em seguida: uma ação a executar, um conteúdo a rever ou o próximo objetivo; não orienta a mensagem que só sinaliza o resultado («Correto!», «Incorreto», «Tente novamente»), nem a que só explica por que a ação estava certa ou não, sem dizer o que fazer"
+      "escopo": "este indicador mede só se a mensagem orienta: a variação da mensagem conforme a ação ou o histórico do jogador é medida em D18, e as modalidades da resposta e a explicação do que estava incorreto são medidas em D40"
+  evidencia:
+    codigo:
+      procedimento: "Percorrer as missões, os minijogos e os tipos de interação e localizar onde o código exibe texto ou toca fala em resposta a uma ação do jogador (tratadores de ação correta, de ação incorreta e de conclusão, tabelas de mensagens, arquivos de tradução). Cada lugar desses é um ponto de feedback. Em cada ponto, listar todas as mensagens de feedback, contando uma vez as que só diferem em valor inserido, e marcar em cada uma se orienta a próxima ação. O código mostra o total de pontos e o total de mensagens de cada ponto"
+      sinais:
+        - "a mensagem nomeia uma ação a executar, um conteúdo a rever ou o próximo objetivo: orienta"
+        - "a mensagem só sinaliza ou só explica o resultado: não orienta"
+        - "fala sem texto correspondente e sem transcrição: o conteúdo não pode ser lido, e a mensagem conta como existente e não observada"
+    documentacao:
+      procedimento: "Localizar no GDD ou documento equivalente a especificação das mensagens exibidas em resposta às ações do jogador (tabela de feedback, roteiro de falas, descrição de cada missão ou minijogo). Listar os pontos de feedback e as mensagens de feedback descritos e marcar em cada mensagem se orienta a próxima ação. O documento só mostra o total de mensagens de um ponto quando traz a lista completa delas"
+      sinais:
+        - "o documento traz o texto da mensagem, e não só a menção de que há feedback"
+        - "a mensagem descrita sem o texto («feedback positivo», «aviso de resposta incorreta») conta como existente e não observada"
+    video:
+      procedimento: "Registrar, com o instante, cada texto ou fala que o jogo exibe em resposta a uma ação do jogador. Agrupar os registros por ponto de feedback, contar uma vez as mensagens repetidas e marcar em cada mensagem se orienta a próxima ação. O vídeo só mostra as mensagens das ações que o jogador fez: no ponto em que ele só acerta, as mensagens de ação incorreta ficam sem ser vistas. Sem código ou documentação, o total de mensagens é desconhecido"
+      sinais:
+        - "a mensagem aparece inteira e legível, ou a fala é audível, no trecho citado"
+        - "a mensagem cortada pela edição ou ilegível conta como não observada; a que o próprio jogo exibe cortada, com o trecho legível suficiente para decidir se orienta, conta como observada"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada ponto de feedback, a lista das mensagens exibidas em resposta às ações do jogador e a próxima ação que cada uma indica"
+    design: "Definir, para cada mensagem de feedback que só sinaliza ou só explica o resultado, inclusive a de ação correta, o que ela passa a dizer ao jogador sobre o que fazer em seguida: uma ação a executar, um conteúdo a rever ou o próximo objetivo"
+    codigo: "Trocar, em cada ponto de feedback, o texto ou a fala das mensagens que só sinalizam ou só explicam o resultado por mensagens que indicam a próxima ação"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D17 de Carvalho (2020), da categoria Mediação. A mediação é o que distingue o jogo sociointeracionista do jogo de reforço, e o feedback é o meio mais comum de o jogo mediar. O valor diz à equipe de desenvolvimento quais mensagens reescrever e ao professor quanto o jogo orienta o aluno sem a sua ajuda."
+    validade: "Mediação é o núcleo da zona de desenvolvimento proximal: o jogo faz o papel do outro mais experiente. Feedback que só sinaliza acerto ou erro é reforço behaviorista, exatamente o que as diretrizes querem afastar. O indicador operacionaliza «feedback construtivo» como a mensagem que diz o que fazer em seguida. Ele mede se a orientação existe; não mede se ela é correta, adequada à idade ou seguida pelo jogador. O feedback sem texto nem fala (som, cor, ícone, animação) fica fora: não forma ponto de feedback."
+    confiabilidade: "Três decisões podem fazer dois avaliadores divergirem: onde termina um ponto de feedback e começa outro (a definição fala em «tipo de interação»); se uma mensagem curta orienta ou só sinaliza («Tente de outro jeito»); e se duas exibições são a mesma mensagem. As definições e os sinais tratam das três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo que exibe, em texto ou fala, mensagem em resposta a ação do jogador, em todas as missões e minijogos. Não alcança o jogo cujo feedback é só sonoro ou visual: nele o denominador é zero e o valor é 0, com o motivo registrado."
+    sensibilidade: "O valor responde à mudança que a diretriz pede. Trocar uma mensagem que só sinaliza por uma que orienta sobe o valor em 1 ÷ (mensagens do ponto × pontos de feedback). Em um jogo com 3 pontos e 2 mensagens em cada um, cada mensagem reescrita vale 17 pontos percentuais."
+    especificidade: "O valor não muda com gráficos, dificuldade ou narrativa. Muda, sem que a orientação tenha melhorado, em dois casos: quando o jogo remove uma mensagem que não orienta (apagar um «Parabéns!» sobe o valor) e quando um ponto de feedback é dividido ou fundido. Por isso a recomendação manda reescrever a mensagem, e não removê-la, e a comparação entre versões deve olhar o numerador e o denominador, e não só o percentual."
+    transparencia_metodologica: "A fórmula, as definições de ponto de feedback e de mensagem de feedback e a regra do que orienta estão neste arquivo e em docs/regras.md. Escolhas declaradas: a mensagem de ação correta entra na conta; cada ponto vale uma fração, e não tudo ou nada; a média é por ponto, de modo que todo ponto pesa igual, tenha 2 ou 20 mensagens."
+    comunicabilidade: "Lê-se como «em média, tantos por cento das mensagens de cada ponto de feedback dizem ao jogador o que fazer em seguida». O relatório mostra, por ponto, quantas mensagens orientam e quantas existem, com o texto de cada uma."
+    factibilidade: "Com o código, o custo é baixo: as mensagens são textos que se listam por busca. Com o GDD, depende de o documento trazer o texto das mensagens, o que é raro. Com o vídeo, o custo é alto e a cobertura tende a ser baixa: é preciso que a gravação mostre ações corretas e incorretas em cada ponto, e o total de mensagens continua desconhecido."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por ponto de feedback e, agrupando os pontos, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

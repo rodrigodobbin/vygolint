@@ -5,9 +5,9 @@ description: Use when a gameplay video must become evidence for a vygolint evalu
 
 # Transformar vídeo de gameplay em evidência
 
-> O resultado de uma avaliação vygolint expressa conformidade com os critérios do vygolint, derivados das diretrizes de Carvalho (2020), e não classifica o jogo como sociointeracionista.
+> O resultado de uma avaliação vygolint mede a aderência do jogo aos indicadores do vygolint, derivados das diretrizes de Carvalho (2020), e não classifica o jogo como sociointeracionista.
 
-Você não assiste vídeo: você extrai quadros, monta folhas de contato, lê as folhas como imagens e escreve um registro com timestamps. O registro (`registro_video.yaml`) é a prova que os critérios citam no formato `arquivo hh:mm:ss[-hh:mm:ss] — observação`.
+Você não assiste vídeo: você extrai quadros, monta folhas de contato, lê as folhas como imagens e escreve um registro com timestamps. O registro (`registro_video.yaml`) é a prova que os indicadores citam no formato `arquivo hh:mm:ss[-hh:mm:ss] — observação`. Ele também é de onde saem as unidades que os indicadores contam (missões, transições, pontos de feedback e as demais) e os tempos de D10.
 
 Entrada: um arquivo de vídeo e a pasta de saída da avaliação (`<pasta>`, padrão `vygolint-out/`). Saída: `<pasta>/registro_video.yaml` (com mais de um vídeo, `<pasta>/registro_video_<nome>.yaml`, um por vídeo) e `<pasta>/registro_audio_<nome>.yaml`, que diz em que trechos a faixa de áudio tem som e, havendo reconhecedor de fala, o que é dito.
 
@@ -97,11 +97,19 @@ Uma entrada em `eventos` por evento observável, em ordem de tempo. Para cada ti
 |---|---|---|
 | `missao` | início e fim | nome; estado inicial visível; objetivo; ações disponíveis; como foi concluída ou abandonada |
 | `minijogo` | início e fim | nome; regras visíveis; objetivo; ações disponíveis; resultado |
-| `feedback` | instante | ação que o disparou (acerto ou erro); texto literal exibido; se indica a próxima ação |
+| `cenario` | início e fim | nome do espaço (mapa, sala, fase); a missão em curso nele; por onde o jogador pôde andar e com que objetos interagiu |
+| `selecao` | instante | tela, menu, mapa ou hub que mostra missões ou minijogos para iniciar; quantos estão disponíveis ao mesmo tempo; qual o jogador iniciou |
+| `transicao` | instante | de qual missão ou minijogo para qual; o que a disparou (ação do jogador, tempo, o próprio jogo) |
+| `feedback` | instante | ação que o disparou (correta ou incorreta); texto literal exibido; se indica a próxima ação; se varia conforme a ação |
+| `erro` | início e fim | ação avaliada como incorreta e tudo o que o jogo exibe ou toca até o jogador poder agir de novo: texto literal, animação, e o som pelos campos de áudio |
 | `texto` | instante (e `fim` se longo) | texto literal de instrução, diálogo ou conteúdo; quem fala |
 | `escolha` | instante | alternativas visíveis; alternativa escolhida; o que mudou em seguida |
-| `passivo` | início e fim | o que o jogador assiste sem agir (cena, animação, texto sem interação); quando surgiu a opção de avançar |
-| `outro` | instante (e `fim` se houver) | menus, configurações, pausa, perfil, comunicação com outros jogadores, tudo o que não cabe acima |
+| `entrada` | instante | ponto em que o jogador escreve ou fala (campo de texto, resposta digitada, microfone); o que ele pôde escrever |
+| `coleta` | instante | informação ou objeto que o jogador coleta ou recebe; onde ele é usado depois, se a gravação mostra |
+| `passivo` | início e fim | o que o jogador assiste sem agir (cena, animação, texto sem interação); quando surgiu a opção de avançar; se foi pulado |
+| `outro` | instante (e `fim` se houver) | menus, configurações, pausa, perfil, ranking, comunicação com outros jogadores, tudo o que não cabe acima |
+
+O tipo serve para achar depois, no registro, cada unidade que o inventário lista (`vygolint-avaliar`, passo 2): missão e minijogo (desafio), cenário jogável, ponto de seleção, transição, ponto de feedback e mensagem de feedback, resposta a erro, ponto de entrada de linguagem, informação coletável. As definições estão em `${VYGOLINT_ROOT}/catalog/definicoes.yaml`: leia-as antes, porque dizem o que conta como uma unidade e o que conta uma vez só (duas exibições do mesmo texto são a mesma mensagem de feedback). Registre o evento mesmo sem ter certeza de que ele conta; quem decide é a definição, no inventário.
 
 Áudio de cada evento, a partir de `registro_audio_<nome>.yaml`:
 
@@ -109,44 +117,59 @@ Uma entrada em `eventos` por evento observável, em ordem de tempo. Para cada ti
 - `fala`: o texto literal das falas da transcrição que caem no intervalo do evento, quando há transcrição (seção 7). Sem transcrição, não escreva `fala` e não suponha que uma legenda é narrada.
 - Registre `som` em todo evento `feedback`, `texto` e `passivo`; nos demais, quando ajudar.
 
-Medidas de tempo seguem o conteúdo, não o ritmo do jogador gravado (regra 14 de autoria do catálogo):
+Medidas de tempo seguem o conteúdo, não o ritmo do jogador gravado:
 
 1. A duração de uma cena ou trecho passivo vai do início até a primeira oportunidade de avançar (botão "continuar", fim da animação), não até o momento em que o jogador avançou.
 2. Se o jogador demorou a avançar, registre `fim` na primeira oportunidade e anote a espera na `descricao`.
-3. Se o vídeo não mostra quando surgiu a opção de avançar, escreva isso na `descricao`; o critério usará código ou documentação como fallback.
+3. Se o vídeo não mostra quando surgiu a opção de avançar, escreva isso na `descricao`; o indicador usará o código ou a documentação para o comprimento do trecho.
 4. O que o jogador não fez (área não visitada, missão não alcançada) não é evidência de que o jogo não permite: registre só o que aparece.
+5. Em cada evento `passivo`, registre `comprimento`, em segundos: o comprimento integral do trecho, que é o tempo que o jogo leva para exibi-lo inteiro. Na cena ou animação exibida até o fim, é `fim` menos `t`. Na sequência de texto em que só se pode avançar, é a soma, a cada avanço, do tempo entre o texto aparecer e o jogo aceitar o avanço. No trecho que o jogador pulou, é o comprimento que a gravação mostra de outro modo (barra de progresso, contador, a mesma cena inteira em outro ponto); se nada mostra, escreva `comprimento: nao_determinado`.
+6. É passivo o intervalo em que a interface não oferece nenhuma ação que altere o estado do jogo, e não o intervalo em que o jogador gravado ficou parado tendo ações disponíveis. Avançar texto e pular cena não tornam o trecho ativo.
+7. No topo do registro, grave `inicio_do_jogo` (o instante em que o jogador inicia o jogo no menu) e `fim_do_desfecho` (o instante em que termina a última cena, antes da tela de reiniciar ou sair; o fim do vídeo, se ele acaba antes). As telas de abertura antes do menu (logotipos), o menu inicial e a tela final ficam fora do tempo avaliado, e não são eventos `passivo`: registre-as como `outro`.
+8. Grave também `tempo_fora_dos_trechos_passivos`, em segundos: `fim_do_desfecho` menos `inicio_do_jogo`, menos a soma de `fim` menos `t` dos eventos `passivo`. É o tempo gravado em que o jogador tinha ação disponível. D10 usa esse número e os comprimentos; o script soma e divide.
+9. Diga em `percorre_o_jogo_inteiro` (`sim` ou `nao`, no topo do registro) se a gravação vai do início ao fim do jogo. Só a gravação que percorre o jogo inteiro mostra o total do que está no caminho do jogo (missões, minijogos, cenários, transições, pontos de seleção e tempo); nas outras, o total vem do código ou da documentação, ou fica desconhecido. Ela não mostra o total do que depende de ações do jogador (erros possíveis, objetos, mensagens).
 
 ## 5. Formato de `registro_video.yaml`
 
 ```yaml
 video: "gameplay/sessao1.mp4"
 duracao: "00:12:31"
+percorre_o_jogo_inteiro: nao             # sim | nao
+inicio_do_jogo: "00:00:25"               # o jogador inicia o jogo no menu
+fim_do_desfecho: "00:12:20"              # fim da última cena, ou fim do vídeo
+tempo_fora_dos_trechos_passivos: 620     # segundos: (fim_do_desfecho − inicio_do_jogo) menos os trechos passivos como gravados
 quadros: "vygolint-out/frames/sessao1"   # pasta raiz dos quadros (sec/, folhas/, x*.png), quando extraídos
 audio: "vygolint-out/registro_audio_sessao1.yaml"   # registro de áudio, quando medido
 eventos:
   - t: "00:00:40"
     fim: "00:03:50"
-    tipo: missao            # missao | minijogo | feedback | texto | escolha | passivo | outro
+    tipo: missao            # missao | minijogo | cenario | selecao | transicao | feedback | erro | texto | escolha | entrada | coleta | passivo | outro
     descricao: "Missão 1: coletar amostras; estado inicial visível, três ações disponíveis"
   - t: "00:03:12"
     tipo: feedback
     descricao: "erro na balança; texto: 'Some as massas antes de pesar'; indica a próxima ação"
     som: inicia             # nao | inicia | continua
     fala: "Some as massas antes de pesar."   # só com transcrição
+  - t: "00:06:30"
+    fim: "00:08:05"
+    tipo: passivo
+    descricao: "cena de transição para a missão 2; botão 'continuar' surge em 00:08:05; não pode ser pulada"
+    comprimento: 95         # segundos, ou nao_determinado no trecho pulado
+    som: continua
 ```
 
 1. Todo tempo no formato "hh:mm:ss", entre aspas.
 2. `fim` só nos eventos com duração.
 3. Confira o YAML do arquivo que você gravou (use o mesmo `ARQ` do nome do arquivo: `registro_video.yaml` ou `registro_video_<nome>.yaml`): `OUT="vygolint-out"; ARQ="registro_video.yaml"; "${VYGOLINT_PYTHON}" -c "import sys, yaml; yaml.safe_load(open(sys.argv[1], encoding='utf-8'))" "$OUT/$ARQ"`.
-4. Nas provas de `avaliacao.yaml`, cite o arquivo de vídeo e o tempo do evento, nunca o arquivo de quadro nem a folha de contato. O que a prova afirma sobre som ou fala vem dos campos `som` e `fala` do evento.
+4. Nas provas de `avaliacao.yaml`, cite o arquivo de vídeo e o tempo do evento, nunca o arquivo de quadro nem a folha de contato. O que a prova afirma sobre som ou fala vem dos campos `som` e `fala` do evento. Em D10, `fora_dos_trechos.segundos` é `tempo_fora_dos_trechos_passivos`, e os `segundos` de cada trecho são o `comprimento` do evento `passivo`; o trecho de comprimento não determinado entra em `avaliacao.yaml` com `fontes: {}`.
 5. Em `observacoes_gerais` (lista opcional de textos no topo do registro), diga se o áudio foi medido e se foi transcrito, e com qual reconhecedor.
 
 ## 6. Sem ffmpeg
 
 1. Diga ao usuário que o ffmpeg não está instalado e que há duas saídas: instalar o ffmpeg ou escrever o registro à mão.
-2. Para o registro à mão, mostre ao usuário o formato da seção 5 e a tabela de tipos da seção 4, e peça um `registro_video.yaml` por vídeo, com `quadros` omitido.
+2. Para o registro à mão, mostre ao usuário o formato da seção 5, a tabela de tipos e as regras de tempo da seção 4, e peça um `registro_video.yaml` por vídeo, com `quadros` omitido.
 3. Ao receber o registro, confira o YAML e siga a avaliação usando-o como fonte `video`.
-4. Se o usuário não puder fornecer nem ffmpeg nem registro, retire `video` de `contexto.fontes` e de `contexto.artefatos` em `avaliacao.yaml` e avise que os critérios que dependem só de vídeo ficarão `nao_avaliado`.
+4. Se o usuário não puder fornecer nem ffmpeg nem registro, retire `video` de `contexto.fontes` e de `contexto.artefatos` em `avaliacao.yaml` e avise que os indicadores que dependem só de vídeo ficarão sem evidência (valor 0 com cobertura 0).
 
 ## 7. Transcreva a fala (opcional)
 

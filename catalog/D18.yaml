@@ -4,49 +4,58 @@ diretriz: "O jogo deve exibir feedback individualizado para as ações do jogado
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D18.1
-    nivel: A
-    enunciado: "Existe ao menos um ponto de feedback avaliado e todo ponto de feedback avaliado exibe feedback individualizado, isto é, a mensagem varia conforme a ação específica do jogador ou conforme o histórico dele, e não é a mesma para qualquer ação com o mesmo resultado"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Na mediação vigotskiana, o outro mais experiente ajusta o apoio ao que o aprendiz fez e já fez, e é esse ajuste que orienta a atuação na zona de desenvolvimento proximal. Uma mensagem igual para ações diferentes não mostra ao jogador que o jogo identificou o que ele fez, o que a aproxima do reforço genérico que as diretrizes querem afastar. Este critério trata só da variação da mensagem (a orientação é D17), por isso não depende de D17.1: uma mensagem pode variar sem orientar. Viabilidade média: exige escrever mais de uma mensagem por ponto e, para variar pelo histórico, registrar tentativas e erros do jogador."
-    evidencia:
-      codigo:
-        procedimento: "Localizar os manipuladores de evento (handlers) e funções que exibem mensagens de feedback em texto ou fala em resposta a ações do jogador e listar cada ponto de feedback. Em cada um, verificar se o texto é escolhido ou montado a partir da ação específica (valor escolhido, objeto, resposta) ou do histórico (contadores de tentativas ou de erros, registro de ações anteriores) e se há ao menos dois ramos, ou um texto que insere o dado da ação, que produzem mensagens diferentes para o mesmo resultado. Regra de desempate: se as fontes divergirem sobre um ponto de feedback, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o ponto conta como sem código para esse ponto, e GDD que não descreve o ponto conta como sem GDD para esse ponto; a ausência de variação no vídeo não prova que o jogo não varia, porque depende de o jogador gravado ter feito ações diferentes, e por isso o ponto sem ocorrências comparáveis no vídeo não é ponto avaliado"
-        indicadores:
-          - "todos os pontos de feedback foram listados, cada um com o trecho de código que escolhe ou monta a mensagem (mínimo 0 pontos)"
-          - "em cada ponto listado, a mensagem é escolhida ou montada a partir da ação específica ou do histórico, e não por sorteio nem apenas pelo resultado"
-          - "em cada ponto listado, existem ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, que produzem mensagens diferentes em informação que cita ou descreve o que o jogador fez"
-          - "os pontos listados que não atendem aos dois itens anteriores foram anotados (indica o estado parcial quando ao menos um ponto atende)"
-      documentacao:
-        procedimento: "Verificar no documento de design (GDD) ou documento equivalente a especificação das mensagens de feedback por ponto de feedback e o que seleciona cada mensagem. Regra de desempate: se as fontes divergirem sobre um ponto de feedback, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o ponto conta como sem código para esse ponto, e GDD que não descreve o ponto conta como sem GDD para esse ponto; a ausência de variação no vídeo não prova que o jogo não varia, porque depende de o jogador gravado ter feito ações diferentes, e por isso o ponto sem ocorrências comparáveis no vídeo não é ponto avaliado"
-        indicadores:
-          - "o GDD lista, por ponto de feedback, as mensagens previstas e a ação específica ou o histórico que seleciona cada uma (mínimo 0 pontos)"
-          - "em cada ponto listado, ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, têm mensagens previstas que diferem em informação que cita ou descreve o que o jogador fez"
-          - "os pontos listados que não atendem ao item anterior foram anotados (indica o estado parcial quando ao menos um ponto atende)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD. Registrar o timestamp de cada mensagem de feedback, a ação específica que a gerou, o resultado e o número da tentativa, agrupando as ocorrências por ponto de feedback e identificando as ocorrências comparáveis. Regra de desempate: se as fontes divergirem sobre um ponto de feedback, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o ponto conta como sem código para esse ponto, e GDD que não descreve o ponto conta como sem GDD para esse ponto; a ausência de variação no vídeo não prova que o jogo não varia, porque depende de o jogador gravado ter feito ações diferentes, e por isso o ponto sem ocorrências comparáveis no vídeo não é ponto avaliado"
-        indicadores:
-          - "todo ponto de feedback com duas ocorrências comparáveis no vídeo foi registrado, cada ocorrência com timestamp, ação específica, resultado e texto ou fala da mensagem (mínimo 0 pontos)"
-          - "nos pontos registrados, as mensagens de ocorrências comparáveis diferem em informação que cita ou descreve o que o jogador fez"
-          - "os pontos registrados em que ocorrências comparáveis recebem a mesma mensagem, ou mensagens que diferem só pelo resultado, pelo nome do jogador, pela pontuação ou por sinônimos, foram anotados (indica o estado parcial quando ao menos um ponto atende ao item anterior)"
-    escala:
-      atendido: "Existe ao menos um ponto de feedback avaliado e todos os pontos de feedback avaliados exibem feedback individualizado, nos termos do enunciado e das definições"
-      parcial: "Ao menos um ponto de feedback avaliado exibe feedback individualizado, nos termos do enunciado e das definições, e ao menos outro ponto de feedback avaliado não o exibe, nos termos do enunciado e das definições"
-      nao_atendido: "Nenhum ponto de feedback avaliado exibe feedback individualizado, nos termos do enunciado e das definições, ou não existe ponto de feedback avaliado"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada ponto de feedback, as mensagens previstas e a ação específica ou o histórico que seleciona cada uma. Registrar, em cada ponto de feedback, ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, cujas mensagens previstas diferem em informação que cita ou descreve o que o jogador fez"
-      design: "Definir ao menos uma mensagem, em texto ou fala, que o jogo exiba em resposta a uma ação do jogador. Definir, em cada ponto de feedback, mensagens diferentes para ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, que difiram em informação que cita ou descreve o que o jogador fez"
-      codigo: "Acrescentar ao menos um manipulador de evento (handler) que exiba, em texto ou fala, mensagem de feedback em resposta a uma ação do jogador. Fazer cada ponto de feedback escolher ou montar a mensagem a partir da ação específica (valor escolhido, objeto, resposta) ou do histórico (contadores de tentativas ou de erros, registro de ações anteriores), e não por sorteio nem apenas pelo resultado. Acrescentar, em cada ponto de feedback, ao menos dois ramos, ou um texto que insira o dado da ação, que produzam para o mesmo resultado mensagens que diferem em informação que cita ou descreve o que o jogador fez"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "ponto de feedback": "cada missão, minijogo ou tipo de interação em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador"
-        "ação específica": "o que o jogador de fato fez no ponto de feedback (a alternativa escolhida, o objeto usado, a resposta digitada ou o local acionado)"
-        "histórico": "o conjunto de ações anteriores do mesmo jogador, na sessão ou em sessões salvas (número de tentativas, erros anteriores, acertos anteriores)"
-        "feedback individualizado": "o de um ponto de feedback em que existem ao menos duas ações específicas diferentes, ou dois históricos diferentes, que levam ao mesmo resultado (acerto ou erro) e produzem mensagens que diferem em ao menos uma informação que cita ou descreve o que o jogador fez (a resposta dada, o objeto usado, o tipo de erro, o número da tentativa); não contam como diferença o resultado (acerto ou erro) sozinho, o nome do jogador, a pontuação, sinônimos de elogio ou de erro que não citam a ação e a escolha de mensagem por sorteio sem uso da ação ou do histórico"
-        "ponto avaliado": "o ponto de feedback sobre o qual há evidência determinada: no código e no GDD, todo ponto de feedback descrito; no vídeo, só o ponto com duas ocorrências comparáveis, isto é, duas ocorrências com o mesmo resultado e ações específicas diferentes ou números de tentativa diferentes"
-        "escopo": "este critério avalia só se a mensagem varia: a orientação da próxima ação é tratada em D17, e a mudança do desafio conforme o desempenho é tratada em D33 e D34"
+indicador:
+  nome: "Feedback individualizado"
+  enunciado: "Cada ponto de feedback exibe feedback individualizado: a mensagem de feedback varia conforme a ação específica do jogador ou conforme o histórico dele, e não é a mesma para qualquer ação com o mesmo resultado"
+  forma: unidades
+  calculo: razao
+  unidade: ponto_de_feedback
+  numerador: "pontos de feedback que exibem feedback individualizado"
+  denominador: "pontos de feedback"
+  cobertura: "pontos de feedback observados ÷ pontos de feedback existentes; no vídeo, só é observado o ponto com duas ocorrências comparáveis"
+  denominador_zero: "O jogo não exibe, em texto ou fala, mensagem em resposta a ações do jogador: não há ponto de feedback"
+  definicoes:
+    glossario: [ponto_de_feedback, mensagem_de_feedback, missao, minijogo, desafio, documentacao_equivalente]
+    locais:
+      "ação específica": "o que o jogador de fato fez no ponto de feedback (a alternativa escolhida, o objeto usado, a resposta digitada ou o local acionado)"
+      "histórico": "o conjunto de ações anteriores do mesmo jogador, na sessão ou em sessões salvas (número de tentativas, ações corretas e incorretas anteriores)"
+      "feedback individualizado": "o de um ponto de feedback em que existem ao menos duas ações específicas diferentes, ou dois históricos diferentes, que levam ao mesmo resultado (ação correta ou ação incorreta) e produzem mensagens que diferem em ao menos uma informação que cita ou descreve o que o jogador fez (a resposta dada, o objeto usado, o que estava incorreto, o número da tentativa); não contam como diferença o resultado sozinho, o nome do jogador, a pontuação, sinônimos de elogio ou de reprovação que não citam a ação e a escolha de mensagem por sorteio, sem uso da ação ou do histórico"
+      "ocorrências comparáveis": "duas ocorrências do mesmo ponto de feedback com o mesmo resultado e com ações específicas diferentes ou números de tentativa diferentes"
+      "escopo": "este indicador mede só se a mensagem varia: a orientação da próxima ação é medida em D17, e a mudança do desafio conforme o desempenho e as ações do jogador, em D33 e D34"
+  evidencia:
+    codigo:
+      procedimento: "Localizar os manipuladores de evento e as funções que exibem mensagens de feedback, em texto ou fala, em resposta a ações do jogador, e listar cada ponto de feedback. Em cada ponto, verificar se a mensagem é escolhida ou montada a partir da ação específica (valor escolhido, objeto, resposta) ou do histórico (contadores de tentativas, registro de ações anteriores), e se há ao menos dois ramos, ou um texto que insere o dado da ação, que produzem mensagens diferentes para o mesmo resultado. O código mostra o total de pontos de feedback e decide os pontos sem feedback individualizado"
+      sinais:
+        - "a mensagem é escolhida ou montada a partir da ação específica ou do histórico, e não por sorteio nem apenas pelo resultado"
+        - "existem ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, que produzem mensagens diferentes em informação que cita ou descreve o que o jogador fez"
+        - "o ponto exibe a mesma mensagem para qualquer ação com o mesmo resultado, ou mensagens que só diferem pelo nome do jogador, pela pontuação ou por sinônimos: não conta no numerador"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente a especificação das mensagens de feedback de cada ponto de feedback e o que seleciona cada mensagem: a ação específica, o histórico ou só o resultado. O documento mostra o total de pontos de feedback quando lista o feedback de todas as missões e minijogos"
+      sinais:
+        - "o documento lista, por ponto de feedback, as mensagens previstas e a ação específica ou o histórico que seleciona cada uma"
+        - "ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, têm mensagens previstas que diferem em informação que cita ou descreve o que o jogador fez"
+        - "o ponto de feedback de que o documento só traz a mensagem, sem dizer o que a seleciona, conta como existente e não observado"
+    video:
+      procedimento: "Registrar, com o instante, cada mensagem de feedback, a ação específica que a gerou, o resultado e o número da tentativa. Agrupar as ocorrências por ponto de feedback e identificar as ocorrências comparáveis. O ponto sem duas ocorrências comparáveis conta como não observado: a falta de variação no vídeo não prova que o jogo não varia, porque depende de o jogador gravado ter feito ações diferentes. Sem código ou documentação, o total de pontos de feedback é desconhecido"
+      sinais:
+        - "cada ocorrência registrada traz o instante, a ação específica, o resultado e o texto ou a fala da mensagem"
+        - "as mensagens de duas ocorrências comparáveis diferem em informação que cita ou descreve o que o jogador fez: o ponto conta no numerador"
+        - "duas ocorrências comparáveis recebem a mesma mensagem, ou mensagens que só diferem pelo nome do jogador, pela pontuação ou por sinônimos: o ponto não conta no numerador"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada ponto de feedback, as mensagens previstas e a ação específica ou o histórico que seleciona cada uma. Registrar, em cada ponto de feedback, ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, cujas mensagens previstas diferem em informação que cita ou descreve o que o jogador fez"
+    design: "Definir, em cada ponto de feedback, mensagens diferentes para ao menos duas ações específicas diferentes, ou dois históricos diferentes, com o mesmo resultado, que difiram em informação que cita ou descreve o que o jogador fez. No jogo sem ponto de feedback, definir ao menos uma mensagem, em texto ou fala, que o jogo exiba em resposta a uma ação do jogador"
+    codigo: "Fazer cada ponto de feedback escolher ou montar a mensagem a partir da ação específica (valor escolhido, objeto, resposta) ou do histórico (contadores de tentativas, registro de ações anteriores), e não por sorteio nem apenas pelo resultado. Acrescentar, em cada ponto de feedback, ao menos dois ramos, ou um texto que insira o dado da ação, que produzam para o mesmo resultado mensagens que diferem em informação que cita ou descreve o que o jogador fez"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D18 de Carvalho (2020), da categoria Mediação. O feedback que leva em conta o que o jogador fez é o que aproxima o jogo de um mediador, e não de um corretor automático. O valor diz à equipe de desenvolvimento em quais pontos a mensagem é a mesma para todos e ao professor quanto o jogo responde ao que cada aluno faz."
+    validade: "Na mediação vigotskiana, o outro mais experiente ajusta o apoio ao que o aprendiz fez e já fez, e é esse ajuste que orienta a atuação na zona de desenvolvimento proximal. Uma mensagem igual para ações diferentes não mostra ao jogador que o jogo identificou o que ele fez, o que a aproxima do reforço genérico que as diretrizes querem afastar. O indicador operacionaliza «feedback individualizado» como o ponto de feedback em que duas ações diferentes, ou dois históricos diferentes, com o mesmo resultado, recebem mensagens que diferem no que dizem sobre a ação. Ele mede se a mensagem varia; não mede se a variação ajuda, se orienta a próxima ação (D17) nem quanto varia: duas mensagens distintas bastam para o ponto contar."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: onde termina um ponto de feedback e começa outro (a definição fala em «tipo de interação»); em decidir se a diferença entre duas mensagens cita o que o jogador fez ou é só sinônimo; e, no vídeo, em decidir se duas ocorrências são comparáveis. As definições locais de feedback individualizado e de ocorrências comparáveis tratam dos dois últimos. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo que exibe, em texto ou fala, mensagem em resposta a ação do jogador, em todas as missões e minijogos. Não alcança o jogo cujo feedback é só sonoro ou visual: nele o denominador é zero e o valor é 0, com o motivo registrado."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada ponto de feedback que passa a variar a mensagem conforme a ação ou o histórico sobe o valor em 1 ÷ número de pontos de feedback. Acrescentar uma terceira ou uma quarta variação a um ponto que já conta não muda o valor."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que o feedback se ajuste mais ao jogador, em dois casos: quando o jogo insere na mensagem um dado da ação sem mudar mais nada (repetir a resposta dada ou o número da tentativa já faz o ponto contar) e quando um ponto de feedback é dividido, fundido ou removido. Por isso a comparação entre versões deve olhar o numerador e o denominador, e não só o percentual."
+    transparencia_metodologica: "A fórmula e as definições de ação específica, histórico, feedback individualizado e ocorrências comparáveis estão neste arquivo, e a de ponto de feedback, em catalog/definicoes.yaml. Escolhas declaradas: o ponto conta por inteiro ou não conta; bastam duas mensagens que difiram no que citam da ação; a variação pelo número da tentativa conta, embora em D17 duas exibições que só diferem nesse número sejam a mesma mensagem, porque lá se contam mensagens e aqui se compara o conteúdo; no vídeo, só o ponto com duas ocorrências comparáveis é observado."
+    comunicabilidade: "Lê-se como «em tantos de cada 100 pontos de feedback do jogo, a mensagem muda conforme o que o jogador fez». O relatório lista os pontos que contam e os que não contam, com as mensagens comparadas."
+    factibilidade: "Com o código, o custo é médio: é preciso localizar cada ponto de feedback e ler como a mensagem é escolhida ou montada. Com o GDD, depende de o documento dizer o que seleciona cada mensagem, o que é raro. Com o vídeo, o custo é alto e a cobertura tende a ser baixa: é preciso que o jogador gravado faça, no mesmo ponto, duas ações diferentes com o mesmo resultado, e o total de pontos continua desconhecido."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por ponto de feedback e, agrupando os pontos, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

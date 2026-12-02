@@ -4,34 +4,49 @@ diretriz: "O jogador deve interagir com os objetos dos cenários"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D04.1
-    nivel: A
-    enunciado: "Ao menos um objeto de cada cenário responde à interação do jogador com mudança de estado ou informação que se relaciona a um objetivo de aprendizagem listado no GDD (ou documento equivalente)"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Para Vigotski o conhecimento é construído na atividade sobre objetos e instrumentos, e interagir com o ambiente é a forma pela qual o jogador exerce essa atividade. Um cenário apenas contemplativo reduz o jogador a espectador, e um objeto que responde sem relação com o conteúdo mantém a interação fora da atividade de aprender. Programar resposta a clique, toque ou colisão é recurso básico de qualquer motor de jogo."
-    evidencia:
-      codigo:
-        procedimento: "Listar os objetos de cada cenário que têm manipulador de evento (handler) de interação (clique, toque, colisão, uso de item) e o efeito de cada manipulador, e comparar o efeito com os objetivos de aprendizagem do GDD. Considerar que o efeito se relaciona a um objetivo quando a informação exibida ou o novo estado enuncia, exemplifica ou testa um conceito listado, ou é dado necessário para resolver um desafio ligado a ele"
-        indicadores:
-          - "cada cenário tem ao menos um objeto com manipulador de evento de interação"
-          - "o efeito do manipulador é mudança de estado ou exibição de informação que se relaciona a um objetivo de aprendizagem do GDD"
-      documentacao: null
-      video:
-        procedimento: "Percorrer cada cenário observado registrando os objetos com os quais o jogador interage e a resposta obtida, e comparar a resposta com os objetivos de aprendizagem do GDD. Considerar que a resposta se relaciona a um objetivo quando a informação exibida ou o novo estado enuncia, exemplifica ou testa um conceito listado, ou é dado necessário para resolver um desafio ligado a ele"
-        indicadores:
-          - "ao menos um objeto interagido por cenário"
-          - "o objeto muda de estado ou exibe informação que se relaciona a um objetivo de aprendizagem do GDD"
-    escala:
-      atendido: "Todos os cenários têm ao menos um objeto que responde à interação com mudança de estado ou informação que se relaciona a um objetivo de aprendizagem do GDD"
-      parcial: "Ao menos um cenário tem objeto que responde nesse sentido e ao menos outro cenário não tem"
-      nao_atendido: "Nenhum cenário tem objeto que responda à interação do jogador com mudança de estado ou informação que se relaciona a um objetivo de aprendizagem do GDD"
-    recomendacao:
-      documentacao: null
-      design: "Definir, para cada cenário, ao menos um objeto que responda à interação do jogador com mudança de estado ou informação que enuncie, exemplifique ou teste um objetivo de aprendizagem do GDD, ou que seja dado necessário para resolver um desafio ligado a ele"
-      codigo: "Acrescentar, em cada cenário, ao menos um objeto com manipulador de evento (handler) de interação (clique, toque, colisão ou uso de item). Fazer o manipulador mudar o estado do objeto ou exibir informação que enuncie, exemplifique ou teste um objetivo de aprendizagem do GDD, ou que seja dado necessário para resolver um desafio ligado a ele"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, cenario_jogavel, caminho_obrigatorio, documentacao_equivalente, objetivo_de_aprendizagem]
+indicador:
+  nome: "Interação com objetos"
+  enunciado: "Cada cenário jogável tem ao menos um objeto interativo cuja resposta se relaciona a um objetivo de aprendizagem"
+  forma: unidades
+  calculo: razao
+  unidade: cenario_jogavel
+  numerador: "cenários jogáveis com ao menos um objeto interativo cuja resposta se relaciona a um objetivo de aprendizagem"
+  denominador: "cenários jogáveis"
+  cobertura: "cenários jogáveis observados ÷ cenários jogáveis existentes"
+  denominador_zero: "O jogo não tem espaço em que o jogador executa ações com uma missão em curso: não há cenário jogável"
+  definicoes:
+    glossario: [cenario_jogavel, objeto_interativo, objetivo_de_aprendizagem, documentacao_equivalente, missao, caminho_obrigatorio, desafio, minijogo]
+    locais:
+      "resposta que se relaciona a um objetivo de aprendizagem": "a mudança de estado ou a informação com que o jogo responde à ação do jogador sobre o objeto enuncia, exemplifica ou testa um conceito, fato ou procedimento listado, ou é dado necessário para resolver um desafio ligado a ele"
+  evidencia:
+    codigo:
+      procedimento: "Listar, em cada cenário jogável, os objetos interativos (objetos com manipulador de evento de clique, toque, colisão ou uso de item) e o efeito de cada manipulador. Comparar cada efeito com os objetivos de aprendizagem listados no GDD ou documento equivalente e marcar o cenário que tem ao menos um objeto cuja resposta se relaciona a um objetivo. Sem a lista de objetivos, nenhum cenário atende, porque só ela define os objetivos avaliados. O código mostra o total de cenários jogáveis"
+      sinais:
+        - "o cenário tem ao menos um objeto com manipulador de evento de interação"
+        - "o efeito do manipulador é mudança de estado ou exibição de informação que enuncia, exemplifica ou testa um objetivo listado, ou é dado necessário para resolver um desafio ligado a ele"
+        - "o cenário só tem objetos cuja resposta não se relaciona a nenhum objetivo listado, ou não tem objeto interativo: não atende"
+    documentacao: null
+    video:
+      procedimento: "Percorrer cada cenário jogável que aparece no vídeo e registrar, com o instante, os objetos com os quais o jogador interage e a resposta do jogo. Comparar cada resposta com os objetivos de aprendizagem listados no GDD ou documento equivalente. O vídeo mostra o cenário que atende; o cenário em que o jogador gravado não usa objeto ligado a objetivo conta como não observado, porque pode haver objeto que ele não usou. O vídeo mostra o total de cenários jogáveis quando exibe uma tela que os lista, ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
+      sinais:
+        - "o jogador age sobre um objeto do cenário, e o objeto muda de estado ou o jogo exibe informação"
+        - "a mudança de estado ou a informação enuncia, exemplifica ou testa um objetivo listado, ou é dado necessário para resolver um desafio ligado a ele"
+        - "sem GDD ou documento equivalente e sem código entre as fontes, o vídeo não liga a resposta de um objeto interativo a um objetivo de aprendizagem: o cenário conta como não observado, e não como cenário que não atende"
+  recomendacao:
+    documentacao: null
+    design: "Definir, para cada cenário jogável, ao menos um objeto interativo cuja resposta enuncie, exemplifique ou teste um objetivo de aprendizagem do GDD ou documento equivalente, ou seja dado necessário para resolver um desafio ligado a ele"
+    codigo: "Acrescentar, em cada cenário jogável, ao menos um objeto com manipulador de evento de interação (clique, toque, colisão ou uso de item). Fazer o manipulador mudar o estado do objeto ou exibir informação que enuncie, exemplifique ou teste um objetivo de aprendizagem do GDD ou documento equivalente, ou que seja dado necessário para resolver um desafio ligado a ele"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D04 de Carvalho (2020), da categoria Interação. Agir sobre objetos é a forma mais direta de o jogador exercer atividade no jogo. O valor diz à equipe de desenvolvimento em quais cenários falta um objeto que responda com conteúdo e ao professor que parte do jogo põe o aluno a manipular o que está aprendendo."
+    validade: "Para Vigotski o conhecimento é construído na atividade sobre objetos e instrumentos, e interagir com o ambiente é a forma pela qual o jogador exerce essa atividade. Um cenário apenas contemplativo reduz o jogador a espectador, e um objeto que responde sem relação com o conteúdo mantém a interação fora da atividade de aprender. O indicador operacionaliza a diretriz como o cenário jogável que tem ao menos um objeto interativo cuja resposta se relaciona a um objetivo de aprendizagem. Ele mede se esse objeto existe em cada cenário; não mede quantos objetos há, quanto da missão passa por eles nem se o jogador os usa."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos cenários jogáveis (onde um espaço termina e outro começa); em decidir se um elemento é objeto interativo ou interface; e em julgar se a resposta do objeto se relaciona a um objetivo listado. As definições de cenário jogável e de objeto interativo e a definição local tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo que tem ao menos um cenário jogável, em todos os cenários jogáveis, e não nos espaços sem missão em curso (hub, menus). No jogo cujo GDD ou documento equivalente não lista objetivos de aprendizagem, nenhum cenário atende e o valor é 0."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada cenário que ganha um objeto interativo ligado a objetivo sobe o valor em 1 ÷ número de cenários jogáveis. Acrescentar um segundo objeto a um cenário que já atende não muda o valor."
+    especificidade: "O valor não muda com gráficos ou narrativa. Muda, sem que a interação tenha mudado, quando o jogo é dividido em mais ou em menos cenários e quando a lista de objetivos do documento muda: acrescentar à lista o conteúdo de um objeto que já existia sobe o valor. Um único objeto por cenário basta, de modo que o valor não distingue o cenário rico em objetos do cenário com um só."
+    transparencia_metodologica: "A fórmula e a definição local estão neste arquivo, e as de cenário jogável, objeto interativo e objetivo de aprendizagem, em catalog/definicoes.yaml. Escolhas declaradas: basta um objeto por cenário; a resposta precisa se relacionar a objetivo listado, e não a qualquer conteúdo; todo cenário pesa igual; o elemento de interface não conta como objeto."
+    comunicabilidade: "Lê-se como «de cada 100 cenários do jogo, em tantos o jogador age sobre ao menos um objeto que responde com o conteúdo a ser aprendido». O relatório lista os cenários e, em cada um, o objeto que conta."
+    factibilidade: "Com o código, o custo é médio: os objetos com manipulador de evento se listam por busca, mas é preciso ler o efeito de cada um e compará-lo com a lista de objetivos. A documentação não é fonte deste indicador, embora a lista de objetivos venha dela. Com o vídeo, só se confirma o cenário que atende, e a cobertura depende de o jogador gravado usar os objetos."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por cenário jogável e, agrupando os cenários, por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

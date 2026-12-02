@@ -1,220 +1,553 @@
 jogo: Jogo exemplo
-data: '2026-11-04'
+data: '2026-12-02'
 avaliador: exemplo gerado pelos testes
-nivel: sem_conformidade
-criterios:
-  D01.1:
-    nivel: A
-    grau: parcial
-    grau_declarado: parcial
-    nota: null
-  D02.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D03.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D03.2:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D03.3:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D04.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D05.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D06.1:
-    nivel: AAA
-    grau: nao_avaliado
-    grau_declarado: nao_avaliado
-    nota: null
-  D07.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D08.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D09.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D10.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D11.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D12.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D13.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D14.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D15.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D16.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D17.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D18.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D19.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D20.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D21.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D22.1:
-    nivel: AA
-    grau: fora_do_contexto
-    grau_declarado: fora_do_contexto
-    nota: null
-  D22.2:
-    nivel: AAA
-    grau: fora_do_contexto
-    grau_declarado: fora_do_contexto
-    nota: null
-  D23.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D24.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D25.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D26.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D27.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D28.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D29.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D30.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D31.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D32.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D33.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D34.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D35.1:
-    nivel: AAA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D36.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D37.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D38.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D39.1:
-    nivel: AA
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
-  D40.1:
-    nivel: A
-    grau: atendido
-    grau_declarado: atendido
-    nota: null
+modelo: indicadores
+indicadores:
+  D01:
+    categoria: interacao
+    estado: calculado
+    valor: 0.5
+    cobertura: 0.2
+    numerador: 1
+    denominador: 2
+    observados: 2
+    existentes: 10
+    total_desconhecido: false
+    leitura: faz_no_que_vimos
+    decididos_por_justificativa:
+    - Unidade 2
+  D02:
+    categoria: interacao
+    estado: denominador_zero
+    valor: 0.0
+    cobertura: 1.0
+    numerador: 0
+    denominador: 0
+    observados: 0
+    existentes: 0
+    total_desconhecido: false
+    leitura: nao_faz
+  D03:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 3.0
+    denominador: 3
+    observados: null
+    existentes: null
+    total_desconhecido: false
+    leitura: faz
+    partes:
+      escolha:
+        estado: calculado
+        valor: 1.0
+        cobertura: 1.0
+        numerador: 2
+        denominador: 2
+        observados: 2
+        existentes: 2
+        total_desconhecido: false
+      passagem:
+        estado: calculado
+        valor: 1.0
+        cobertura: 1.0
+        numerador: 2
+        denominador: 2
+        observados: 2
+        existentes: 2
+        total_desconhecido: false
+      ritmo:
+        estado: calculado
+        valor: 1.0
+        cobertura: 1.0
+        numerador: 2
+        denominador: 2
+        observados: 2
+        existentes: 2
+        total_desconhecido: false
+  D04:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D05:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D06:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D07:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D08:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D09:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D10:
+    categoria: interacao
+    estado: calculado
+    valor: 0.9
+    cobertura: 0.0
+    numerador: 540.0
+    denominador: 600.0
+    observados: 600.0
+    existentes: null
+    total_desconhecido: true
+    leitura: faz_no_que_vimos
+  D11:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D12:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D13:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 0.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: null
+    total_desconhecido: true
+    leitura: faz_no_que_vimos
+  D14:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D15:
+    categoria: interacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 4
+    denominador: 4
+    observados: 4
+    existentes: 4
+    total_desconhecido: false
+    leitura: faz
+  D16:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D17:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2.0
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D18:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D19:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2.0
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D20:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D21:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D22:
+    categoria: mediacao
+    estado: fora_do_contexto
+    razao: o jogo não é aplicado em sala de aula
+  D23:
+    categoria: mediacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D24:
+    categoria: autonomia
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D25:
+    categoria: autonomia
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D26:
+    categoria: socializacao
+    estado: sem_evidencia
+    valor: 0.0
+    cobertura: 0.0
+    numerador: 0
+    denominador: 0
+    observados: 0
+    existentes: null
+    total_desconhecido: true
+    leitura: quase_nao_vimos
+  D27:
+    categoria: socializacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D28:
+    categoria: ludico
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D29:
+    categoria: ludico
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D30:
+    categoria: realismo
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 3
+    denominador: 3
+    observados: 3
+    existentes: 3
+    total_desconhecido: false
+    leitura: faz
+  D31:
+    categoria: realismo
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D32:
+    categoria: realismo
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D33:
+    categoria: personalizacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D34:
+    categoria: personalizacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D35:
+    categoria: personalizacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D36:
+    categoria: organizacao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D37:
+    categoria: resolucao_de_problemas
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D38:
+    categoria: linguagem
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D39:
+    categoria: atencao
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+  D40:
+    categoria: aprendizado
+    estado: calculado
+    valor: 1.0
+    cobertura: 1.0
+    numerador: 2.0
+    denominador: 2
+    observados: 2
+    existentes: 2
+    total_desconhecido: false
+    leitura: faz
+categorias:
+  interacao:
+    nome: Interação
+    indice: 0.8933
+    cobertura: 0.8133
+    indicadores: 15
+    com_itens_vistos_e_total_desconhecido: 2
+  mediacao:
+    nome: Mediação
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 7
+    com_itens_vistos_e_total_desconhecido: 0
+  autonomia:
+    nome: Autonomia
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
+  socializacao:
+    nome: Socialização
+    indice: 0.5
+    cobertura: 0.5
+    indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
+  ludico:
+    nome: Lúdico
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
+  realismo:
+    nome: Realismo
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 3
+    com_itens_vistos_e_total_desconhecido: 0
+  personalizacao:
+    nome: Personalização
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 3
+    com_itens_vistos_e_total_desconhecido: 0
+  organizacao:
+    nome: Organização
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
+  resolucao_de_problemas:
+    nome: Resolução de problemas
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
+  linguagem:
+    nome: Linguagem
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
+  atencao:
+    nome: Atenção
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
+  aprendizado:
+    nome: Aprendizado
+    indice: 1.0
+    cobertura: 1.0
+    indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
+conflitos:
+- indicador: D01
+  parte: null
+  item: Unidade 2
+  campo: atende
+  fontes:
+    documentacao: true
+    video: false
+  adotado: false
+  decidido_por: justificativa
+  justificativa: GDD descreve versão anterior da missão
+avisos_de_consistencia: []

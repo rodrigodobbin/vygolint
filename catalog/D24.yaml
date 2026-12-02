@@ -4,47 +4,57 @@ diretriz: "O jogador decide quais recursos utilizar"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D24.1
-    nivel: A
-    enunciado: "Em ao menos um desafio o jogador escolhe qual usar entre dois ou mais recursos alternativos válidos disponíveis ao mesmo tempo"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Para Vigotski a atividade humana é mediada por instrumentos, e o sujeito se apropria deles ao escolhê-los e usá-los para resolver a tarefa; quando o jogo prescreve um único recurso, a escolha do meio de ação permanece com o sistema. A diretriz trata de meios alternativos para o mesmo desafio, e por isso é distinta de D03.1 (escolha da ordem entre atividades) e de D25 (escolha de conteúdo opcional, dispensável para a missão). Basta um segundo recurso válido em um desafio, decisão de projeto de baixo custo; viabilidade alta."
-    evidencia:
-      codigo:
-        procedimento: "Localizar, em cada desafio, os recursos que o jogador pode selecionar (inventário, menus de ferramentas, atalhos, objetos interativos, seleção de abordagem) e, para cada um, os manipuladores de evento (handlers) e as condições que levam à conclusão do desafio; verificar se a condição de conclusão pode ser satisfeita por mais de um recurso, cada um sozinho, e se a seleção do recurso depende de entrada do jogador. Regra de desempate: se as fontes divergirem sobre um desafio, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um desafio conta como sem código para esse desafio, e GDD que não descreve um desafio conta como sem GDD para esse desafio"
-        indicadores:
-          - "todos os desafios foram listados, cada um com os recursos que o jogador pode selecionar e a indicação de quais estão disponíveis ao mesmo tempo (mínimo 0 desafios)"
-          - "em ao menos um desafio listado, dois ou mais recursos disponíveis ao mesmo tempo levam, cada um sozinho, à mesma condição de conclusão do desafio, sem exigir o uso dos demais (indica o estado atendido)"
-          - "nesse desafio, a seleção do recurso é feita por ação explícita do jogador, e não definida automaticamente pelo jogo"
-          - "se existe desafio com dois ou mais recursos disponíveis ao mesmo tempo e em nenhum desses desafios dois recursos diferentes levam, cada um sozinho, à conclusão, anotar (indica o estado parcial; inclui o caso em que apenas um recurso conclui o desafio e o caso em que nenhum conclui sozinho e a conclusão exige a combinação de recursos, como chave e alavanca)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente, para cada desafio, os recursos oferecidos ao jogador, se estão disponíveis ao mesmo tempo, se cada um permite concluir o desafio sozinho e se é o jogador quem seleciona. Regra de desempate: se as fontes divergirem sobre um desafio, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um desafio conta como sem código para esse desafio, e GDD que não descreve um desafio conta como sem GDD para esse desafio"
-        indicadores:
-          - "o GDD lista os desafios com os recursos que o jogador pode selecionar em cada um (mínimo 0 desafios)"
-          - "em ao menos um desafio, o GDD descreve dois ou mais recursos disponíveis ao mesmo tempo e descreve que cada um permite concluir o desafio sem os demais (indica o estado atendido)"
-          - "no mesmo desafio, o GDD descreve que o jogador seleciona o recurso"
-          - "se o GDD descreve desafio com dois ou mais recursos disponíveis ao mesmo tempo e em nenhum desses desafios descreve dois recursos diferentes que concluem o desafio, cada um sozinho, anotar (indica o estado parcial; inclui o caso em que apenas um recurso conclui o desafio e o caso em que nenhum conclui sozinho e a conclusão exige a combinação de recursos, como chave e alavanca)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: mostra o que a interface oferece e o recurso que o jogador gravado seleciona, mas não mostra que um recurso não usado também conclui o desafio, e a ausência de escolha no vídeo não prova que o jogo não a oferece. Registrar, em cada desafio gravado, os recursos que a interface oferece ao mesmo tempo, o recurso que o jogador seleciona e como o desafio termina. Regra de desempate: se as fontes divergirem sobre um desafio, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre um desafio conta como sem código para esse desafio, e GDD que não descreve um desafio conta como sem GDD para esse desafio"
-        indicadores:
-          - "cada desafio gravado foi registrado com timestamp e com os recursos que a interface oferece ao mesmo tempo (mínimo 0 desafios)"
-          - "em ao menos um desafio registrado, a interface oferece dois ou mais recursos ao mesmo tempo e o jogador seleciona um deles"
-          - "o vídeo confirma que dois recursos são alternativos válidos quando o mesmo desafio é concluído com recursos diferentes, na mesma gravação ou em gravações distintas; o desafio concluído com um só recurso confirma apenas que esse recurso é válido"
-    escala:
-      atendido: "Em ao menos um desafio o jogador escolhe qual usar entre dois ou mais recursos alternativos válidos disponíveis ao mesmo tempo, nos termos do enunciado e das definições"
-      parcial: "Existe ao menos um desafio com dois ou mais recursos disponíveis ao mesmo tempo, mas em nenhum desses desafios dois recursos alternativos válidos levam à conclusão isoladamente, nos termos do enunciado e das definições (inclui o desafio em que apenas um dos recursos conclui o desafio e o desafio em que nenhum recurso o conclui sozinho e a conclusão exige a combinação de recursos)"
-      nao_atendido: "Em nenhum desafio o jogador escolhe entre dois ou mais recursos disponíveis ao mesmo tempo, nos termos do enunciado e das definições (inclui desafio com recurso único e desafio em que o jogo impõe o recurso)"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a lista de desafios com os recursos que o jogador pode selecionar em cada um. Registrar, em ao menos um desafio, dois ou mais recursos disponíveis ao mesmo tempo, que cada um desses recursos permite concluir o desafio sem os demais e que o jogador seleciona o recurso"
-      design: "Definir, em ao menos um desafio, dois ou mais recursos disponíveis ao mesmo tempo que levem, cada um sozinho, à mesma condição de conclusão do desafio, sem exigir o uso dos demais. Definir que o jogador selecione o recurso nesse desafio por ação explícita (menu, inventário, atalho ou interação), e não que o jogo o imponha"
-      codigo: "Acrescentar, em ao menos um desafio, recursos selecionáveis até que dois ou mais estejam disponíveis no mesmo estado do desafio. Alterar a condição de conclusão desse desafio para que seja satisfeita por cada um desses recursos sozinho, sem exigir o uso dos demais. Determinar o recurso usado nesse desafio pela entrada do jogador (menu, inventário, atalho ou interação), e não por seleção automática do jogo"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "recurso": "um objeto, ferramenta, item, habilidade ou abordagem (conjunto de ações) que o jogador seleciona por uma ação explícita (menu, inventário, atalho ou interação) para agir no desafio e cuja seleção muda as ações que ele executa ou o efeito delas; escolha só de aparência (cor, avatar) não é recurso, e alternativa de resposta de pergunta (múltipla escolha ou resposta digitada) não é recurso, pois é a própria resposta e não um meio de chegar a ela"
-        "recursos disponíveis ao mesmo tempo": "recursos que o jogador pode selecionar em um mesmo estado do desafio"
-        "recursos alternativos válidos": "dois ou mais recursos tais que cada um, usado sem os demais, permite satisfazer a mesma condição de conclusão do desafio; escolher entre desafios diferentes é tratado em D03 e acessar conteúdo opcional, dispensável para concluir a missão, é tratado em D25, e nenhum dos dois é escolha de recurso"
+indicador:
+  nome: "Escolha de recursos"
+  enunciado: "Em cada desafio o jogador escolhe qual usar entre dois ou mais recursos alternativos válidos disponíveis ao mesmo tempo"
+  forma: unidades
+  calculo: razao
+  unidade: desafio
+  numerador: "desafios em que o jogador escolhe entre dois ou mais recursos alternativos válidos disponíveis ao mesmo tempo"
+  denominador: "desafios"
+  cobertura: "desafios observados ÷ desafios existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [desafio, missao, minijogo, documentacao_equivalente]
+    locais:
+      "recurso": "um objeto, ferramenta, item, habilidade ou abordagem (conjunto de ações) que o jogador seleciona por uma ação explícita (menu, inventário, atalho ou interação) para agir no desafio e cuja seleção muda as ações que ele executa ou o efeito delas; a escolha só de aparência (cor, avatar) não é recurso, e a alternativa de resposta de pergunta (múltipla escolha ou resposta digitada) não é recurso, pois é a própria resposta e não um meio de chegar a ela"
+      "recursos disponíveis ao mesmo tempo": "recursos que o jogador pode selecionar em um mesmo estado do desafio"
+      "recursos alternativos válidos": "dois ou mais recursos tais que cada um, usado sem os demais, permite satisfazer a mesma condição de conclusão do desafio; os recursos que só concluem o desafio combinados (chave e alavanca) não são alternativos"
+      "escopo": "este indicador mede a escolha do meio de agir dentro do desafio: a escolha entre desafios é medida em D03, e o acesso a conteúdo opcional, dispensável para concluir a missão, em D25"
+  evidencia:
+    codigo:
+      procedimento: "Percorrer cada missão e cada minijogo e localizar os recursos que o jogador pode selecionar (inventário, menus de ferramentas, atalhos, objetos do jogo, seleção de abordagem). Para cada recurso, seguir os manipuladores de evento e as condições que levam à conclusão do desafio, e verificar se a condição de conclusão pode ser satisfeita por mais de um recurso, cada um sozinho, e se a seleção depende de entrada do jogador. Marcar cada desafio como tendo ou não escolha entre recursos alternativos válidos. O código mostra o total de desafios e decide também o desafio sem escolha"
+      sinais:
+        - "dois ou mais recursos estão disponíveis no mesmo estado do desafio"
+        - "cada um desses recursos, sozinho, leva à mesma condição de conclusão, sem exigir o uso dos demais"
+        - "a seleção do recurso é feita por ação explícita do jogador, e não definida automaticamente pelo jogo"
+        - "o desafio com recurso único, com recurso imposto pelo jogo, com um só recurso que conclui ou com recursos que só concluem combinados conta como observado e sem escolha"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente, para cada missão e minijogo, os recursos oferecidos ao jogador, se estão disponíveis ao mesmo tempo, se cada um permite concluir o desafio sozinho e se é o jogador quem seleciona. Marcar cada desafio descrito como tendo ou não escolha entre recursos alternativos válidos. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos"
+      sinais:
+        - "o documento descreve dois ou mais recursos disponíveis ao mesmo tempo no desafio"
+        - "o documento diz que cada recurso permite concluir o desafio sem os demais e que o jogador seleciona o recurso"
+        - "o desafio descrito com seus recursos, sem dizer se cada um conclui sozinho, conta como existente e não observado"
+    video:
+      procedimento: "Registrar, com o instante, em cada missão ou minijogo gravado, os recursos que a interface oferece ao mesmo tempo, o recurso que o jogador seleciona e como o desafio termina. O vídeo mostra que dois recursos são alternativos válidos quando o mesmo desafio é concluído com recursos diferentes, na mesma gravação ou em gravações distintas. O desafio concluído com um só recurso mostra apenas que esse recurso é válido e conta como não observado, assim como o desafio em que nenhuma escolha aparece: o vídeo, sozinho, não permite afirmar que o desafio não tem escolha"
+      sinais:
+        - "a interface oferece dois ou mais recursos ao mesmo tempo, e o jogador seleciona um deles"
+        - "o mesmo desafio aparece concluído com recursos diferentes"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a lista de desafios com os recursos que o jogador pode selecionar em cada um. Registrar, em cada desafio, os recursos disponíveis ao mesmo tempo, que cada um permite concluir o desafio sem os demais e que o jogador seleciona o recurso"
+    design: "Definir, em cada desafio sem escolha de recurso, dois ou mais recursos disponíveis ao mesmo tempo que levem, cada um sozinho, à mesma condição de conclusão do desafio, sem exigir o uso dos demais. Definir que o jogador selecione o recurso por ação explícita (menu, inventário, atalho ou interação), e não que o jogo o imponha"
+    codigo: "Acrescentar, em cada desafio sem escolha de recurso, recursos selecionáveis até que dois ou mais estejam disponíveis no mesmo estado do desafio. Alterar a condição de conclusão do desafio para que seja satisfeita por cada um desses recursos sozinho, sem exigir o uso dos demais. Determinar o recurso usado pela entrada do jogador (menu, inventário, atalho ou interação), e não por seleção automática do jogo"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D24 de Carvalho (2020), da categoria Autonomia. Decidir com que meio agir é parte de o jogador estar no centro do processo. O valor diz à equipe de desenvolvimento em quais desafios o jogo prescreve um único caminho de resolução."
+    validade: "Para Vigotski a atividade humana é mediada por instrumentos, e o sujeito se apropria deles ao escolhê-los e usá-los para resolver a tarefa; quando o jogo prescreve um único recurso, a escolha do meio de ação permanece com o sistema. O indicador operacionaliza «o jogador decide quais recursos utilizar» como o desafio em que dois ou mais recursos, disponíveis ao mesmo tempo, levam cada um sozinho à conclusão, e o jogador seleciona. Ele mede a existência da escolha; não mede se os recursos diferem em estratégia ou só em aparência de uso, nem se o jogador pondera a escolha. A escolha entre desafios (D03) e a de conteúdo opcional (D25) ficam fora."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios; em decidir o que é recurso, sobretudo quando a alternativa é uma abordagem e não um objeto; e em confirmar que cada recurso conclui o desafio sozinho, o que no vídeo exige ver o desafio concluído de dois modos. As definições de recurso e de recursos alternativos válidos tratam dos dois últimos. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: sempre há ao menos um desafio. Alcança os meios de agir dentro de cada missão e minijogo; a personalização de aparência e as alternativas de resposta de perguntas ficam de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada desafio que ganha um segundo recurso válido sobe o valor em 1 ÷ número de desafios. Tornar suficiente, sozinho, um recurso que só funcionava combinado tem o mesmo efeito."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Não distingue o desafio com dois recursos do desafio com dez, nem a alternativa que muda a estratégia da que só troca uma ferramenta por outra equivalente. Muda, sem que os desafios tenham mudado, quando o jogo é dividido em mais ou em menos missões; por isso a comparação entre versões deve olhar o numerador e o denominador."
+    transparencia_metodologica: "A fórmula e as definições de recurso, de disponibilidade ao mesmo tempo e de recursos alternativos válidos estão neste arquivo. Escolhas declaradas: o desafio conta por inteiro ou não conta; bastam dois recursos; os recursos que só concluem o desafio combinados não contam; o desafio que o vídeo mostra concluído de um só modo fica não observado, e não conta contra o jogo."
+    comunicabilidade: "Lê-se como «de cada 100 desafios do jogo, em tantos o jogador pode escolher entre dois ou mais meios de resolver». O relatório lista os desafios com escolha, com os recursos alternativos de cada um, e os desafios sem escolha."
+    factibilidade: "Com o código, o custo é médio a alto: é preciso seguir, em cada desafio, a condição de conclusão por recurso. Com o GDD, depende de o documento dizer que cada recurso basta sozinho. Com o vídeo, só conta o desafio gravado duas vezes com recursos diferentes, e a cobertura tende a ser baixa."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

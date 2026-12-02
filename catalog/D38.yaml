@@ -4,54 +4,57 @@ diretriz: "O jogo deve fornecer informações escritas ao jogador"
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D38.1
-    nivel: A
-    enunciado: "Cada missão tem instrução em forma escrita, e todo diálogo com NPC e toda descrição de objeto interativo que o jogo fornece têm forma escrita, isto é, texto na tela e não apenas áudio"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: alta
-      texto: "Em Vigotski, a linguagem escrita é um sistema de signos que medeia o pensamento e, ao contrário da fala, permanece disponível para releitura, o que apoia a memória mediada e a atenção voluntária do aprendiz ao longo da atividade. Instrução, diálogo ou descrição fornecidos só em áudio obrigam o jogador a reter o que ouviu, sem poder consultá-lo de novo. O conjunto mínimo (instruções de missão, diálogos com NPC e descrições de objetos interativos) é o conteúdo pelo qual o jogo media a ação do jogador, e produzir texto é papel do jogador, tratado em D09. Exibir texto em caixa de diálogo é recurso básico dos motores de jogo; viabilidade alta."
-    evidencia:
-      codigo:
-        procedimento: "Listar as instruções de missão, os diálogos com NPC e as descrições de objetos interativos, e em cada item verificar se existe texto exibido na tela (campo de texto, caixa de diálogo, legenda, imagem com texto) e se há áudio sem texto correspondente. Verificar se a legenda é ativável nas opções e se o texto contém as ações, nomes e números do áudio. Regra de desempate: se as fontes divergirem sobre um item, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o item conta como sem código para esse item, e GDD que não descreve o item conta como sem GDD para esse item; legenda que o código ou o GDD mostram ser ativável pelo jogador prevalece sobre vídeo gravado com a legenda desativada; o vídeo avalia só os itens que mostra, a ausência de diálogo ou descrição no vídeo não prova que o jogo não os tem, e sem item observado, o grau pelo vídeo é nao_atendido por falta de evidência, anotado como tal"
-        indicadores:
-          - "todas as missões foram listadas, cada uma com o recurso que fornece sua instrução (texto, áudio ou nenhum) (mínimo 1 missão)"
-          - "todos os diálogos com NPC e todas as descrições de objetos interativos existentes foram listados, cada um com o recurso de texto e o de áudio, se houver (mínimo 0 itens)"
-          - "cada item listado tem forma escrita, isto é, texto na tela que contém as ações, nomes e números do áudio do mesmo item, quando há áudio"
-          - "os itens listados sem forma escrita (só áudio, ou instrução de missão não fornecida) foram anotados (indica o estado parcial quando ao menos um item tem forma escrita)"
-      documentacao:
-        procedimento: "Verificar no GDD ou documento equivalente as instruções de cada missão, os diálogos com NPC e as descrições de objetos interativos e se cada um é descrito com texto na tela, só com áudio ou com ambos. Regra de desempate: se as fontes divergirem sobre um item, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o item conta como sem código para esse item, e GDD que não descreve o item conta como sem GDD para esse item; legenda que o código ou o GDD mostram ser ativável pelo jogador prevalece sobre vídeo gravado com a legenda desativada; o vídeo avalia só os itens que mostra, a ausência de diálogo ou descrição no vídeo não prova que o jogo não os tem, e sem item observado, o grau pelo vídeo é nao_atendido por falta de evidência, anotado como tal"
-        indicadores:
-          - "o GDD descreve a instrução de cada missão e o meio em que ela é fornecida (mínimo 1 missão)"
-          - "o GDD descreve os diálogos com NPC e as descrições de objetos interativos e o meio de cada um (mínimo 0 itens)"
-          - "o GDD descreve cada item listado com forma escrita; os itens descritos só com áudio, ou a missão sem instrução descrita, foram anotados (indica o estado parcial quando ao menos um item tem forma escrita)"
-      video:
-        procedimento: "O vídeo só confirma a evidência de código ou do GDD: a ausência de item no vídeo não prova que o jogo não o tem. Registrar, em cada missão gravada desde a abertura, a instrução (texto, áudio ou nenhum) e, nos diálogos e descrições exibidos, se há texto na tela, só áudio ou ambos, anotando quais ações, nomes e números cada meio informa. Regra de desempate: se as fontes divergirem sobre um item, vale o código; sem código, o GDD; sem ambos, o vídeo; código que existe mas não traz dado sobre o item conta como sem código para esse item, e GDD que não descreve o item conta como sem GDD para esse item; legenda que o código ou o GDD mostram ser ativável pelo jogador prevalece sobre vídeo gravado com a legenda desativada; o vídeo avalia só os itens que mostra, a ausência de diálogo ou descrição no vídeo não prova que o jogo não os tem, e sem item observado, o grau pelo vídeo é nao_atendido por falta de evidência, anotado como tal"
-        indicadores:
-          - "todas as instruções de missão, diálogos com NPC e descrições de objetos interativos exibidos no vídeo foram registrados, cada um com o meio (texto, áudio) e o instante (mínimo 0 itens)"
-          - "cada item registrado tem texto na tela que contém as ações, nomes e números do áudio do mesmo item"
-          - "os itens registrados sem texto na tela foram anotados, conferindo antes no código ou no GDD se há legenda ativável (indica o estado parcial quando ao menos um item tem forma escrita)"
-    escala:
-      atendido: "Existe ao menos um item avaliado e todos os itens avaliados têm forma escrita, nos termos do enunciado e das definições"
-      parcial: "Ao menos um item avaliado tem forma escrita, nos termos do enunciado e das definições, e ao menos outro item avaliado não tem (item sem forma escrita, nos termos do enunciado e das definições)"
-      nao_atendido: "Nenhum item avaliado tem forma escrita, nos termos do enunciado e das definições, ou não existe item avaliado"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente a instrução de cada missão, os diálogos com NPC e as descrições de objetos interativos. Registrar que cada um desses itens é fornecido com texto na tela que contém as ações, nomes e números do áudio do mesmo item, quando há áudio"
-      design: "Incluir, em cada missão sem instrução de missão, uma instrução em forma escrita, nos termos das definições. Incluir forma escrita em cada instrução de missão, diálogo com NPC e descrição de objeto interativo fornecidos só em áudio. Incluir no texto na tela de cada item as ações, nomes e números que o áudio do mesmo item informa e o texto omite"
-      codigo: "Acrescentar, em cada missão sem instrução, um campo de texto, caixa de diálogo ou painel que exiba a instrução da missão. Acrescentar texto na tela (caixa de diálogo, legenda ou painel) a cada instrução de missão, diálogo com NPC e descrição de objeto interativo que só toca áudio. Trocar o texto de cada item que omite ações, nomes ou números do áudio do mesmo item por um texto que os contenha"
-    depende_de: []
-    definicoes:
-      glossario: [missao, documentacao_equivalente]
-      locais:
-        "item do conjunto mínimo": "cada instrução de missão, cada diálogo com personagem não jogável (NPC) e cada descrição de objeto interativo"
-        "instrução de missão": "o conteúdo que o jogo fornece ao jogador, em texto ou em áudio, dizendo o que fazer na missão, uma por missão"
-        "diálogo com NPC": "a sequência de falas de um ou mais NPCs dirigidas ao jogador, iniciada por interação do jogador ou por evento da missão"
-        "objeto interativo": "um elemento do cenário sobre o qual o jogador pode agir (examinar, pegar, usar, acionar)"
-        "descrição de objeto interativo": "o conteúdo que o jogo fornece, em texto ou em áudio, quando o jogador interage com o objeto, dizendo o que o objeto é ou faz, e o texto que é apenas o nome do objeto ou da missão não é descrição nem instrução"
-        "forma escrita": "texto exibido na tela e legível sem áudio (balão, caixa de diálogo, painel, legenda, inclusive a legenda que o jogador pode ativar nas opções, e texto embutido em imagem) que contém todas as ações, nomes e números que o áudio do mesmo item informa; não contam como forma escrita o ícone, o pictograma, a ilustração e a animação sem texto"
-        "item sem forma escrita": "o item fornecido só em áudio (fala, narração ou som) e a instrução de missão que o jogo não fornece em forma alguma, e o diálogo ou a descrição que o jogo não fornece em forma alguma não é item, pois nada é fornecido"
-        "item avaliado": "o item sobre o qual há evidência: no código e no GDD, todo item existente ou descrito, incluindo a instrução de cada missão; no vídeo, só o item cuja apresentação foi gravada inteira (a instrução da missão cuja abertura foi gravada, e os diálogos e descrições exibidos no vídeo)"
-        "escopo": "este critério avalia só se o conteúdo fornecido existe por escrito: a produção de texto pelo jogador é tratada em D09"
-      termos_comuns:
-        "cenário": "em «elemento do cenário» (local objeto interativo), cenário está no sentido corrente de ambiente visual do jogo, e não no de cenário jogável (D29)"
+indicador:
+  nome: "Informação escrita"
+  enunciado: "Cada conteúdo fornecido ao jogador (instrução de missão, diálogo com personagem não jogável e descrição de objeto interativo) tem forma escrita, isto é, texto na tela e não apenas áudio"
+  forma: unidades
+  calculo: razao
+  unidade: conteudo_fornecido
+  numerador: "conteúdos fornecidos com forma escrita"
+  denominador: "conteúdos fornecidos"
+  cobertura: "conteúdos fornecidos observados ÷ conteúdos fornecidos existentes"
+  denominador_zero: null
+  definicoes:
+    glossario: [conteudo_fornecido, missao, objeto_interativo, documentacao_equivalente]
+    locais:
+      "forma escrita": "texto exibido na tela e legível sem áudio (balão, caixa de diálogo, painel, legenda, inclusive a legenda que o jogador pode ativar nas opções, e texto embutido em imagem) que contém todas as ações, nomes e números que o áudio do mesmo conteúdo informa; não contam como forma escrita o ícone, o pictograma, a ilustração e a animação sem texto"
+      "conteúdo sem forma escrita": "o que o jogo fornece só em áudio (fala, narração ou som) e a instrução de missão que o jogo não fornece em forma alguma"
+      "escopo": "este indicador mede só se o que o jogo fornece existe por escrito: a produção de texto pelo jogador é medida em D09"
+  evidencia:
+    codigo:
+      procedimento: "Listar a instrução de cada missão, os diálogos com personagem não jogável e as descrições de objetos interativos. Em cada conteúdo fornecido, verificar se existe texto exibido na tela (campo de texto, caixa de diálogo, legenda, imagem com texto) e se há áudio sem texto correspondente. Verificar se a legenda é ativável nas opções e se o texto contém as ações, os nomes e os números do áudio. A missão sem instrução entra na lista como instrução não fornecida. O código mostra o total de conteúdos fornecidos"
+      sinais:
+        - "o conteúdo tem texto na tela que contém as ações, os nomes e os números do áudio do mesmo conteúdo, quando há áudio: tem forma escrita"
+        - "o conteúdo só toca áudio, sem texto nem legenda ativável, ou a missão não tem instrução: não tem forma escrita"
+        - "a legenda ativável pelo jogador nas opções vale como forma escrita"
+    documentacao:
+      procedimento: "Verificar no GDD ou documento equivalente a instrução de cada missão, os diálogos com personagem não jogável e as descrições de objetos interativos, e se cada um é descrito com texto na tela, só com áudio ou com ambos. O documento mostra o total de conteúdos fornecidos quando lista todas as missões, todos os diálogos e todas as descrições"
+      sinais:
+        - "o documento descreve o conteúdo com texto na tela: tem forma escrita"
+        - "o documento descreve o conteúdo só com áudio, ou descreve a missão sem instrução: não tem forma escrita"
+        - "o conteúdo citado sem o meio em que é fornecido conta como existente e não observado"
+    video:
+      procedimento: "Registrar, com o instante, em cada missão gravada desde a abertura, a instrução (texto, áudio ou nenhuma) e, nos diálogos e descrições exibidos, se há texto na tela, só áudio ou ambos, anotando quais ações, nomes e números cada meio informa. O vídeo só mostra os diálogos e as descrições que o jogador gravado acionou: os demais ficam como não observados, e sem código ou documentação o total de conteúdos fornecidos é desconhecido. Antes de marcar um conteúdo como sem forma escrita, conferir no código ou na documentação se há legenda ativável; sem essas fontes, vale o que o vídeo mostra"
+      sinais:
+        - "o conteúdo aparece com texto na tela que contém as ações, os nomes e os números do áudio: tem forma escrita"
+        - "o conteúdo é só falado ou narrado, sem texto na tela: não tem forma escrita"
+        - "a missão gravada desde a abertura até a primeira ação, sem instrução em texto nem em áudio: instrução não fornecida, sem forma escrita"
+        - "o conteúdo cuja apresentação não foi gravada inteira fica como não observado"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente a instrução de cada missão, os diálogos com personagem não jogável e as descrições de objetos interativos. Registrar que cada um deles é fornecido com texto na tela que contém as ações, os nomes e os números do áudio do mesmo conteúdo, quando há áudio"
+    design: "Incluir, em cada missão sem instrução, uma instrução em forma escrita, nos termos das definições. Incluir forma escrita em cada instrução de missão, diálogo com personagem não jogável e descrição de objeto interativo fornecidos só em áudio. Incluir no texto na tela de cada conteúdo as ações, os nomes e os números que o áudio informa e o texto omite"
+    codigo: "Acrescentar, em cada missão sem instrução, um campo de texto, caixa de diálogo ou painel que exiba a instrução da missão. Acrescentar texto na tela (caixa de diálogo, legenda ou painel) a cada instrução de missão, diálogo com personagem não jogável e descrição de objeto interativo que só toca áudio. Trocar o texto de cada conteúdo que omite ações, nomes ou números do áudio por um texto que os contenha"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D38 de Carvalho (2020), única da categoria Linguagem. O que o jogo diz por escrito fica disponível para releitura; o que diz só em áudio depende da memória de quem ouviu. O valor diz à equipe de desenvolvimento quais instruções, diálogos e descrições existem só em áudio, ou não existem, e ao professor quanto o jogo expõe o aluno à linguagem escrita."
+    validade: "Em Vigotski, a linguagem escrita é um sistema de signos que medeia o pensamento e, ao contrário da fala, permanece disponível para releitura, o que apoia a memória mediada e a atenção voluntária do aprendiz ao longo da atividade. Instrução, diálogo ou descrição fornecidos só em áudio obrigam o jogador a reter o que ouviu, sem poder consultá-lo de novo. O indicador operacionaliza «fornecer informações escritas» sobre o conteúdo pelo qual o jogo media a ação do jogador: a instrução de cada missão, os diálogos com personagem não jogável e as descrições de objetos interativos. Ele mede se o texto existe e cobre o que o áudio informa; não mede se o texto é correto, adequado ao leitor ou lido. O texto de menus, placares e mensagens de resposta à ação fica de fora, e a escrita do próprio jogador é medida em D09."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos diálogos (onde termina uma sequência de falas e começa outra); em decidir se um texto é descrição de objeto ou só o nome dele; e em decidir se o texto na tela contém todas as ações, nomes e números do áudio. As definições de conteúdo fornecido e de forma escrita tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: a instrução conta uma por missão, mesmo quando o jogo não a fornece, de modo que sempre há ao menos um conteúdo no denominador. O jogo sem diálogos nem descrições é medido só pelas instruções de missão. Não alcança outros textos do jogo (menus, placares, mensagens de resposta à ação)."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada conteúdo que ganha texto na tela sobe o valor em 1 ÷ número de conteúdos fornecidos. No jogo com muitos diálogos e descrições, cada um pesa pouco; no jogo sem eles, cada instrução de missão pesa muito."
+    especificidade: "O valor não muda com gráficos nem com dificuldade. Sobe, sem que o jogador receba mais informação escrita, quando o jogo remove um diálogo ou uma descrição que só existia em áudio, porque o que não é fornecido não entra na conta; a instrução de missão não tem essa saída, porque conta mesmo quando falta. O jogo todo em texto, sem áudio algum, sai com 100%. Por isso a comparação entre versões deve olhar o numerador e o denominador, e não só o percentual."
+    transparencia_metodologica: "A fórmula e a definição de forma escrita estão neste arquivo, e a de conteúdo fornecido, em catalog/definicoes.yaml. Escolhas declaradas: instruções, diálogos e descrições entram em uma só razão, com peso igual por conteúdo, e não em três razões; a missão sem instrução conta contra o jogo, e o diálogo ou a descrição ausente não conta; a legenda ativável vale como forma escrita; o texto que omite ações, nomes ou números do áudio não vale."
+    comunicabilidade: "Lê-se como «de cada 100 instruções, diálogos e descrições que o jogo fornece, tantos estão por escrito na tela». O relatório lista os conteúdos sem forma escrita, com a prova de cada um."
+    factibilidade: "Com o código, o custo é médio: os textos se listam por busca, mas é preciso parear cada áudio com o seu texto. Com o GDD, depende de o documento dizer o meio de cada conteúdo. Com o vídeo, só se observam os diálogos e as descrições que o jogador gravado acionou, o total continua desconhecido, e a gravação com a legenda desativada pode esconder a forma escrita."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por conteúdo fornecido e, agrupando, por tipo (instrução, diálogo, descrição) e por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

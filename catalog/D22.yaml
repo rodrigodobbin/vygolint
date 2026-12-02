@@ -4,72 +4,69 @@ diretriz: "O jogo, quando aplicado em sala de aula, cria oportunidades para o pr
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: "Somente quando o jogo é aplicado em sala de aula"
-criterios:
-  - id: D22.1
-    nivel: AA
-    enunciado: "A documentação descreve, para cada desafio, ao menos um momento de mediação, isto é, um ponto da sessão com a intervenção do professor prevista e o objetivo de aprendizagem que ela trabalha"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: alta
-      texto: "Na zona de desenvolvimento proximal, o professor é o outro mais experiente que ajusta o apoio ao que o aluno ainda não faz sozinho, e a mediação fora do jogo é a leitura de D22 adotada também em D06. A exigência de um momento por desafio é uma convenção operacional do vygolint: cada desafio tem objetivo de aprendizagem e dificuldade próprios, e uma intervenção descrita para um desafio não prevê a ajuda de que outro precisa. A essencialidade é média porque o jogo também medeia por si (D17 a D21). Escrever momentos de intervenção em um guia ou no GDD não exige mudança no jogo; viabilidade alta."
-    evidencia:
-      codigo: null
-      documentacao:
-        procedimento: "Listar os desafios descritos na documentação e, para cada um, localizar os momentos de mediação descritos, verificando os três elementos de cada momento: o ponto da sessão, a intervenção do professor e o objetivo de aprendizagem"
-        indicadores:
-          - "todos os desafios descritos na documentação foram listados (mínimo 1)"
-          - "cada desafio listado tem ao menos um momento de mediação descrito com os três elementos: ponto da sessão, intervenção do professor e objetivo de aprendizagem"
-          - "o objetivo de aprendizagem citado em cada momento de mediação consta da lista de objetivos de aprendizagem da documentação"
-      video: null
-    escala:
-      atendido: "Todos os desafios descritos na documentação têm ao menos um momento de mediação, nos termos do enunciado e das definições"
-      parcial: "Ao menos um desafio descrito na documentação tem ao menos um momento de mediação, nos termos do enunciado e das definições, e ao menos outro desafio não tem"
-      nao_atendido: "Nenhum desafio descrito na documentação tem momento de mediação, nos termos do enunciado e das definições"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente, para cada desafio, ao menos um momento de mediação com o ponto da sessão, a intervenção do professor prevista nesse ponto e o objetivo de aprendizagem que essa intervenção trabalha, escolhido da lista de objetivos de aprendizagem do documento"
-      design: "Definir, para cada desafio, ao menos um ponto da sessão em sala de aula (ao falhar no desafio, ao concluí-lo ou em pausa indicada) em que o professor intervém. Definir, para cada um desses pontos, a intervenção do professor (perguntar, explicar, orientar ou discutir o resultado) e o objetivo de aprendizagem que essa intervenção trabalha"
-      codigo: null
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "documentação": "o GDD ou documento equivalente"
-        "intervenção do professor": "uma ação do professor sobre os jogadores durante a sessão, em sala de aula, dentro ou fora do jogo, presencialmente ou por qualquer canal (perguntar, explicar, orientar ou discutir o resultado), e não exige canal de comunicação dentro do jogo (D06 e D07)"
-        "momento de mediação": "um ponto da sessão que a documentação identifica (por exemplo, ao falhar no desafio, ao concluí-lo ou em pausa indicada), com a intervenção do professor prevista nesse ponto e o objetivo de aprendizagem que a intervenção trabalha; descrição que cite só o ponto, sem a intervenção do professor ou sem o objetivo de aprendizagem, não é momento de mediação"
-  - id: D22.2
-    nivel: AAA
-    enunciado: "O jogo oferece ao professor um recurso de acompanhamento que mostra, por jogador ou por grupo, o resultado por desafio e ao menos um dado de dificuldade"
-    nivel_justificativa:
-      essencialidade: media
-      viabilidade: baixa
-      texto: "A mediação do professor na zona de desenvolvimento proximal depende de saber o que cada aluno já faz sozinho e onde precisa de ajuda; com uma turma inteira jogando, o professor não observa cada jogador, e um registro de resultado e de dificuldade por desafio indica onde intervir. A essencialidade é média porque o professor pode mediar por observação direta, que D22.1 já trata. Viabilidade baixa: exige guardar registros por jogador além da sessão e uma tela ou exportação própria para o professor, que a maioria dos jogos educacionais não tem."
-    evidencia:
-      codigo:
-        procedimento: "Procurar telas, rotas, funções ou exportações restritas ao professor (perfil de professor, senha ou modo docente) que leiam registros por jogador ou por grupo, e listar os campos que elas exibem ou exportam. Verificar se há resultado por desafio e ao menos um dado de dificuldade por jogador ou grupo. Regra de desempate: se o código e a documentação divergirem sobre o recurso, vale o código; sem código, a documentação; código que existe mas não traz dado sobre o recurso conta como sem código para esse recurso, e documentação que não o descreve conta como sem documentação para esse recurso"
-        indicadores:
-          - "o recurso de acompanhamento foi localizado, com a tela, rota, função ou exportação que o implementa e a restrição de acesso ao professor (mínimo 0 recursos)"
-          - "o recurso lista dados por jogador ou por grupo, e não apenas agregados da turma"
-          - "o recurso lista o resultado por desafio e ao menos um dado de dificuldade (indica o estado atendido); se lista só um dos dois, indica o estado parcial"
-      documentacao:
-        procedimento: "Verificar na documentação a descrição de tela, painel ou relatório para o professor e dos campos que ele traz por jogador ou por grupo. Regra de desempate: se o código e a documentação divergirem sobre o recurso, vale o código; sem código, a documentação; código que existe mas não traz dado sobre o recurso conta como sem código para esse recurso, e documentação que não o descreve conta como sem documentação para esse recurso"
-        indicadores:
-          - "a documentação descreve o recurso de acompanhamento, quem o acessa e como é acessado (mínimo 0 recursos)"
-          - "a documentação lista os campos do recurso e indica que são por jogador ou por grupo"
-          - "os campos listados incluem o resultado por desafio e ao menos um dado de dificuldade (indica o estado atendido); se incluem só um dos dois, indica o estado parcial"
-      video: null
-    escala:
-      atendido: "O jogo oferece recurso de acompanhamento do professor que mostra, por jogador ou por grupo, o resultado por desafio e ao menos um dado de dificuldade, nos termos do enunciado e das definições"
-      parcial: "O jogo oferece recurso de acompanhamento do professor que mostra dados por jogador ou por grupo e inclui o resultado por desafio ou um dado de dificuldade, mas não os dois, nos termos do enunciado e das definições"
-      nao_atendido: "O jogo não oferece recurso de acompanhamento do professor, ou o recurso mostra apenas agregados da turma, ou mostra dados por jogador ou por grupo sem resultado por desafio nem dado de dificuldade, nos termos do enunciado e das definições"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente o recurso de acompanhamento do professor, quem o acessa e como é acessado. Registrar os campos do recurso, indicando que são por jogador ou por grupo e que incluem o resultado por desafio e ao menos um dado de dificuldade (número de tentativas, lista de erros ou tempo gasto em cada desafio)"
-      design: "Definir uma tela, painel ou relatório destinado ao professor que mostre, por jogador ou por grupo, e não apenas em agregados da turma, o resultado por desafio e ao menos um dado de dificuldade (número de tentativas, lista de erros ou tempo gasto em cada desafio)"
-      codigo: "Acrescentar uma tela, rota, função ou exportação com acesso restrito ao professor (perfil de professor, senha ou modo docente). Gravar, por jogador ou por grupo, o resultado por desafio e ao menos um dado de dificuldade (número de tentativas, lista de erros ou tempo gasto em cada desafio). Exibir ou exportar nesse recurso esses dados por jogador ou por grupo, e não apenas agregados da turma"
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente]
-      locais:
-        "documentação": "o GDD ou documento equivalente"
-        "recurso de acompanhamento do professor": "uma tela, painel ou relatório (exibido no jogo ou em outra ferramenta, ou exportado em arquivo) destinado ao professor, e não ao jogador, que mostra dados por jogador ou por grupo, e não apenas agregados da turma"
-        "resultado por desafio": "o registro de se o jogador ou o grupo concluiu cada desafio"
-        "dado de dificuldade": "o número de tentativas, a lista de erros ou o tempo gasto em cada desafio"
+indicador:
+  nome: "Professor como mediador"
+  enunciado: "O GDD ou documento equivalente descreve, para cada desafio, ao menos um momento de mediação do professor, e o jogo oferece ao professor um recurso de acompanhamento que mostra, por jogador ou por grupo, o resultado por desafio e ao menos um dado de dificuldade"
+  calculo: media_de_partes
+  partes:
+    - chave: momentos
+      nome: "Momentos de mediação documentados"
+      forma: unidades
+      unidade: desafio
+      numerador: "desafios com ao menos um momento de mediação descrito no GDD ou documento equivalente"
+      denominador: "desafios"
+      denominador_zero: null
+    - chave: painel
+      nome: "Recurso de acompanhamento do professor"
+      forma: componentes
+      componentes:
+        - chave: resultado_por_desafio
+          texto: "o recurso de acompanhamento do professor mostra, por jogador ou por grupo, o resultado por desafio"
+        - chave: dado_de_dificuldade
+          texto: "o recurso de acompanhamento do professor mostra, por jogador ou por grupo, ao menos um dado de dificuldade"
+      justificativa_da_forma: "O recurso de acompanhamento é do jogo inteiro: existe ou não existe, e não varia de um desafio para outro. Contado por desafio, o valor seria sempre 0% ou 100%. Os dois componentes são os dois dados de que o professor precisa para saber onde intervir, e a parte assume 0%, 50% ou 100%"
+  cobertura: "média das coberturas das duas partes: desafios observados ÷ desafios existentes, e componentes decididos ÷ 2; o componente está decidido quando alguma fonte o mostra presente, ou quando o código ou a documentação permitem afirmar que está ausente"
+  definicoes:
+    glossario: [desafio, missao, minijogo, objetivo_de_aprendizagem, documentacao_equivalente]
+    locais:
+      "intervenção do professor": "uma ação do professor sobre os jogadores durante a sessão, em sala de aula, dentro ou fora do jogo, presencialmente ou por qualquer canal (perguntar, explicar, orientar ou discutir o resultado); não exige canal de comunicação dentro do jogo (D06 e D07)"
+      "momento de mediação": "um ponto da sessão que o GDD ou documento equivalente identifica (por exemplo, ao falhar no desafio, ao concluí-lo ou em pausa indicada), com a intervenção do professor prevista nesse ponto e o objetivo de aprendizagem que a intervenção trabalha; a descrição que cita só o ponto, sem a intervenção do professor ou sem o objetivo de aprendizagem, não é momento de mediação"
+      "recurso de acompanhamento do professor": "uma tela, painel ou relatório (exibido no jogo ou em outra ferramenta, ou exportado em arquivo) destinado ao professor, e não ao jogador, que mostra dados por jogador ou por grupo, e não apenas agregados da turma"
+      "resultado por desafio": "o registro de se o jogador ou o grupo concluiu cada desafio"
+      "dado de dificuldade": "o número de tentativas, a lista de ações incorretas ou o tempo gasto em cada desafio"
+      "desafio observado na primeira parte": "o momento de mediação só existe quando está escrito; por isso, lido o GDD ou documento equivalente, todo desafio do jogo está observado: tem momento de mediação descrito ou não tem, inclusive o desafio que o documento não cita"
+  evidencia:
+    codigo:
+      procedimento: "O código só é fonte da segunda parte. Procurar telas, rotas, funções ou exportações restritas ao professor (perfil de professor, senha ou modo docente) que leiam registros por jogador ou por grupo, e listar os campos que elas exibem ou exportam. Marcar cada um dos dois componentes como presente ou ausente. O código decide os dois componentes; sem recurso de acompanhamento no código, os dois estão ausentes"
+      sinais:
+        - "existe tela, rota, função ou exportação com acesso restrito ao professor"
+        - "o recurso lista dados por jogador ou por grupo, e não apenas agregados da turma"
+        - "entre os campos há o resultado por desafio: primeiro componente presente"
+        - "entre os campos há número de tentativas, lista de ações incorretas ou tempo gasto por desafio: segundo componente presente"
+        - "o recurso só mostra agregados da turma: os dois componentes estão ausentes"
+    documentacao:
+      procedimento: "Fazer dois levantamentos no GDD ou documento equivalente. Momentos de mediação: listar as missões e os minijogos e, para cada desafio, localizar os momentos de mediação descritos, verificando os três elementos de cada um (o ponto da sessão, a intervenção do professor e o objetivo de aprendizagem). Recurso de acompanhamento: localizar a descrição de tela, painel ou relatório para o professor e os campos que ele traz por jogador ou por grupo, e marcar cada componente como presente ou ausente. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos; o documento que descreve o recurso decide os dois componentes, e o que não o menciona não decide nenhum"
+      sinais:
+        - "o momento de mediação traz os três elementos: ponto da sessão, intervenção do professor e objetivo de aprendizagem"
+        - "o objetivo de aprendizagem citado no momento de mediação consta da lista de objetivos de aprendizagem do documento"
+        - "o documento descreve o recurso de acompanhamento, quem o acessa e como é acessado"
+        - "os campos descritos são por jogador ou por grupo e incluem o resultado por desafio, um dado de dificuldade ou os dois"
+    video: null
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente, para cada desafio, ao menos um momento de mediação com o ponto da sessão, a intervenção do professor prevista nesse ponto e o objetivo de aprendizagem que essa intervenção trabalha, escolhido da lista de objetivos de aprendizagem do documento. Registrar o recurso de acompanhamento do professor, quem o acessa, como é acessado e os campos que traz por jogador ou por grupo, entre eles o resultado por desafio e ao menos um dado de dificuldade"
+    design: "Definir, para cada desafio, ao menos um ponto da sessão em sala de aula (ao falhar no desafio, ao concluí-lo ou em pausa indicada) em que o professor intervém, a intervenção (perguntar, explicar, orientar ou discutir o resultado) e o objetivo de aprendizagem que ela trabalha. Definir uma tela, painel ou relatório destinado ao professor que mostre, por jogador ou por grupo, e não apenas em agregados da turma, o resultado por desafio e ao menos um dado de dificuldade (número de tentativas, lista de ações incorretas ou tempo gasto em cada desafio)"
+    codigo: "Acrescentar uma tela, rota, função ou exportação com acesso restrito ao professor (perfil de professor, senha ou modo docente). Gravar, por jogador ou por grupo, o resultado por desafio e ao menos um dado de dificuldade (número de tentativas, lista de ações incorretas ou tempo gasto em cada desafio). Exibir ou exportar nesse recurso esses dados por jogador ou por grupo, e não apenas agregados da turma"
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D22 de Carvalho (2020), da categoria Mediação, e só é calculado quando o jogo é aplicado em sala de aula. O professor é o mediador que o jogo não substitui. O valor, lido com as duas partes, diz à equipe de desenvolvimento se o material prepara a intervenção do professor e se o jogo lhe dá os dados para intervir, e diz ao professor o que ele pode esperar do jogo em aula."
+    validade: "Na zona de desenvolvimento proximal, o professor é o outro mais experiente que ajusta o apoio ao que o aluno ainda não faz sozinho, e essa mediação pode ocorrer fora do jogo. Ela depende de saber o que cada aluno já faz sozinho e onde precisa de ajuda; com uma turma inteira jogando, o professor não observa cada jogador, e um registro de resultado e de dificuldade por desafio indica onde intervir. O indicador operacionaliza «criar oportunidades para o professor atuar como mediador» em duas razões de peso igual: os desafios com momento de mediação escrito e os componentes do recurso de acompanhamento. A exigência de um momento por desafio é convenção operacional do vygolint: cada desafio tem objetivo de aprendizagem e dificuldade próprios, e a intervenção descrita para um não prevê a ajuda de que outro precisa. O indicador mede o que o material e o jogo oferecem; não mede se o professor intervém nem a qualidade da intervenção."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios; em aceitar como momento de mediação uma descrição em que a intervenção ou o objetivo de aprendizagem está implícito; e em decidir se um campo do recurso é dado de dificuldade. As definições locais tratam dos dois últimos. Os componentes do recurso são verificáveis no código, e a divergência esperada neles é pequena. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança só o jogo com uso declarado em sala de aula; fora desse contexto o indicador não é calculado e não entra no índice da categoria. No jogo alcançado, a primeira parte trata de todos os desafios e a segunda, do jogo inteiro. A mediação que o professor faz sem apoio do material e do jogo fica de fora."
+    sensibilidade: "Cada parte responde à mudança correspondente. Escrever o momento de mediação de um desafio sobe o valor em 1 ÷ (2 × número de desafios). Cada componente acrescentado ao recurso de acompanhamento sobe o valor em 25 pontos percentuais."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. A primeira parte sobe com texto escrito no documento, sem nenhuma mudança no jogo: mede a preparação do material, e não o jogo. A média esconde a origem do valor: 50% tanto pode ser um guia completo sem recurso de acompanhamento como o contrário; por isso o relatório mostra as duas partes."
+    transparencia_metodologica: "As duas razões, os dois componentes, a justificativa da forma e as definições estão neste arquivo. Escolhas declaradas: as duas partes pesam igual; pede-se um momento de mediação por desafio; o momento só conta com ponto da sessão, intervenção e objetivo de aprendizagem; o desafio que o documento não cita conta como sem momento; o recurso que só mostra agregados da turma não conta."
+    comunicabilidade: "Lê-se melhor pelas partes: «tantos por cento dos desafios têm intervenção do professor prevista por escrito; o recurso de acompanhamento tem tantos dos 2 dados de que o professor precisa». O valor do indicador é a média das duas."
+    factibilidade: "A primeira parte só se obtém com o GDD ou documento equivalente, e o custo é baixo: basta ler o guia do professor. A segunda se obtém com o código, a custo baixo, ou com a descrição do recurso no documento. O vídeo não é fonte deste indicador."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe nas duas partes e, dentro delas, por desafio e por componente. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

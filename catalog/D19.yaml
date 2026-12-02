@@ -4,45 +4,61 @@ diretriz: "Os desafios devem proporcionar o desenvolvimento de competências no 
 fonte: "Carvalho (2020), Quadro 3"
 modalidade: deve
 aplicabilidade: null
-criterios:
-  - id: D19.1
-    nivel: A
-    enunciado: "Cada desafio exige ao menos duas das funções psicológicas superiores memória, atenção voluntária, planejamento, linguagem e formação de conceitos, cada uma por um elemento diferente do desafio"
-    nivel_justificativa:
-      essencialidade: alta
-      viabilidade: media
-      texto: "Para Vigotski, as funções psicológicas superiores (memória mediada, atenção voluntária, pensamento em conceitos, linguagem, planejamento) se formam pelo uso de instrumentos e signos como mediadores e se desenvolvem na atividade que as exige. Um desafio que pede só reação imediata ou reprodução de uma resposta não exige o uso dessas ferramentas mentais. O limite de duas funções é uma convenção operacional do vygolint: Vigotski trata as funções superiores como sistemas inter-relacionados, e uma função isolada também é exigida por tarefas de reprodução, como memorizar e repetir. Viabilidade média: exige projetar cada desafio com elementos que exijam as funções e registrá-los no GDD."
-    evidencia:
-      codigo: null
-      documentacao:
-        procedimento: "Listar no GDD ou documento equivalente cada desafio e, para cada função que o documento declara, verificar se ele descreve o elemento do desafio que a exige e se esse elemento atende ao teste da definição; a função só conta se o elemento descrito atende ao teste, e não basta o documento nomear a função. Regra de desempate: se o GDD e o vídeo divergirem sobre um desafio gravado, vale o vídeo, que mostra o desafio como é jogado; desafio não gravado vale pelo GDD, e GDD que não descreve o desafio conta como sem GDD para esse desafio"
-        indicadores:
-          - "todos os desafios foram listados (mínimo 1)"
-          - "cada desafio listado nomeia ao menos duas funções e descreve, para cada uma, o elemento que a exige (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar)"
-          - "o elemento descrito para cada função atende ao teste da definição e não é o mesmo elemento descrito para outra função do mesmo desafio"
-      video:
-        procedimento: "Assistir a cada desafio gravado e registrar, com timestamp, os elementos que atendem ao teste de cada função: a informação exibida e depois oculta antes da ação em que é usada, os estímulos simultâneos sem destaque, as ações dependentes sem sequência ditada, o texto ou a fala que define a ação, os objetos ou exemplos a classificar. A classificação depende da estrutura do desafio mostrada na interface, e não do desempenho do jogador gravado. Regra de desempate: se o GDD e o vídeo divergirem sobre um desafio gravado, vale o vídeo, que mostra o desafio como é jogado; desafio não gravado vale pelo GDD, e GDD que não descreve o desafio conta como sem GDD para esse desafio"
-        indicadores:
-          - "todos os desafios presentes no vídeo foram registrados (mínimo 1)"
-          - "para cada desafio registrado, foram anotados os elementos que atendem ao teste de cada função, com timestamp"
-          - "cada desafio registrado tem elementos diferentes para ao menos duas funções, nos termos da definição"
-    escala:
-      atendido: "Todos os desafios documentados ou gravados exigem ao menos duas funções psicológicas superiores, nos termos do enunciado e das definições"
-      parcial: "Ao menos um desafio documentado ou gravado exige ao menos duas funções psicológicas superiores, nos termos do enunciado e das definições, e ao menos outro exige menos de duas"
-      nao_atendido: "Nenhum desafio documentado ou gravado exige ao menos duas funções psicológicas superiores, nos termos do enunciado e das definições"
-    recomendacao:
-      documentacao: "Registrar no GDD ou documento equivalente cada desafio e ao menos duas das funções psicológicas superiores (memória, atenção voluntária, planejamento, linguagem e formação de conceitos) que o desafio exige. Registrar, para cada uma dessas funções, o elemento do desafio que a exige (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), diferente do elemento de outra função do mesmo desafio"
-      design: "Definir, em cada desafio que exige menos de duas funções psicológicas superiores, um elemento diferente para cada uma de ao menos duas das funções memória, atenção voluntária, planejamento, linguagem ou formação de conceitos, nos termos das definições, sem o qual o desafio não pode ser concluído"
-      codigo: null
-    depende_de: []
-    definicoes:
-      glossario: [missao, minijogo, desafio, documentacao_equivalente, objetivo_de_aprendizagem]
-      locais:
-        "funções psicológicas superiores avaliadas": "cinco, e uma função é exigida por um desafio quando ele não pode ser concluído sem a operação descrita"
-        "memória": "usar, na ação exigida, informação que o jogo exibiu antes e que deixou de estar visível ou audível no momento da ação"
-        "atenção voluntária": "identificar, entre dois ou mais estímulos exibidos ao mesmo tempo (objetos, sons ou trechos de texto), o estímulo que a ação correta exige usar, sem que o jogo o destaque ou o indique"
-        "planejamento": "escolher e ordenar, antes de agir, ao menos duas ações dependentes entre si (a segunda só é possível, ou só tem efeito, depois da primeira), sem que o jogo dite a sequência passo a passo"
-        "linguagem": "obter de texto ou fala a informação que define qual ação resolve o desafio (e não apenas como operar os controles), ou produzir texto ou fala que o jogo usa ou avalia"
-        "formação de conceitos": "classificar, comparar ou agrupar objetos, situações ou exemplos segundo um conceito dos objetivos de aprendizagem, ou aplicar esse conceito a um caso novo, de modo que a ação correta depende da propriedade do conceito"
-        "um elemento por função": "cada função conta por um elemento do desafio próprio dela, e um mesmo elemento não conta para duas funções"
-        "exigir duas funções": "atender ao teste de duas das cinco funções, cada uma por um elemento diferente do mesmo desafio"
+indicador:
+  nome: "Ferramentas mentais"
+  enunciado: "Cada desafio exige as cinco funções psicológicas superiores avaliadas (memória, atenção voluntária, planejamento, linguagem e formação de conceitos), cada uma por um elemento diferente do desafio"
+  forma: unidades
+  calculo: media_por_unidade
+  unidade: desafio
+  componentes:
+    - chave: memoria
+      texto: "memória: o desafio exige usar, na ação pedida, informação que o jogo exibiu antes e que deixou de estar visível ou audível no momento da ação"
+    - chave: atencao_voluntaria
+      texto: "atenção voluntária: o desafio exige identificar, entre dois ou mais estímulos exibidos ao mesmo tempo (objetos, sons ou trechos de texto), o estímulo que a ação correta exige usar, sem que o jogo o destaque ou o indique"
+    - chave: planejamento
+      texto: "planejamento: o desafio exige escolher e ordenar, antes de agir, ao menos duas ações dependentes entre si (a segunda só é possível, ou só tem efeito, depois da primeira), sem que o jogo dite a sequência passo a passo"
+    - chave: linguagem
+      texto: "linguagem: o desafio exige obter de texto ou fala a informação que define qual ação o resolve (e não apenas como operar os controles), ou produzir texto ou fala que o jogo usa ou avalia"
+    - chave: formacao_de_conceitos
+      texto: "formação de conceitos: o desafio exige classificar, comparar ou agrupar objetos, situações ou exemplos segundo um conceito dos objetivos de aprendizagem, ou aplicar esse conceito a um caso novo, de modo que a ação correta depende da propriedade do conceito"
+  cobertura: "desafios observados ÷ desafios existentes; o desafio está observado quando a fonte o descreve ou o mostra a ponto de decidir as cinco funções"
+  denominador_zero: null
+  definicoes:
+    glossario: [desafio, missao, minijogo, objetivo_de_aprendizagem, documentacao_equivalente]
+    locais:
+      "função exigida": "a função é exigida por um desafio quando ele não pode ser concluído sem a operação descrita no componente"
+      "um elemento por função": "cada função conta por um elemento do desafio próprio dela (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), e um mesmo elemento não conta para duas funções"
+      "razão do desafio": "funções exigidas pelo desafio ÷ 5; o valor do indicador é a média das razões dos desafios observados"
+      "formação de conceitos sem lista": "quando nenhuma fonte fornecida traz a lista de objetivos de aprendizagem, o componente formação de conceitos não pode ser decidido como presente nem como ausente; o desafio fica com um componente por decidir e conta como não observado"
+  evidencia:
+    codigo: null
+    documentacao:
+      procedimento: "Listar no GDD ou documento equivalente cada missão e cada minijogo. Para cada desafio e para cada uma das cinco funções, verificar se o documento descreve o elemento do desafio que a exige e se esse elemento atende ao teste do componente, e marcar a função como exigida ou não. Não basta o documento nomear a função. O documento mostra o total de desafios quando lista todas as missões e todos os minijogos"
+      sinais:
+        - "o documento descreve o elemento que exige a função: informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar"
+        - "o elemento descrito atende ao teste do componente e não é o mesmo elemento descrito para outra função do mesmo desafio"
+        - "o desafio citado só pelo nome, sem a descrição do que o jogador faz, conta como existente e não observado"
+    video:
+      procedimento: "Assistir a cada missão e minijogo gravados e registrar, com o instante, os elementos que atendem ao teste de cada função: a informação exibida e depois oculta antes da ação em que é usada, os estímulos simultâneos sem destaque, as ações dependentes sem sequência ditada, o texto ou a fala que define a ação, os objetos ou exemplos a classificar. Marcar, em cada desafio, cada uma das cinco funções como exigida ou não. A decisão depende da estrutura do desafio mostrada na interface, e não do desempenho do jogador gravado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
+      sinais:
+        - "o elemento que atende ao teste da função aparece no trecho citado"
+        - "cada função marcada como exigida tem um elemento próprio, diferente do de outra função do mesmo desafio"
+        - "o desafio de que o vídeo mostra só um trecho, sem a conclusão, conta como não observado"
+  recomendacao:
+    documentacao: "Registrar no GDD ou documento equivalente cada desafio e as funções psicológicas superiores (memória, atenção voluntária, planejamento, linguagem e formação de conceitos) que ele exige. Registrar, para cada função, o elemento do desafio que a exige (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), diferente do elemento de outra função do mesmo desafio"
+    design: "Definir, em cada desafio, para cada função que ele ainda não exige (memória, atenção voluntária, planejamento, linguagem ou formação de conceitos), um elemento próprio, nos termos das definições, sem o qual o desafio não pode ser concluído"
+    codigo: null
+  depende_de: []
+  ficha:
+    relevancia: "Responde à diretriz D19 de Carvalho (2020), da categoria Mediação. O desenvolvimento das funções psicológicas superiores é o que a teoria de Vigotski espera da atividade mediada, e o desafio é o lugar do jogo em que elas são exigidas. O valor diz à equipe de desenvolvimento quais desafios pedem só reação ou reprodução e que funções cada um deixa de fora."
+    validade: "Para Vigotski, as funções psicológicas superiores (memória mediada, atenção voluntária, pensamento em conceitos, linguagem, planejamento) se formam pelo uso de instrumentos e signos como mediadores e se desenvolvem na atividade que as exige. Um desafio que pede só reação imediata ou reprodução de uma resposta não exige o uso dessas ferramentas mentais. O indicador operacionaliza «competências no uso das ferramentas mentais» como a fração das cinco funções que cada desafio exige, cada uma por um elemento próprio. Ele mede o que a estrutura do desafio exige; não mede se o jogador desenvolve a função, nem a relação entre as funções, que Vigotski trata como sistemas inter-relacionados. A lista de cinco funções e o teste de cada uma são convenções operacionais do vygolint."
+    confiabilidade: "Dois avaliadores podem divergir em três pontos: na contagem dos desafios; em decidir se um elemento atende ao teste de uma função (por exemplo, se o jogo destaca o estímulo, ou se a sequência é ditada); e em atribuir um mesmo elemento a uma função ou a outra. Os testes dos componentes e a regra de um elemento por função tratam dos três. Valor medido de concordância (kappa ou ICC): a medir depois do piloto."
+    cobertura_populacional: "Alcança todo jogo: sempre há ao menos um desafio. Alcança todas as missões e minijogos, e só as cinco funções listadas; outras funções psicológicas superiores ficam de fora."
+    sensibilidade: "O valor responde à mudança que a diretriz pede: cada função que um desafio passa a exigir sobe o valor em 1 ÷ (5 × número de desafios). Em um jogo com 4 desafios, cada função acrescentada a um desafio vale 5 pontos percentuais."
+    especificidade: "O valor não muda com gráficos, narrativa ou dificuldade. Muda, sem que os desafios tenham mudado, quando o jogo é dividido em mais ou em menos missões, porque a média é por desafio. O valor alto pede que todo desafio exija as cinco funções, o que nem sempre é desejável em um desafio curto; por isso o valor deve ser lido com a lista de funções por desafio, e não como meta de 100%."
+    transparencia_metodologica: "A fórmula, os cinco componentes com o teste de cada um e a regra de um elemento por função estão neste arquivo. Escolhas declaradas: a lista tem cinco funções e elas pesam igual; todo desafio pesa igual; a função só conta com elemento próprio; o documento que só nomeia a função, sem descrever o elemento, não conta."
+    comunicabilidade: "Lê-se como «em média, cada desafio do jogo exige tantos por cento das cinco funções psicológicas superiores avaliadas». O relatório mostra, por desafio, as funções exigidas e o elemento de cada uma."
+    factibilidade: "O código não é fonte deste indicador: o que o desafio exige do jogador não se lê nele com segurança. Com o GDD, o custo depende de o documento descrever os elementos de cada desafio, o que é raro. Com o vídeo, o custo é alto: é preciso assistir a cada desafio inteiro e aplicar cinco testes a cada um."
+    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+    desagregabilidade: "O valor se decompõe por desafio e por função: o relatório permite ver a razão de cada desafio e em quantos desafios cada função é exigida. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga."
+    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

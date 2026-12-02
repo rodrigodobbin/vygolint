@@ -1,6 +1,5 @@
-"""Shared fixtures for catalog tests. Every function returns a fresh copy."""
+"""Shared fixtures for the tests. Every function returns a fresh copy, except the cached catalog."""
 
-import copy
 from pathlib import Path
 
 import yaml
@@ -16,64 +15,8 @@ def categorias_validas():
     return yaml.safe_load((REPO / "catalog" / "categorias.yaml").read_text(encoding="utf-8"))
 
 
-_DIRETRIZ = {
-    "id": "D17",
-    "categoria": "mediacao",
-    "diretriz": "O jogo deve exibir feedback construtivo para as ações do jogador",
-    "fonte": "Carvalho (2020), Quadro 3",
-    "modalidade": "deve",
-    "aplicabilidade": None,
-    "criterios": [
-        {
-            "id": "D17.1",
-            "nivel": "A",
-            "enunciado": "Toda ação incorreta do jogador recebe mensagem que indica o que fazer, não só que errou",
-            "nivel_justificativa": {
-                "essencialidade": "alta",
-                "viabilidade": "alta",
-                "texto": "Mediação é núcleo da ZDP; feedback que só sinaliza acerto/erro é reforço behaviorista.",
-            },
-            "evidencia": {
-                "codigo": {
-                    "procedimento": "Localizar tratadores de erro e verificar o texto exibido",
-                    "indicadores": ["mensagem contém orientação de próxima ação"],
-                },
-                "documentacao": None,
-                "video": {
-                    "procedimento": "Registrar timestamp de cada erro e classificar o feedback",
-                    "indicadores": ["ao menos 3 ocorrências de erro", "cada ocorrência mostra orientação"],
-                },
-            },
-            "escala": {
-                "atendido": "Todas as ocorrências observadas orientam o jogador",
-                "parcial": "Algumas ocorrências orientam, outras só sinalizam erro",
-                "nao_atendido": "Feedback só sinaliza acerto/erro ou inexiste",
-            },
-            "recomendacao": {
-                "documentacao": "Registrar no documento de design a tabela de erros com a mensagem exibida em cada um e a próxima ação que ela indica",
-                "design": "Definir, para cada ação incorreta prevista, a próxima ação que a mensagem indica ao jogador",
-                "codigo": "Trocar, em cada manipulador de erro, a mensagem que só sinaliza o erro por uma que indica a próxima ação",
-            },
-            "depende_de": [],
-        }
-    ],
-}
-
-
-def diretriz_valida():
-    return copy.deepcopy(_DIRETRIZ)
-
-
 def glossario_valido():
     return yaml.safe_load((REPO / "catalog" / "definicoes.yaml").read_text(encoding="utf-8"))
-
-
-def catalogo_real():
-    from vygolint_catalog.catalog import load_catalog
-
-    cat, errors = load_catalog(REPO / "catalog")
-    assert not errors, errors
-    return cat
 
 
 # Artefato of each source (a folder for code, one file for the others); the proofs below cite files inside them.
@@ -81,7 +24,7 @@ _ARTEFATO = {"codigo": "src", "documentacao": "docs/gdd.md", "video": "gameplay/
 
 
 def _prova(fonte, cid):
-    """Proof text in the format conformidade.md asks for each source."""
+    """Proof text in the format docs/regras.md (section 10) asks for each source."""
     if fonte == "codigo":
         return f"src/{cid.lower().replace('.', '_')}.py:1 — trecho que satisfaz {cid}"
     if fonte == "documentacao":
@@ -89,29 +32,113 @@ def _prova(fonte, cid):
     return f"gameplay/sessao1.mp4 00:00:00 — observação que satisfaz {cid}"
 
 
-def avaliacao_valida(fontes=("codigo", "documentacao", "video")):
-    """Every criterion atendido, one proof per source the criterion accepts and the context has."""
-    cat = catalogo_real()
-    fontes = list(fontes)
-    criterios = {}
-    for cid, item in cat["criterios"].items():
-        c = item["criterio"]
-        usadas = {}
-        for f in fontes:
-            if c["evidencia"].get(f) is not None:
-                usadas[f] = {"grau": "atendido", "provas": [_prova(f, cid)]}
-        if usadas:
-            criterios[cid] = {"grau": "atendido", "fontes": usadas}
+_CATALOGO_DE_INDICADORES = []
+
+
+def catalogo_de_indicadores():
+    """The real catalog. Loaded once and shared: treat it as read-only."""
+    from vygolint_catalog.indicadores import load_indicadores
+
+    if not _CATALOGO_DE_INDICADORES:
+        cat, errors = load_indicadores(REPO / "catalog")
+        assert not errors, errors
+        _CATALOGO_DE_INDICADORES.append(cat)
+    return _CATALOGO_DE_INDICADORES[0]
+
+
+def fontes_do_item(ind, fontes, campo="atende", valor=True, rotulo="item"):
+    """`fontes` map of an item: the same result in every source the indicator accepts and the context has."""
+    return {
+        f: {campo: valor, "provas": [_prova(f, rotulo)]}
+        for f in fontes if ind["evidencia"].get(f) is not None
+    }
+
+
+def total_de(valor, fontes, rotulo="total"):
+    return {"valor": valor, "fonte": fontes[0], "prova": _prova(fontes[0], rotulo)}
+
+
+def _bloco_cheio(iid, ind, bloco, tipo, fontes):
+    """Entry of one calculation block with two units (or every component), all observed and all meeting."""
+    if tipo == "componentes":
+        return {"componentes": {
+            c["chave"]: {"fontes": fontes_do_item(ind, fontes, "presente", rotulo=iid)} for c in bloco["componentes"]
+        }}
+    if tipo == "tempo":
+        base = (
+            {"fora_dos_trechos": {"segundos": 540, "prova": _prova("video", iid)}} if "video" in fontes
+            else {"declarado": {"segundos": 600, "prova": _prova("documentacao", iid)}} if "documentacao" in fontes
+            else {}
+        )
+        trecho = {
+            f: {"segundos": 60, "provas": [_prova(f, iid)]} for f in fontes if ind["evidencia"].get(f) is not None
+        }
+        return {"tempo": dict(base, total_do_jogo="desconhecido", trechos=[{"nome": "Cena de abertura", "fontes": trecho}])}
+    unidades = []
+    for n in (1, 2):
+        u = {"nome": f"Unidade {n}"}
+        if tipo == "unidades":
+            u["fontes"] = fontes_do_item(ind, fontes, rotulo=iid)
+        elif tipo == "unidades_com_itens":
+            u["total"] = total_de(1, fontes, iid)
+            u["itens"] = [{"nome": "Item 1", "fontes": fontes_do_item(ind, fontes, rotulo=iid)}]
         else:
-            criterios[cid] = {"grau": "nao_avaliado", "razao": f"nenhuma fonte disponível avalia {cid}"}
+            u["componentes"] = {
+                c["chave"]: {"fontes": fontes_do_item(ind, fontes, "presente", rotulo=iid)} for c in bloco["componentes"]
+            }
+            if "condicao" in bloco:
+                u["condicao"] = {"fontes": fontes_do_item(ind, fontes, rotulo=iid)}
+        unidades.append(u)
+    return {"total": total_de(2, fontes, iid), "unidades": unidades}
+
+
+def _bloco_vazio(bloco, tipo):
+    if tipo == "componentes":
+        return {"componentes": {c["chave"]: {"fontes": {}} for c in bloco["componentes"]}}
+    if tipo == "tempo":
+        return {"tempo": {"total_do_jogo": "desconhecido", "trechos": []}}
+    return {"total": "desconhecido", "unidades": []}
+
+
+def entrada_de_indicador(d, fontes, cheia=True):
+    """Entry of an indicator: everything observed and meeting, or nothing observed when no source applies."""
+    from vygolint_catalog.avaliacao import blocos_do_indicador
+
+    ind = d["indicador"]
+    usaveis = [f for f in fontes if ind["evidencia"].get(f) is not None]
+    cheia = cheia and bool(usaveis)
+    blocos = blocos_do_indicador(ind)
+
+    def bloco_de(bloco, tipo):
+        return _bloco_cheio(d["id"], ind, bloco, tipo, list(fontes)) if cheia else _bloco_vazio(bloco, tipo)
+
+    if ind["calculo"] == "media_de_partes":
+        entrada = {"partes": {chave: bloco_de(bloco, tipo) for chave, bloco, tipo in blocos}}
+    else:
+        entrada = bloco_de(blocos[0][1], blocos[0][2])
+    if not cheia:
+        entrada["observacao"] = f"nenhuma fonte disponível mostra {d['id']}"
+    return entrada
+
+
+def avaliacao_de_indicadores(fontes=("codigo", "documentacao", "video"), sala=True):
+    """Valid evaluation: every indicator at 100% wherever a source of the context applies."""
+    cat = catalogo_de_indicadores()
+    fontes = list(fontes)
+    indicadores = {}
+    for d in cat["diretrizes"]:
+        if d["aplicabilidade"] is not None and not sala:
+            indicadores[d["id"]] = {"fora_do_contexto": True, "razao": "o jogo não é aplicado em sala de aula"}
+        else:
+            indicadores[d["id"]] = entrada_de_indicador(d, fontes)
     return {
         "jogo": "Jogo de teste",
         "contexto": {
-            "sala_de_aula": True,
+            "sala_de_aula": sala,
             "fontes": fontes,
             "artefatos": {f: [_ARTEFATO[f]] for f in fontes},
         },
         "avaliador": "teste",
-        "data": "2026-11-04",
-        "criterios": criterios,
+        "data": "2026-12-02",
+        "indicadores": indicadores,
     }
