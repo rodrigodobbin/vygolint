@@ -42,6 +42,7 @@ indicadores:
       resultado_adotado: false
     - nome: Missão 3
       fontes: {}
+      observacao: a gravação termina antes da missão 3, e o GDD não a descreve
   D02:
     total:
       valor: 0

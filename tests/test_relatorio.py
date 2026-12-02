@@ -34,7 +34,9 @@ def _avaliacao_com_casos():
     ind["D01"]["unidades"][1]["fontes"]["video"]["atende"] = False
     ind["D01"]["unidades"][1]["justificativa_conflito"] = "GDD descreve versão anterior da missão"
     ind["D01"]["unidades"][1]["resultado_adotado"] = False
-    ind["D01"]["unidades"].append({"nome": "Missão 3", "fontes": {}})
+    ind["D01"]["unidades"].append({
+        "nome": "Missão 3", "fontes": {}, "observacao": "a gravação termina antes da missão 3, e o GDD não a descreve",
+    })
     ind["D13"]["total"] = "desconhecido"
     ind["D02"] = {"total": total_de(0, ["documentacao"]), "unidades": []}
     ind["D26"] = {"total": "desconhecido", "unidades": [], "observacao": "o vídeo não mostra ranking"}
@@ -87,8 +89,46 @@ class RelatorioTest(Base):
         self.assertEqual(len(linhas), 12)
         soc = self.res["categorias"]["socializacao"]
         self.assertEqual((soc["indice"], soc["cobertura"]), (0.5, 0.5))
-        self.assertIn("| Socialização | 50% | 50% | 2 | o jogo faz |", perfil)
+        self.assertIn("| Socialização | 50% | 50% | 2 | — | o jogo faz |", perfil)
         self.assertIn("Não há índice geral", perfil)
+
+    def test_perfil_marca_itens_vistos_com_total_desconhecido(self):
+        perfil = self.secao(2)
+        self.assertIn("| Categoria | Índice | Cobertura | Indicadores | Itens vistos, total desconhecido | Leitura |", perfil)
+        # D10: time seen and total time of the game unknown; D13: units seen and total unknown
+        self.assertEqual(self.res["categorias"]["interacao"]["vistos_sem_total"], ["D10", "D13"])
+        linha = next(l for l in perfil.splitlines() if l.startswith("| Interação |"))
+        self.assertIn("| D10, D13 |", linha)
+        self.assertIn("isso não quer dizer que nada foi visto", perfil)
+        # D26 has an unknown total and nothing seen: it is not marked
+        self.assertEqual(self.res["categorias"]["socializacao"]["vistos_sem_total"], [])
+        self.assertEqual(self.res["indicadores"]["D13"]["cobertura"], 0.0)
+
+    def test_perfil_sem_marca_nao_traz_a_nota(self):
+        av = avaliacao_de_indicadores()
+        tempo = av["indicadores"]["D10"]["tempo"]
+        tempo["total_do_jogo"] = {"segundos": 600, "fonte": "video", "prova": tempo["fora_dos_trechos"]["prova"]}
+        res = calcular(av, self.cat)
+        self.assertTrue(all(not c["vistos_sem_total"] for c in res["categorias"].values()))
+        md = render_relatorio(res, av, self.cat)
+        self.assertNotIn("isso não quer dizer que nada foi visto", md)
+
+    def test_denominador_zero_traz_a_frase_antes_da_recomendacao(self):
+        s = self.secao(4)
+        bloco = s[s.index("#### D02"):]
+        bloco = bloco[: bloco.index("\n#### ", 1)] if "\n#### " in bloco[1:] else bloco
+        self.assertIn("- Denominador zero: O jogo não tem nenhuma unidade do que este indicador conta.", bloco)
+        self.assertIn("só se aplica depois que o jogo tiver ao menos uma", bloco)
+        self.assertLess(bloco.index("- Denominador zero: O jogo"), bloco.index("- Documentação:"))
+        outro = s[s.index("#### D01"):]
+        outro = outro[: outro.index("\n#### ", 1)] if "\n#### " in outro[1:] else outro
+        self.assertNotIn("- Denominador zero:", outro)
+
+    def test_observacao_do_item_aparece_nas_provas(self):
+        s = self.secao(8)
+        self.assertIn(
+            "- Missão 3: não observada\n  - Observação do avaliador: a gravação termina antes da missão 3, e o GDD não a descreve", s
+        )
 
     def test_indicador_traz_percentual_contagem_cobertura_e_leitura(self):
         s = self.secao(3)
@@ -243,7 +283,9 @@ class ResultadoTest(Base):
         self.assertEqual(len(self.doc["categorias"]), 12)
         self.assertEqual(self.doc["categorias"]["socializacao"], {
             "nome": "Socialização", "indice": 0.5, "cobertura": 0.5, "indicadores": 2,
+            "com_itens_vistos_e_total_desconhecido": 0,
         })
+        self.assertEqual(self.doc["categorias"]["interacao"]["com_itens_vistos_e_total_desconhecido"], 2)
 
     def test_conflitos_marcam_quem_decidiu(self):
         self.assertEqual(self.doc["conflitos"], [{

@@ -37,6 +37,7 @@ indicador:
       sinais:
         - "o jogador se afasta do caminho da missão e alcança área ou objeto que nenhum objetivo exige"
         - "o jogo não interrompe, não bloqueia nem reposiciona o jogador"
+        - "no cenário de percurso ou rolagem automáticos, em que a gravação não mostra o jogador tentar sair do caminho da missão nem o jogo impedi-lo, o cenário conta como não observado: o vídeo sozinho não decide a restrição"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente, para cada cenário jogável, os objetivos que compõem o caminho da missão e as áreas ou objetos que nenhum desses objetivos exige. Descrever o deslocamento do jogador até essas áreas durante a missão. Registrar que essas áreas ou objetos são acessíveis em qualquer estado da missão e que o jogador sai do caminho e volta a ele sem ser interrompido nem reposicionado"
     design: "Incluir, em cada cenário jogável que restringe o jogador ao caminho da missão, áreas ou objetos que nenhum objetivo da missão exige. Permitir o acesso a essas áreas ou objetos em qualquer estado da missão, sem interromper nem reposicionar o jogador"

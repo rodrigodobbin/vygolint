@@ -413,6 +413,17 @@ def para_avaliar(r, ind, fontes_ctx):
     return {"id": r["id"], "fontes_que_faltam": faltam, "blocos": blocos}
 
 
+FRASE_DENOMINADOR_ZERO = (
+    "O jogo não tem nenhuma unidade do que este indicador conta. A recomendação do catálogo, abaixo, só se "
+    "aplica depois que o jogo tiver ao menos uma."
+)
+
+
+def _visto_sem_total(r):
+    """True when items of the indicator were observed and its total is unknown: coverage counts 0 with something seen."""
+    return any(b.get("total_desconhecido") and (b.get("observados") or 0) > 0 for b in (r["partes"] or [r]))
+
+
 def calcular(av, catalog):
     """Apply docs/regras.md to a validated evaluation. Returns the result dict the renderers use."""
     fontes_ctx = list(av["contexto"]["fontes"])
@@ -427,6 +438,7 @@ def calcular(av, catalog):
         categorias[c["chave"]] = {
             "nome": c["nome"], "indice": indice, "cobertura": cobertura, "indicadores": ids,
             "calculados": len(ativos), "leitura": leitura(indice, cobertura) if ativos else None,
+            "vistos_sem_total": [i for i in ids if indicadores[i]["estado"] != "fora_do_contexto" and _visto_sem_total(indicadores[i])],
         }
     avisos = []
     for iid, d in por_id.items():
@@ -443,6 +455,7 @@ def calcular(av, catalog):
                 "id": iid,
                 "vias": vias_para(fontes_ctx, por_id[iid]["indicador"]["recomendacao"]),
                 "nao_atendem": itens_que_nao_atendem(r),
+                "denominador_zero": [b.get("nome") for b in (r["partes"] or [r]) if b["estado"] == "denominador_zero"],
             })
     mudar.sort(key=lambda m: (_ORDEM_LEITURA[indicadores[m["id"]]["leitura"]], indicadores[m["id"]]["valor"], m["id"]))
     avaliar = [p for p in (para_avaliar(indicadores[i], por_id[i]["indicador"], fontes_ctx) for i in indicadores) if p]

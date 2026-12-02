@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from .avaliacao import DESCONHECIDO, FONTES, blocos_do_indicador, indicadores_por_id, load_avaliacao, validate_avaliacao
-from .calculo import calcular, descrever_cobertura, descrever_contagem, pct
+from .calculo import FRASE_DENOMINADOR_ZERO, calcular, descrever_cobertura, descrever_contagem, pct
 from .render_indicadores import CLAUSULA
 
 RODAPE = (
@@ -64,6 +64,12 @@ def _valor_de_fonte(campo, valor):
     return _RESULTADO[campo][valor]
 
 
+NOTA_VISTOS_SEM_TOTAL = (
+    "Nos indicadores da coluna «Itens vistos, total desconhecido», as fontes mostraram itens e nenhuma mostrou "
+    "quantos existem. A cobertura deles conta 0 (docs/regras.md, 3.2); isso não quer dizer que nada foi visto."
+)
+
+
 def _perfil(res):
     linhas = [
         "## 2. Perfil",
@@ -71,17 +77,21 @@ def _perfil(res):
         "Os 12 índices de categoria, cada um com a sua cobertura. Não há índice geral do jogo nem nível. "
         "Valor e cobertura são lidos juntos, com corte em 50% (docs/regras.md, seção 8).",
         "",
-        "| Categoria | Índice | Cobertura | Indicadores | Leitura |",
-        "|---|---|---|---|---|",
+        "| Categoria | Índice | Cobertura | Indicadores | Itens vistos, total desconhecido | Leitura |",
+        "|---|---|---|---|---|---|",
     ]
     for c in res["categorias"].values():
         if c["indice"] is None:
-            linhas.append(f"| {c['nome']} | — | — | 0 | nenhum indicador no contexto |")
+            linhas.append(f"| {c['nome']} | — | — | 0 | — | nenhum indicador no contexto |")
         else:
             linhas.append(
-                f"| {c['nome']} | {pct(c['indice'])} | {pct(c['cobertura'])} | {c['calculados']} | {LEITURA[c['leitura']]} |"
+                f"| {c['nome']} | {pct(c['indice'])} | {pct(c['cobertura'])} | {c['calculados']} | "
+                f"{', '.join(c['vistos_sem_total']) or '—'} | {LEITURA[c['leitura']]} |"
             )
-    return linhas + [""]
+    linhas.append("")
+    if any(c["vistos_sem_total"] for c in res["categorias"].values()):
+        linhas += [NOTA_VISTOS_SEM_TOTAL, ""]
+    return linhas
 
 
 def _linha_indicador(rotulo, nome, r):
@@ -140,6 +150,10 @@ def _o_que_mudar(res, por_id):
         if m["nao_atendem"]:
             linhas.append("- Não atendem:")
             linhas += [f"  - {t}" for t in m["nao_atendem"]]
+        if m["denominador_zero"]:
+            partes = [n for n in m["denominador_zero"] if n and r["partes"]]
+            onde = f" (parte{'s' if len(partes) > 1 else ''}: {', '.join(partes)})" if partes else ""
+            linhas.append(f"- Denominador zero{onde}: {FRASE_DENOMINADOR_ZERO}")
         linhas += [f"- {NOME_VIA[v]}: {t}" for v, t in m["vias"]]
         linhas.append("")
     return linhas
@@ -244,7 +258,7 @@ def _avisos(res):
 
 
 def _fontes_md(item, campo, recuo):
-    linhas = []
+    linhas = [f"{recuo}- Observação do avaliador: {item['observacao']}"] if item.get("observacao") else []
     fontes = item.get("fontes") or {}
     for f in FONTES:
         dados = fontes.get(f)
@@ -304,11 +318,15 @@ def _provas_do_bloco(entrada, tipo, r, recuo=""):
         if tipo == "unidades":
             linhas += _fontes_md(u, "atende", recuo + "  ")
         elif tipo == "unidades_com_itens":
+            if u.get("observacao"):
+                linhas.append(f"{recuo}  - Observação do avaliador: {u['observacao']}")
             linhas += _total_md(u.get("total"), recuo + "  ", "Itens existentes")
             for it, s in zip(u.get("itens") or [], i["itens"]):
                 linhas.append(f"{recuo}  - {it['nome']}: {_estado_item(s)}")
                 linhas += _fontes_md(it, "atende", recuo + "    ")
         else:
+            if u.get("observacao"):
+                linhas.append(f"{recuo}  - Observação do avaliador: {u['observacao']}")
             for s in i["itens"]:
                 comp = (u.get("componentes") or {}).get(s["nome"]) or {}
                 linhas.append(f"{recuo}  - Componente `{s['nome']}`: {_estado_item(s, 'presente').replace('observado', 'decidido')}")
@@ -409,7 +427,7 @@ def render_resultado(res, av):
         "categorias": {
             chave: {
                 "nome": c["nome"], "indice": _n(c["indice"]), "cobertura": _n(c["cobertura"]),
-                "indicadores": c["calculados"],
+                "indicadores": c["calculados"], "com_itens_vistos_e_total_desconhecido": len(c["vistos_sem_total"]),
             }
             for chave, c in res["categorias"].items()
         },

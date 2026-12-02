@@ -35,7 +35,7 @@ indicador:
         - "o documento descreve o início do desafio sem abertura, ou com abertura que não declara estado inicial e objetivo: o desafio não conta"
         - "o desafio cuja abertura o documento não descreve conta como existente e não observado"
     video:
-      procedimento: "Registrar o início de cada missão e de cada minijogo gravado desde o começo: o texto ou a fala exibido antes da primeira ação do objetivo, transcrito, e o instante da primeira ação. A abertura é exibida antes de o jogador agir, e por isso o vídeo decide tanto o desafio que conta como o que não conta. O desafio cuja abertura não foi gravada inteira, ou que o jogador gravado pulou antes de ela ser exibida inteira, fica como não observado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador)"
+      procedimento: "Registrar o início de cada missão e de cada minijogo gravado desde o começo: o texto ou a fala exibido antes da primeira ação do objetivo, transcrito, e o instante da primeira ação. A abertura é exibida antes de o jogador agir, e por isso o vídeo decide tanto o desafio que conta como o que não conta. O desafio cuja abertura não foi gravada inteira, ou que o jogador gravado pulou antes de ela ser exibida inteira, fica como não observado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o texto ou a fala exibido antes da primeira ação do objetivo declara o estado inicial e o objetivo"
         - "o desafio começa sem texto nem fala, ou só com título, instrução de controles ou cena muda: não conta"

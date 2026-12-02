@@ -34,7 +34,7 @@ def _com_casos():
                 "justificativa_conflito": "O GDD descreve a versão antiga da missão.",
                 "resultado_adotado": False,
             },
-            {"nome": "Missão 3", "fontes": {}},
+            {"nome": "Missão 3", "fontes": {}, "observacao": "a gravação termina antes da missão 3"},
         ],
     }
     # D02: the documentation shows there is no unit to count.
@@ -278,6 +278,19 @@ class RelatorioHtmlTest(unittest.TestCase):
                 render_relatorio_html(calcular(av, self.cat), av, self.cat)
         finally:
             rh._MARKER = original
+
+    def test_marks_items_seen_with_unknown_total_and_the_zero_denominator_sentence(self):
+        res, dados, html = self.dados(_com_casos())
+        interacao = next(c for c in dados["categorias"] if c["chave"] == "interacao")
+        self.assertIn("D04", interacao["vistos_sem_total"])
+        self.assertNotIn("D05", interacao["vistos_sem_total"])
+        d02 = next(m for m in dados["o_que_mudar"] if m["id"] == "D02")
+        self.assertIn("só se aplica depois que o jogo tiver ao menos uma", d02["denominador_zero"])
+        self.assertTrue(all(m["denominador_zero"] is None for m in dados["o_que_mudar"] if m["id"] != "D02"))
+        no = next(i for i in dados["indicadores"] if i["id"] == "D01")["provas"][0]["itens"][2]
+        self.assertEqual(no["observacao"], "a gravação termina antes da missão 3")
+        for trecho in ("Itens vistos, total desconhecido", "legenda-sem-total", "m.denominador_zero", "Observação do avaliador: "):
+            self.assertIn(trecho, html)
 
 
 if __name__ == "__main__":

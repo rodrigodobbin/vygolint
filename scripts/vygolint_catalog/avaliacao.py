@@ -146,8 +146,15 @@ def _validate_fonte(prefix, nome, dados, ctx, campo, tipo_ok, descricao):
     return ok
 
 
+def _validate_observacao(prefix, item, ctx):
+    """`observacao` of an item is optional free text: why it was not observed, or what helps to read its proofs."""
+    if "observacao" in item and not _is_text(item["observacao"]):
+        ctx.erro(prefix, "observacao deve ser texto não vazio")
+
+
 def _validate_item(prefix, item, ctx, campo, video_decide_ausencia=True):
     """Check the sources of an item (unit, component, condition). Returns {source: bool} of the valid ones."""
+    _validate_observacao(prefix, item, ctx)
     fontes = item.get("fontes")
     if fontes is None:
         fontes = {}
@@ -250,7 +257,7 @@ def _validate_componentes(prefix, valor, lista, ctx, video_decide_ausencia):
             ctx.erro(prefix, f"componente {chave} deve ser mapa com fontes")
             continue
         p = f"{prefix}: componente {chave}"
-        _chaves(p, comp, ("fontes",) + _CONFLITO, ctx.errors)
+        _chaves(p, comp, ("fontes", "observacao") + _CONFLITO, ctx.errors)
         decididos[chave] = _validate_item(p, comp, ctx, "presente", video_decide_ausencia)
     return decididos
 
@@ -268,10 +275,11 @@ def _validate_unidades(prefix, entrada, bloco, tipo, ctx):
     for u in unidades:
         p = f"{prefix}: unidade {u['nome']!r}"
         if tipo == "unidades":
-            _chaves(p, u, ("nome", "fontes") + _CONFLITO, ctx.errors)
+            _chaves(p, u, ("nome", "fontes", "observacao") + _CONFLITO, ctx.errors)
             _validate_item(p, u, ctx, "atende")
         elif tipo == "unidades_com_itens":
-            _chaves(p, u, ("nome", "total", "itens"), ctx.errors)
+            _chaves(p, u, ("nome", "total", "itens", "observacao"), ctx.errors)
+            _validate_observacao(p, u, ctx)
             itens = _lista_nomeada(p, u.get("itens"), "itens", ctx)
             if "total" not in u:
                 ctx.erro(p, f"total ausente (itens existentes na unidade, ou \"{DESCONHECIDO}\")")
@@ -281,11 +289,12 @@ def _validate_unidades(prefix, entrada, bloco, tipo, ctx):
                     ctx.erro(p, f"total.valor ({t}) é menor que o número de itens listados ({len(itens)})")
             for it in itens:
                 pi = f"{p}: item {it['nome']!r}"
-                _chaves(pi, it, ("nome", "fontes") + _CONFLITO, ctx.errors)
+                _chaves(pi, it, ("nome", "fontes", "observacao") + _CONFLITO, ctx.errors)
                 _validate_item(pi, it, ctx, "atende")
         else:
-            permitidas = ("nome", "componentes") + (("condicao",) if "condicao" in bloco else ())
+            permitidas = ("nome", "componentes", "observacao") + (("condicao",) if "condicao" in bloco else ())
             _chaves(p, u, permitidas, ctx.errors)
+            _validate_observacao(p, u, ctx)
             if u.get("componentes") is None and u.get("condicao") is None:
                 continue
             decididos = _validate_componentes(p, u.get("componentes"), bloco["componentes"], ctx, True)
@@ -297,7 +306,7 @@ def _validate_unidades(prefix, entrada, bloco, tipo, ctx):
                 if not isinstance(cond, dict):
                     ctx.erro(p, "condicao deve ser mapa com fontes")
                 else:
-                    _chaves(f"{p}: condicao", cond, ("fontes",) + _CONFLITO, ctx.errors)
+                    _chaves(f"{p}: condicao", cond, ("fontes", "observacao") + _CONFLITO, ctx.errors)
                     partes["condicao"] = bool(_validate_item(f"{p}: condicao", cond, ctx, "atende"))
             sem = [k for k, tem in partes.items() if not tem]
             if sem and len(sem) < len(partes):
@@ -341,7 +350,8 @@ def _validate_tempo(prefix, entrada, ctx):
         _validate_total(f"{prefix}: tempo.total_do_jogo", tempo["total_do_jogo"], ctx, campo="segundos", minimo=1, numero=True)
     for t in _lista_nomeada(f"{prefix}: tempo", tempo.get("trechos"), "trechos", ctx):
         p = f"{prefix}: trecho {t['nome']!r}"
-        _chaves(p, t, ("nome", "fontes"), ctx.errors)
+        _chaves(p, t, ("nome", "fontes", "observacao"), ctx.errors)
+        _validate_observacao(p, t, ctx)
         fontes = t.get("fontes")
         if fontes is None:
             continue

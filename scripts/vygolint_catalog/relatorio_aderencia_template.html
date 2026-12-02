@@ -142,6 +142,7 @@ summary .sub{font-weight:400}
   <div class="legend">
     <span><svg viewBox="0 0 34 12" aria-hidden="true"><line class="k-ind" x1="1" y1="6" x2="33" y2="6"/><circle class="k-ind-m" cx="17" cy="6" r="3.5"/></svg>índice da categoria (linha contínua, ponto redondo)</span>
     <span><svg viewBox="0 0 34 12" aria-hidden="true"><line class="k-cob" x1="1" y1="6" x2="33" y2="6"/><rect class="k-cob-m" x="13.5" y="2.5" width="7" height="7"/></svg>cobertura da categoria (linha tracejada, ponto quadrado)</span>
+    <span id="legenda-sem-total" hidden>† a categoria tem indicador com itens vistos e total desconhecido: a cobertura dele conta 0, o que não quer dizer que nada foi visto (ver a tabela)</span>
   </div>
   <div class="tablewrap"><table id="perfil-table"></table></div>
   <h3>Como ler</h3>
@@ -248,17 +249,20 @@ function radar(){
     const [lx,ly] = [cx + (R+16)*co, cy + (R+16)*si];
     const anchor = co>0.25 ? "start" : co<-0.25 ? "end" : "middle";
     const dy = si<-0.5 ? -16 : si>0.5 ? 12 : 0;
-    const nums = c.indice==null ? "—" : `${c.indice_pct} · cobertura ${c.cobertura_pct}`;
+    const semTotal = (c.vistos_sem_total||[]).length;
+    const nums = c.indice==null ? "—" : `${c.indice_pct} · cobertura ${c.cobertura_pct}${semTotal?" †":""}`;
     s += `<text class="lb" text-anchor="${anchor}" x="${f(lx)}" y="${f(ly+dy)}">${esc(c.nome)}<tspan class="lb2" x="${f(lx)}" dy="14">${esc(nums)}</tspan></text>`;
   });
   return s + `</svg>`;
 }
 $("radar").innerHTML = radar();
-$("perfil-table").innerHTML = `<tr><th>Categoria</th><th>Índice</th><th>Cobertura</th><th>Indicadores</th><th>Leitura</th></tr>` + DATA.categorias.map(c=>{
+if (DATA.categorias.some(c=>(c.vistos_sem_total||[]).length)) $("legenda-sem-total").hidden = false;
+$("perfil-table").innerHTML = `<tr><th>Categoria</th><th>Índice</th><th>Cobertura</th><th>Indicadores</th><th>Itens vistos, total desconhecido</th><th>Leitura</th></tr>` + DATA.categorias.map(c=>{
+  const semTotal = (c.vistos_sem_total||[]).map(esc).join(", ") || "—";
   const fora = c.indicadores.length - c.calculados;
   const qtd = `${c.calculados}${fora?` (${fora} fora do contexto)`:""}`;
-  if (c.indice==null) return `<tr><td>${esc(c.nome)}</td><td class="num">—</td><td class="num">—</td><td class="num">${qtd}</td><td></td></tr>`;
-  return `<tr><td><a href="#cat-${c.chave}">${esc(c.nome)}</a></td><td class="num"><span class="big">${c.indice_pct}</span>${meter(c.indice)}</td><td class="num">${c.cobertura_pct}${meter(c.cobertura,"cob")}</td><td class="num">${qtd}</td><td>${pill(c)}</td></tr>`;
+  if (c.indice==null) return `<tr><td>${esc(c.nome)}</td><td class="num">—</td><td class="num">—</td><td class="num">${qtd}</td><td>—</td><td></td></tr>`;
+  return `<tr><td><a href="#cat-${c.chave}">${esc(c.nome)}</a></td><td class="num"><span class="big">${c.indice_pct}</span>${meter(c.indice)}</td><td class="num">${c.cobertura_pct}${meter(c.cobertura,"cob")}</td><td class="num">${qtd}</td><td>${semTotal}</td><td>${pill(c)}</td></tr>`;
 }).join("");
 $("leituras").innerHTML = `<tr><th>Leitura</th><th>Quando</th></tr>` + Object.keys(L).map(k=>`<tr><td><span class="pill l-${k}">${esc(L[k].rotulo)}</span></td><td>${esc(L[k].texto)}</td></tr>`).join("")
   + `<tr><td><span class="pill l-sem_evidencia">sem evidência</span></td><td>nenhum item observado: o valor 0% é regra, e não medida</td></tr>`
@@ -297,6 +301,7 @@ $("mudar-list").innerHTML = DATA.o_que_mudar.length ? DATA.o_que_mudar.map(m=>{
   const i = I[m.id];
   let h = `<div class="card b-${chave(i)}">${head(i)}${nums(i)}`;
   if (m.nao_atendem.length) h += `<div class="k">Itens que não atendem</div>${lista(m.nao_atendem)}`;
+  if (m.denominador_zero) h += `<div class="k">Denominador zero</div><p class="obs">${esc(m.denominador_zero)}</p>`;
   if (m.vias.length) h += `<div class="k">Recomendação do catálogo</div><div class="rec">${m.vias.map(v=>`<div><b>${VN[v.via]||v.via}.</b> ${esc(v.texto)}</div>`).join("")}</div>`;
   return h + `</div>`;
 }).join("") : empty("Nenhum indicador com evidência ficou abaixo de 100%.");
@@ -344,6 +349,7 @@ function no(x){
   let h = `<div class="node"><div class="nm">${esc(x.rotulo)}${x.texto?` <span class="sub">${esc(x.texto)}</span>`:""}</div>`;
   if (x.total) h += `<div class="sub">Itens existentes: ${esc(x.total.texto)}${origem(x.total)}</div>`;
   if (!x.fontes.length && !x.filhos.length) h += `<div class="sub">não observado por nenhuma fonte</div>`;
+  if (x.observacao) h += `<p class="obs">Observação do avaliador: ${esc(x.observacao)}</p>`;
   x.fontes.forEach(f=>{
     h += `<div class="k">${FN[f.fonte]||f.fonte}: ${esc(f.resultado)}</div>${lista(f.provas)}`;
     if (f.observacao) h += `<p class="obs">${esc(f.observacao)}</p>`;

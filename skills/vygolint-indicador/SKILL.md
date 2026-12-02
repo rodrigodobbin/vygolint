@@ -37,11 +37,14 @@ O esqueleto de `avaliacao.yaml` (`scripts/vygolint_scaffold.py`) traz, em coment
 ## 2. Liste os itens e o total
 
 1. As unidades vêm de `inventario.md`, que tem uma tabela por unidade (missão, desafio, cenário jogável, objetivo de aprendizagem, ponto de feedback e as demais). Use a mesma lista e os mesmos nomes em todos os indicadores que contam a mesma unidade; não reconte por indicador.
-2. `total` diz quantas unidades existem no jogo: `{valor, fonte, prova}`. A fonte do total pode ser qualquer uma do contexto, mesmo uma que o indicador não aceita como evidência (o código mostra quantos desafios existem). O vídeo mostra o total quando percorre o jogo inteiro ou exibe o número (tela de seleção com 10 fases, contador "3/10").
+2. `total` diz quantas unidades existem no jogo: `{valor, fonte, prova}`. A fonte do total pode ser qualquer uma do contexto, mesmo uma que o indicador não aceita como evidência (o código mostra quantos desafios existem). O vídeo mostra o total em dois casos:
+   - quando exibe o número (tela de seleção com 10 fases, contador "3/10");
+   - quando a gravação percorre o jogo do início ao fim, e só para o que está no caminho do jogo: missões, minijogos, desafios, cenários jogáveis, transições, pontos de seleção e tempo. O que depende do que o jogador faz dentro da missão (respostas a erro, pontos de feedback, mensagens, objetos interativos, situações de troca, pontos de entrada de linguagem, informações coletáveis, conteúdos fornecidos) só tem total por código ou documentação.
 3. Quando nenhuma fonte mostra o total, escreva `total: desconhecido`. O valor sai calculado sobre o que foi visto, e a cobertura conta 0.
 4. A unidade que existe e que nenhuma fonte mostrou entra na lista com `fontes: {}`: ela reduz a cobertura, e não o valor. O total pode ser maior que a lista.
 5. `total` com `valor: 0` só vale com prova de que o jogo não tem a unidade, e só onde o catálogo traz `denominador_zero`. A lista fica vazia. O documento que não foi entregue não prova que não há objetivos de aprendizagem: nesse caso o total é `desconhecido`.
 6. No indicador de componentes não há total: a lista é a do catálogo, e a entrada tem uma chave por componente.
+7. Alguns indicadores restringem a unidade no denominador (D33 e D34 contam os desafios depois do primeiro). Neles o `total` segue o `denominador` do catálogo, e não o número de linhas da tabela do inventário; o inventário avisa quais são.
 
 ## 3. Examine cada item em cada fonte
 
@@ -57,7 +60,9 @@ Faça, para cada fonte não nula no indicador e disponível no contexto (`contex
    - com vídeo, `fora_dos_trechos`: o tempo gravado fora dos trechos passivos, com a prova;
    - sem vídeo, `declarado`: a duração de jogo que a documentação declara para as partes descritas. As duas bases não convivem na mesma entrada;
    - `trechos`: um por trecho passivo, com `segundos` por fonte, que é o comprimento integral do trecho (o tempo que o jogo leva para exibi-lo inteiro, e não o tempo que o jogador gravado ficou nele; ver `vygolint-video`). O trecho pulado de comprimento não determinado entra com `fontes: {}`;
-   - `total_do_jogo`: `desconhecido`, ou `{segundos, fonte, prova}` quando uma fonte mostra a duração do jogo inteiro.
+   - `total_do_jogo`: `desconhecido`, ou `{segundos, fonte, prova}` quando uma fonte mostra a duração do jogo inteiro. Na gravação que percorre o jogo do início ao fim, é o tempo fora dos trechos mais a soma dos comprimentos integrais;
+   - ficam fora de todos esses tempos as telas de abertura antes do menu (logotipos), o menu inicial e a tela final de reiniciar ou sair: o tempo conta do instante em que o jogador inicia o jogo no menu até o fim do desfecho;
+   - atenção à forma: `fora_dos_trechos` e `declarado` levam `prova` (um texto), e cada fonte de um trecho leva `provas` (lista).
 8. Em vídeo, o que você afirma sobre áudio vem do registro (`som` e `fala` de cada evento, ver `vygolint-video`): `fala` é fala de conteúdo determinado, e serve onde o indicador aceita "texto ou fala" ou compara o texto com o áudio; `som: nao` prova que o evento não tem som; `som: inicia` sem `fala` é som de conteúdo não determinado (efeito ou música disparado pelo evento); `som: continua` é fundo e não conta como resposta ao evento. Sem registro de áudio, não afirme nada sobre som ou fala e diga isso na `observacao`.
 
 Formato das `provas` (uma lista de textos por fonte, ao menos um; texto livre após o travessão):
@@ -70,7 +75,7 @@ Formato das `provas` (uma lista de textos por fonte, ao menos um; texto livre ap
 
 Cite só arquivos que estão nos artefatos da fonte (`contexto.artefatos` de `avaliacao.yaml`: o próprio arquivo ou um arquivo dentro de uma pasta declarada), com o caminho escrito como lá; o script avisa quando uma prova aponta para fora. A prova do `total` segue o mesmo formato.
 
-Use `observacao` dentro de uma fonte (opcional) para o que ajuda a ler as provas.
+Use `observacao` dentro de uma fonte (opcional) para o que ajuda a ler as provas. O item (unidade, componente, condição ou trecho) também aceita uma `observacao` própria, opcional: é onde se escreve por que um item listado não foi observado, quando a entrada tem outros itens vistos.
 
 ## 4. Fontes em conflito
 
@@ -83,7 +88,12 @@ Registre o que cada fonte mostra, também quando elas divergem sobre o mesmo ite
 
 ## 5. Sem evidência, denominador zero e fora do contexto
 
-1. **Nenhum item observado.** Quando as fontes disponíveis não mostram nenhum item, deixe a entrada vazia (`total: desconhecido` e `unidades: []`; nos componentes, `fontes: {}` em cada um) e escreva a `observacao` da entrada: qual fonte faltou ou o que as fontes não mostraram. O script calcula valor 0 com cobertura 0 e marca o indicador como "sem evidência". Não invente item para evitar o zero.
+1. **Nenhum item observado.** Quando as fontes disponíveis não mostram se nenhum item atende, escreva a `observacao` da entrada (qual fonte faltou ou o que as fontes não mostraram) e registre o que se sabe sobre o que existe:
+   - o total é conhecido (o inventário traz a lista e a prova): mantenha `total` com a prova e liste cada unidade com `fontes: {}`;
+   - o total não é conhecido: `total: desconhecido` e `unidades: []`;
+   - nos componentes: `fontes: {}` em cada um.
+
+   Nos três casos o script calcula valor 0 com cobertura 0 e marca o indicador como "sem evidência". Não invente item para evitar o zero.
 2. **Denominador zero.** Quando uma fonte prova que o jogo não tem nenhuma unidade (seção 2, item 5), o valor é 0 com cobertura de 100%, e o relatório lê "o jogo não faz". É diferente do caso anterior: aqui há prova.
 3. **Fora do contexto.** Use `fora_do_contexto: true` com `razao` só quando a diretriz tem `aplicabilidade` não nula e o contexto declarado não a satisfaz (hoje só D22, com `sala_de_aula: false`). Falta de recurso nunca é fora do contexto: o jogo sem multijogador é medido em D06.
 

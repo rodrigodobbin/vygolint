@@ -98,6 +98,13 @@ valor é apresentado sem a cobertura.
 - **Unidades.** Unidade observada é aquela para a qual ao menos uma fonte usada mostra se
   atende ou não. O total de unidades existentes vale quando alguma fonte o mostra com
   prova, inclusive o vídeo (tela de seleção com 10 fases, contador "3/10").
+- **Total mostrado pela gravação inteira.** A gravação que percorre o jogo do início ao
+  fim mostra o total das unidades que estão no caminho do jogo: missões, minijogos,
+  desafios, cenários jogáveis, transições, pontos de seleção e o tempo. Ela não mostra o
+  total das unidades que dependem do que o jogador faz dentro da missão (respostas a erro,
+  pontos de feedback, mensagens, objetos interativos, situações de troca, pontos de entrada
+  de linguagem, informações coletáveis e conteúdos fornecidos): o jogador gravado não fez
+  tudo, e nelas o total só vem de código ou de documentação.
 - **Componentes.** Componente decidido é aquele que alguma fonte mostra presente, ou que
   código ou documentação permitem afirmar ausente. O vídeo sozinho não decide ausência. A
   cobertura é componentes decididos ÷ componentes da lista.
@@ -249,7 +256,9 @@ Todo relatório contém, nesta ordem:
 
 1. a cláusula do início deste documento;
 2. o perfil: os 12 índices de categoria com a cobertura de cada um (em gráfico radar no
-   `relatorio.html`);
+   `relatorio.html`). O perfil marca, em cada categoria, os indicadores em que itens foram
+   vistos e o total é desconhecido: a cobertura deles conta 0 (3.2), e a marca distingue
+   esse caso daquele em que nada foi visto;
 3. por categoria, os indicadores: valor em percentual, numerador e denominador, cobertura e
    a leitura da seção 8;
 4. o que mudar: os indicadores com valor abaixo de 1 e alguma evidência (a prova de que o
@@ -257,7 +266,10 @@ Todo relatório contém, nesta ordem:
    cobertura alta, cada um com a `recomendacao` do catálogo na via que cabe à
    evidência disponível (código avaliado: `codigo`; só documentação: `documentacao` e
    `design`; só vídeo: `design` e `codigo`; documentação e vídeo: as três; via escolhida
-   nula: as demais não nulas), contextualizada pelos itens que não atendem;
+   nula: as demais não nulas), contextualizada pelos itens que não atendem. No indicador de
+   denominador zero, a recomendação vem depois de uma frase fixa: o jogo não tem nenhuma
+   unidade do que o indicador conta, e a recomendação só se aplica quando houver ao menos
+   uma;
 5. para avaliar: os blocos da seção 8, para todo indicador com cobertura abaixo de 1;
 6. fontes em conflito: cada divergência, com as fontes envolvidas, o que divergiu, o
    resultado adotado e, entre vídeo e documentação, a justificativa;
@@ -298,8 +310,10 @@ valor, índice nem recomendação fora do catálogo.
     observado;
   - `justificativa_conflito` e `resultado_adotado` (true ou false), no item em que vídeo e
     documentação divergem sem código que decida;
-  - `observacao`, obrigatória quando nenhum item foi observado: qual fonte faltou, ou o que
-    as fontes não mostraram;
+  - `observacao` da entrada, obrigatória quando nenhum item foi observado: qual fonte
+    faltou, ou o que as fontes não mostraram. Cada item (unidade, componente, condição ou
+    trecho) aceita também uma `observacao` própria, opcional: por que ele não foi
+    observado, ou o que ajuda a ler as suas provas;
   - `fora_do_contexto: true` com `razao`, no lugar dos itens, quando a aplicabilidade não é
     satisfeita.
 
@@ -313,8 +327,9 @@ por arquivo de documentação e de vídeo do escopo; a coluna `Classificação` 
 documentação diz se cada documento é documento equivalente, não conta ou não abriu.
 
 `resultado.yaml` é escrito pelo script: por indicador, numerador, denominador, valor e
-cobertura; por categoria, índice e cobertura; os conflitos entre fontes, com a marca dos
-itens decididos por justificativa. Os números são gravados de 0 a 1. Serve à comparação
+cobertura; por categoria, índice, cobertura e o número de indicadores com itens vistos e
+total desconhecido; os conflitos entre fontes, com a marca dos itens decididos por
+justificativa. Os números são gravados de 0 a 1. Serve à comparação
 entre avaliações e à medida de concordância entre avaliadores.
 
 `scripts/vygolint_report.py <pasta>/avaliacao.yaml` valida o arquivo contra o catálogo,

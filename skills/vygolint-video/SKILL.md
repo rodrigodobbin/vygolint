@@ -125,8 +125,9 @@ Medidas de tempo seguem o conteúdo, não o ritmo do jogador gravado:
 4. O que o jogador não fez (área não visitada, missão não alcançada) não é evidência de que o jogo não permite: registre só o que aparece.
 5. Em cada evento `passivo`, registre `comprimento`, em segundos: o comprimento integral do trecho, que é o tempo que o jogo leva para exibi-lo inteiro. Na cena ou animação exibida até o fim, é `fim` menos `t`. Na sequência de texto em que só se pode avançar, é a soma, a cada avanço, do tempo entre o texto aparecer e o jogo aceitar o avanço. No trecho que o jogador pulou, é o comprimento que a gravação mostra de outro modo (barra de progresso, contador, a mesma cena inteira em outro ponto); se nada mostra, escreva `comprimento: nao_determinado`.
 6. É passivo o intervalo em que a interface não oferece nenhuma ação que altere o estado do jogo, e não o intervalo em que o jogador gravado ficou parado tendo ações disponíveis. Avançar texto e pular cena não tornam o trecho ativo.
-7. No topo do registro, grave `tempo_fora_dos_trechos_passivos`, em segundos: a duração do vídeo menos a soma de `fim` menos `t` dos eventos `passivo`. É o tempo gravado em que o jogador tinha ação disponível. D10 usa esse número e os comprimentos; o script soma e divide.
-8. Diga em `percorre_o_jogo_inteiro` (`sim` ou `nao`, no topo do registro) se a gravação vai do início ao fim do jogo. Só a gravação que percorre o jogo inteiro mostra o total de missões, de cenários e de tempo; nas outras, o total vem do código ou da documentação, ou fica desconhecido.
+7. No topo do registro, grave `inicio_do_jogo` (o instante em que o jogador inicia o jogo no menu) e `fim_do_desfecho` (o instante em que termina a última cena, antes da tela de reiniciar ou sair; o fim do vídeo, se ele acaba antes). As telas de abertura antes do menu (logotipos), o menu inicial e a tela final ficam fora do tempo avaliado, e não são eventos `passivo`: registre-as como `outro`.
+8. Grave também `tempo_fora_dos_trechos_passivos`, em segundos: `fim_do_desfecho` menos `inicio_do_jogo`, menos a soma de `fim` menos `t` dos eventos `passivo`. É o tempo gravado em que o jogador tinha ação disponível. D10 usa esse número e os comprimentos; o script soma e divide.
+9. Diga em `percorre_o_jogo_inteiro` (`sim` ou `nao`, no topo do registro) se a gravação vai do início ao fim do jogo. Só a gravação que percorre o jogo inteiro mostra o total do que está no caminho do jogo (missões, minijogos, cenários, transições, pontos de seleção e tempo); nas outras, o total vem do código ou da documentação, ou fica desconhecido. Ela não mostra o total do que depende de ações do jogador (erros possíveis, objetos, mensagens).
 
 ## 5. Formato de `registro_video.yaml`
 
@@ -134,7 +135,9 @@ Medidas de tempo seguem o conteúdo, não o ritmo do jogador gravado:
 video: "gameplay/sessao1.mp4"
 duracao: "00:12:31"
 percorre_o_jogo_inteiro: nao             # sim | nao
-tempo_fora_dos_trechos_passivos: 656     # segundos: duração menos os trechos passivos como gravados
+inicio_do_jogo: "00:00:25"               # o jogador inicia o jogo no menu
+fim_do_desfecho: "00:12:20"              # fim da última cena, ou fim do vídeo
+tempo_fora_dos_trechos_passivos: 620     # segundos: (fim_do_desfecho − inicio_do_jogo) menos os trechos passivos como gravados
 quadros: "vygolint-out/frames/sessao1"   # pasta raiz dos quadros (sec/, folhas/, x*.png), quando extraídos
 audio: "vygolint-out/registro_audio_sessao1.yaml"   # registro de áudio, quando medido
 eventos:

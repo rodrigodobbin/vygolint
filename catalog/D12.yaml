@@ -35,7 +35,7 @@ indicador:
         - "o documento descreve onde o artefato permanece disponível depois de criado e em que condições deixa de existir"
         - "o desafio descrito sem menção ao que o jogador faz nele conta como existente e não observado"
     video:
-      procedimento: "Registrar, com o instante, cada momento em que o jogador combina elementos, em que missão ou minijogo isso ocorre e, em momentos posteriores da gravação, se o artefato resultante continua disponível. O vídeo mostra o desafio em que há construção; a falta de construção no vídeo não prova que o desafio não a oferece, e o desafio em que o jogador gravado não constrói conta como não observado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador)"
+      procedimento: "Registrar, com o instante, cada momento em que o jogador combina elementos, em que missão ou minijogo isso ocorre e, em momentos posteriores da gravação, se o artefato resultante continua disponível. O vídeo mostra o desafio em que há construção; a falta de construção no vídeo não prova que o desafio não a oferece, e o desafio em que o jogador gravado não constrói conta como não observado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o jogador combina dois ou mais elementos, e um objeto, estrutura ou configuração novo, identificável como unidade, passa a existir"
         - "em momento posterior da gravação, o artefato continua disponível ao jogador (no espaço do jogo, no inventário ou em lista)"

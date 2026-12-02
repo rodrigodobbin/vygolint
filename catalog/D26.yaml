@@ -40,7 +40,7 @@ indicador:
         - "o documento descreve tela que exibe ao jogador o resultado de ao menos um outro jogador identificado junto do dele, ou a ordenação dos jogadores por resultado; quando o resultado é de equipe, o mesmo vale para as equipes"
         - "o documento descreve a regra de comparação e nenhuma tela que a exiba ao jogador: a missão não conta no numerador"
     video:
-      procedimento: "Registrar, com o instante, cada tela em que aparecem resultados de mais de um jogador e a missão de que esses resultados vêm. O vídeo mostra a tela de comparação, e não a regra que a produz: sozinho, não permite afirmar que uma missão não entra em competição, e a missão sem tela de comparação gravada conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista"
+      procedimento: "Registrar, com o instante, cada tela em que aparecem resultados de mais de um jogador e a missão de que esses resultados vêm. O vídeo mostra a tela de comparação, e não a regra que a produz: sozinho, não permite afirmar que uma missão não entra em competição, e a missão sem tela de comparação gravada conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista, ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "na tela registrada, o resultado de ao menos um outro jogador identificado aparece junto do resultado do jogador gravado, ou os jogadores aparecem ordenados por resultado; quando o resultado é de equipe, o mesmo vale para as equipes"
         - "os nomes, apelidos ou números exibidos correspondem a jogadores, e não a personagens não jogáveis; se o vídeo não permite verificar essa correspondência, a missão conta como não observada"

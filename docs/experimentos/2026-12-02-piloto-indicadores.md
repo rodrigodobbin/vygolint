@@ -25,6 +25,8 @@ Arquivos do piloto (fora deste repositório, na pasta do jogo): `vygolint-out-in
 
 ## 2. Resultado
 
+Os números desta seção e das seções 3 e 4 são os da primeira execução. A seção 7 traz as decisões tomadas depois dela e os números da reexecução.
+
 Dos 40 indicadores: 12 calculados, 25 sem evidência, 2 com denominador zero (D33, D34) e 1 fora do contexto (D22). Nenhum conflito entre fontes (há uma só) e nenhum aviso de consistência.
 
 | Categoria | Índice | Cobertura | Indicadores | Leitura |
@@ -185,3 +187,61 @@ Relatadas pelos subagentes, que só tinham os arquivos:
 4. Decidir se o perfil distingue "total desconhecido com itens vistos" de "nada visto" (5.3).
 5. Escrever a recomendação do caso de denominador zero (5.4) e rever o corte exato de 50% (5.5).
 6. Corrigir as lacunas de 5.6 na skill, no esqueleto e no catálogo.
+
+## 7. Decisões tomadas depois do piloto e reexecução
+
+No mesmo dia o autor decidiu os pontos das seções 5 e 6 que não dependiam de material novo. As decisões estão na spec, seção 5.19. O piloto foi refeito com elas, sobre o mesmo registro e o mesmo inventário, revistos onde a decisão os alcançava.
+
+### 7.1 O que foi decidido
+
+| Ponto | Decisão | Onde ficou |
+|---|---|---|
+| Ponto de feedback (5.2) | conta-se por tipo de interação dentro da missão | glossário |
+| Mensagem de feedback (5.2) | as legendas de uma mesma cena contam como uma mensagem; telas ou cenas diferentes, como mensagens diferentes | glossário |
+| Objeto interativo (5.2) | o contato do personagem com o objeto conta como ação quando o jogo responde a ele | glossário |
+| Total mostrado pelo vídeo (5.2) | a gravação do início ao fim mostra o total do que está no caminho do jogo, e não o do que depende de ações do jogador | `docs/regras.md`, 3.1 |
+| D10: abertura e menu (5.2) | ficam fora do tempo avaliado, como a tela final | D10 |
+| D03, ritmo (5.6, item 13) | pressão de tempo anunciada sem contador visível: o vídeo sozinho não decide | D03 |
+| D05 e D29 (5.6, item 14) | percurso automático sem tentativa de sair do caminho: não observado | D05, D29 |
+| D19 sem lista de objetivos (5.6, item 7) | formação de conceitos fica por decidir, e o desafio, não observado | D19 |
+| D30 (5.6, item 8) | basta a fonte nomear o referente; nome de pessoa ou instituição nos créditos não é fonte | D30 |
+| D28 (5.6, item 9) | a ameaça anunciada no texto de instrução conta como evento sem desfecho | D28 |
+| Cobertura 0 com itens vistos (5.3) | o número não muda; o perfil passa a listar, por categoria, os indicadores com itens vistos e total desconhecido | relatórios |
+| Corte de 50% (5.5) | mantido | — |
+| Recomendação no denominador zero (5.4) | frase fixa antes da recomendação do catálogo | relatórios |
+| D33 com cobertura de 100% (5.4) | mantido | — |
+| Lacunas 1 a 6, 10 a 12 de 5.6 | corrigidas: a skill diz o que vale com total conhecido e nada visto; todo item aceita `observacao`; o esqueleto explica a unidade de D19, não mostra total de objetivo de aprendizagem vindo de vídeo e avisa o denominador de D33 e D34; os sinais de D17, D32 e D34 foram ajustados | skill, validador, esqueleto, catálogo |
+
+Ficam abertos os dois pontos que dependem de material: repetir o piloto com GDD e código e medir a concordância entre avaliadores.
+
+### 7.2 O que mudou no resultado
+
+| ID | Primeira execução | Reexecução | Decisão que mudou |
+|---|---|---|---|
+| D03 | 33%, cobertura 100% | 0%, cobertura 67% | ritmo passa a não observado; as outras duas partes seguem com denominador zero |
+| D10 | 35% (40 s de 115 s) | 34% (33 s de 98 s) | abertura, menu e tela final fora do tempo |
+| D17 | 10% (captura 1 de 5; conclusão 0 de 6) | 17% (captura 1 de 3; conclusão 0 de 3) | legendas de uma cena contam como uma mensagem |
+| D32 | sem evidência, 3 objetos listados | sem evidência, 5 objetos listados | orca e foca entram como objetos interativos |
+
+Os outros 36 indicadores não mudaram. O relatório saiu de novo com `--strict` sem avisos: 12 calculados, 25 sem evidência, 2 com denominador zero, 1 fora do contexto.
+
+| Categoria | Índice | Cobertura | Itens vistos, total desconhecido | Leitura |
+|---|---|---|---|---|
+| Interação | 9% | 24% | — | quase não vimos |
+| Mediação | 17% | 0% | D17, D18 | quase não vimos |
+| Autonomia | 0% | 0% | — | quase não vimos |
+| Socialização | 0% | 0% | — | quase não vimos |
+| Lúdico | 50% | 50% | — | o jogo faz |
+| Realismo | 33% | 22% | — | quase não vimos |
+| Personalização | 0% | 67% | — | o jogo não faz |
+| Organização | 0% | 0% | — | quase não vimos |
+| Resolução de problemas | 100% | 100% | — | o jogo faz |
+| Linguagem | 100% | 0% | D38 | faz no que vimos |
+| Atenção | 100% | 100% | — | o jogo faz |
+| Aprendizado | 67% | 0% | D40 | faz no que vimos |
+
+A análise de sensibilidade quase não muda: sem evidência fora da média, a maior diferença continua de 67 p.p. (Realismo), com média de 20 p.p.; a média geométrica zera as mesmas quatro categorias; a média dos 12 índices é 40%, e a dos 39 indicadores, 21%.
+
+### 7.3 O que a reexecução não testou
+
+A reexecução aplicou as decisões às entradas que elas alcançavam; os quatro subagentes não refizeram os 40 indicadores com a skill e o catálogo novos. As leituras de 5.1, que decidem entre 0% e 100% em indicadores de uma só unidade, são as mesmas da primeira execução.

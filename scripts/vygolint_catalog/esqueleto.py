@@ -10,7 +10,7 @@ indicator asks for; the evaluator replaces the entry in place. Pure functions, n
 import json
 
 from .avaliacao import DESCONHECIDO, FONTES, PLACEHOLDER, blocos_do_indicador, fontes_aceitas
-from .indicadores import unidades_do_indicador
+from .indicadores import blocos_de_calculo, unidades_do_indicador
 from .render_indicadores import formula
 
 MODELO = "Modelo de entrada preenchida"
@@ -128,6 +128,17 @@ def _total(valor, fonte, campo="valor"):
     return {campo: valor, "fonte": fonte, "prova": _PROVA[fonte]}
 
 
+# Units whose list only the GDD or equivalent document defines: no other source shows their total.
+_TOTAL_SO_DA_DOCUMENTACAO = ("objetivo_de_aprendizagem",)
+
+
+def _total_do_modelo(bloco, n, usaveis, fontes_ctx):
+    """Total of the example: from a source that can show it, or unknown when the context has none."""
+    if bloco.get("unidade") in _TOTAL_SO_DA_DOCUMENTACAO:
+        return _total(n, "documentacao") if "documentacao" in fontes_ctx else DESCONHECIDO
+    return _total(n, usaveis[0])
+
+
 def _nome_unidade(bloco, glossario):
     chave = bloco.get("unidade")
     return glossario[chave]["termo"] if chave in glossario else "unidade"
@@ -176,7 +187,7 @@ def _modelo_bloco(bloco, tipo, usaveis, fontes_ctx, glossario):
         if "condicao" in bloco:
             primeira["condicao"] = {"fontes": {usaveis[0]: _res(usaveis[0], "atende", True)}}
         unidades = [primeira, {"nome": f"{termo} 2"}]
-    return {"total": _total(len(unidades), usaveis[0]), "unidades": unidades}
+    return {"total": _total_do_modelo(bloco, len(unidades), usaveis, fontes_ctx), "unidades": unidades}
 
 
 def modelo_de_entrada(d, fontes_ctx, glossario):
@@ -231,7 +242,9 @@ def render_esqueleto(catalog, jogo, sala_de_aula, fontes, artefatos, avaliador, 
         "# entrada pelos itens que você examinou (skill vygolint-indicador). Você não registra valor: o script",
         "# conta e divide.",
         "#   - Unidade: nome, e por fonte usada `atende` (true ou false) e `provas`. Componente: `presente` e `provas`.",
-        "#   - `fontes: {}` é o item que existe e nenhuma fonte mostrou: ele reduz a cobertura, e não o valor.",
+        "#   - `fontes: {}` é o item que existe e nenhuma fonte mostrou: ele reduz a cobertura, e não o valor. Na unidade",
+        "#     que traz `componentes` (D19, D40), a que não foi observada fica só com o `nome`. Em qualquer item,",
+        "#     `observacao` (opcional) diz por que ele não foi observado ou o que ajuda a ler as provas.",
         f"#   - `total` é \"{DESCONHECIDO}\" ou {{valor, fonte, prova}}: quantas unidades existem e a fonte que o mostra.",
         "#   - Vídeo e documentação divergem sobre um item, sem código que decida: escreva `justificativa_conflito`",
         "#     e `resultado_adotado` (true ou false) no item.",
@@ -296,6 +309,20 @@ def unidades_do_catalogo(catalog):
     return {k: usos[k] for k in catalog["glossario"] if k in usos}
 
 
+def _denominadores_diferentes(catalog, chave, ids):
+    """{denominator text: [ids]} of the indicators whose denominator restricts the unit, so their total is not the table's."""
+    textos = {}
+    for d in catalog["diretrizes"]:
+        if d["id"] not in ids:
+            continue
+        for bloco in blocos_de_calculo(d["indicador"]):
+            if bloco.get("unidade") == chave and bloco.get("forma") == "unidades" and isinstance(bloco.get("denominador"), str):
+                if d["indicador"]["calculo"] != "media_por_unidade":
+                    textos.setdefault(bloco["denominador"], []).append(d["id"])
+    # A restriction is written after a comma ("desafios, sem contar o primeiro"); plain rewordings are not flagged.
+    return {t: v for t, v in textos.items() if "," in t}
+
+
 def render_inventario(catalog, jogo, fontes, artefatos, externas=None, arquivos=None):
     """Skeleton of inventario.md: one table per unit that serves as denominator, and one row per file in scope.
 
@@ -328,6 +355,14 @@ def render_inventario(catalog, jogo, fontes, artefatos, externas=None, arquivos=
             "",
             f"Denominador de: {', '.join(ids)}.",
             "",
+        ]
+        for texto, quais in _denominadores_diferentes(catalog, chave, ids).items():
+            linhas += [
+                f"Atenção: em {' e '.join(quais)} o denominador é «{texto}». O `total` deles é contado por essa regra, "
+                "e não é o número de linhas desta tabela.",
+                "",
+            ]
+        linhas += [
             f"| # | {titulo} | Onde aparece |",
             "|---|---|---|",
             f"| 1 | {p} | {p} |",

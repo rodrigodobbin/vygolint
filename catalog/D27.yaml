@@ -38,7 +38,7 @@ indicador:
         - "o documento descreve ao menos uma ação de um jogador que habilita, libera, fornece ou muda um acesso, recurso, informação ou as ações que outro jogador participante pode ou precisa executar"
         - "o documento descreve objetivo compartilhado e nenhuma ação que habilite, libere, forneça ou mude o que outro jogador pode ou precisa fazer: a missão não conta no numerador"
     video:
-      procedimento: "Registrar cada missão em que dois ou mais jogadores diferentes atuam, na mesma gravação ou em gravações distintas: as ações de cada um, com o instante, o efeito de cada ação sobre o que os demais podem ou precisam fazer e o êxito exibido na conclusão. O vídeo não mostra que a conclusão exige mais de um jogador: sozinho, não permite afirmar que uma missão tem objetivo compartilhado nem que não tem, e a missão conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista"
+      procedimento: "Registrar cada missão em que dois ou mais jogadores diferentes atuam, na mesma gravação ou em gravações distintas: as ações de cada um, com o instante, o efeito de cada ação sobre o que os demais podem ou precisam fazer e o êxito exibido na conclusão. O vídeo não mostra que a conclusão exige mais de um jogador: sozinho, não permite afirmar que uma missão tem objetivo compartilhado nem que não tem, e a missão conta como não observada. O vídeo mostra o total de missões quando exibe uma tela que as lista, ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "dois ou mais jogadores diferentes atuam na mesma missão, na mesma gravação ou em gravações distintas"
         - "o jogo exibe, na conclusão, um único êxito comum aos jogadores participantes"

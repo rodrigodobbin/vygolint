@@ -29,6 +29,7 @@ indicador:
       "função exigida": "a função é exigida por um desafio quando ele não pode ser concluído sem a operação descrita no componente"
       "um elemento por função": "cada função conta por um elemento do desafio próprio dela (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), e um mesmo elemento não conta para duas funções"
       "razão do desafio": "funções exigidas pelo desafio ÷ 5; o valor do indicador é a média das razões dos desafios observados"
+      "formação de conceitos sem lista": "quando nenhuma fonte fornecida traz a lista de objetivos de aprendizagem, o componente formação de conceitos não pode ser decidido como presente nem como ausente; o desafio fica com um componente por decidir e conta como não observado"
   evidencia:
     codigo: null
     documentacao:
@@ -38,7 +39,7 @@ indicador:
         - "o elemento descrito atende ao teste do componente e não é o mesmo elemento descrito para outra função do mesmo desafio"
         - "o desafio citado só pelo nome, sem a descrição do que o jogador faz, conta como existente e não observado"
     video:
-      procedimento: "Assistir a cada missão e minijogo gravados e registrar, com o instante, os elementos que atendem ao teste de cada função: a informação exibida e depois oculta antes da ação em que é usada, os estímulos simultâneos sem destaque, as ações dependentes sem sequência ditada, o texto ou a fala que define a ação, os objetos ou exemplos a classificar. Marcar, em cada desafio, cada uma das cinco funções como exigida ou não. A decisão depende da estrutura do desafio mostrada na interface, e não do desempenho do jogador gravado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador)"
+      procedimento: "Assistir a cada missão e minijogo gravados e registrar, com o instante, os elementos que atendem ao teste de cada função: a informação exibida e depois oculta antes da ação em que é usada, os estímulos simultâneos sem destaque, as ações dependentes sem sequência ditada, o texto ou a fala que define a ação, os objetos ou exemplos a classificar. Marcar, em cada desafio, cada uma das cinco funções como exigida ou não. A decisão depende da estrutura do desafio mostrada na interface, e não do desempenho do jogador gravado. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o elemento que atende ao teste da função aparece no trecho citado"
         - "cada função marcada como exigida tem um elemento próprio, diferente do de outra função do mesmo desafio"

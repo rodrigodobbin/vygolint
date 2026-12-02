@@ -472,61 +472,73 @@ categorias:
     indice: 0.8933
     cobertura: 0.8133
     indicadores: 15
+    com_itens_vistos_e_total_desconhecido: 2
   mediacao:
     nome: Mediação
     indice: 1.0
     cobertura: 1.0
     indicadores: 7
+    com_itens_vistos_e_total_desconhecido: 0
   autonomia:
     nome: Autonomia
     indice: 1.0
     cobertura: 1.0
     indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
   socializacao:
     nome: Socialização
     indice: 0.5
     cobertura: 0.5
     indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
   ludico:
     nome: Lúdico
     indice: 1.0
     cobertura: 1.0
     indicadores: 2
+    com_itens_vistos_e_total_desconhecido: 0
   realismo:
     nome: Realismo
     indice: 1.0
     cobertura: 1.0
     indicadores: 3
+    com_itens_vistos_e_total_desconhecido: 0
   personalizacao:
     nome: Personalização
     indice: 1.0
     cobertura: 1.0
     indicadores: 3
+    com_itens_vistos_e_total_desconhecido: 0
   organizacao:
     nome: Organização
     indice: 1.0
     cobertura: 1.0
     indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
   resolucao_de_problemas:
     nome: Resolução de problemas
     indice: 1.0
     cobertura: 1.0
     indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
   linguagem:
     nome: Linguagem
     indice: 1.0
     cobertura: 1.0
     indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
   atencao:
     nome: Atenção
     indice: 1.0
     cobertura: 1.0
     indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
   aprendizado:
     nome: Aprendizado
     indice: 1.0
     cobertura: 1.0
     indicadores: 1
+    com_itens_vistos_e_total_desconhecido: 0
 conflitos:
 - indicador: D01
   parte: null

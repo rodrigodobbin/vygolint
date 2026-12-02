@@ -25,7 +25,7 @@ indicador:
         - "a resolução descrita exige uma decisão do jogador, e não se reduz a repetir uma mesma ação nem a escolher entre alternativas prontas, sem estado inicial a ser transformado pelas ações do jogador"
         - "o desafio citado só pelo nome, sem a descrição do que o jogador faz, conta como existente e não observado"
     video:
-      procedimento: "Registrar o início e o fim de cada missão ou minijogo que aparece no vídeo. Para cada um, anotar o estado inicial, o objetivo, as ações disponíveis ao jogador e a decisão que ele tomou para concluí-lo, e marcar se apresenta uma situação-problema. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador)"
+      procedimento: "Registrar o início e o fim de cada missão ou minijogo que aparece no vídeo. Para cada um, anotar o estado inicial, o objetivo, as ações disponíveis ao jogador e a decisão que ele tomou para concluí-lo, e marcar se apresenta uma situação-problema. O vídeo mostra o total de desafios quando exibe uma tela que os lista (seleção de fases, mapa ou contador), ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o estado inicial é visível, há objetivo e há mais de uma ação disponível ao jogador"
         - "o jogador resolve por ações que transformam o estado inicial, e não apenas escolhendo entre alternativas prontas"

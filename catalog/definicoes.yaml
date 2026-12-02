@@ -150,25 +150,29 @@ termos:
     termo: ponto de feedback
     gatilhos: [ponto de feedback, pontos de feedback]
     ancora: D18
-    texto: "cada missão, minijogo ou tipo de interação em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador"
+    texto: "cada tipo de interação, dentro de uma missão ou minijogo, em que o jogo exibe, em texto ou fala, mensagem em resposta a uma ação do jogador; a missão ou o minijogo com um só tipo de interação com mensagem conta como um ponto"
     unidade: true
     exemplos:
       - "as perguntas feitas por personagens, quando o jogo responde a cada resposta com uma frase"
       - "o quebra-cabeça de encaixe, quando o jogo comenta cada peça colocada"
       - "a coleta de amostras, quando o jogo diz «Muito bem!» a cada amostra"
+      - "na mesma missão, o jogo responde com texto quando o jogador é capturado por um inimigo e quando conclui o percurso: são dois pontos de feedback"
     contraexemplos:
       - "a interação a que o jogo responde só com som, cor ou ícone, sem texto nem fala: não há mensagem"
       - "a instrução exibida na abertura da missão: não responde a uma ação do jogador"
+      - "a missão inteira, quando nela há mais de um tipo de interação com mensagem: conta-se cada tipo, e não a missão"
   - chave: mensagem_de_feedback
     termo: mensagem de feedback
     gatilhos: [mensagem de feedback, mensagens de feedback]
     ancora: "D17 (texto novo)"
-    texto: "cada texto ou fala que o jogo exibe em um ponto de feedback em resposta a uma ação do jogador, tanto quando a ação é correta quanto quando é incorreta; duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só diferem em valor que o jogo insere em um mesmo modelo de frase (nome do jogador, pontuação, número da tentativa, item citado)"
+    texto: "cada texto ou fala que o jogo exibe em um ponto de feedback em resposta a uma ação do jogador, tanto quando a ação é correta quanto quando é incorreta; duas exibições são a mesma mensagem quando têm o mesmo texto ou a mesma fala, ou quando só diferem em valor que o jogo insere em um mesmo modelo de frase (nome do jogador, pontuação, número da tentativa, item citado); a sequência de legendas ou falas de uma mesma cena, exibida sem ação do jogador entre elas, conta como uma mensagem, e textos de telas ou cenas diferentes são mensagens diferentes"
     unidade: true
     exemplos:
       - "«Correto!», exibido quando o jogador acerta a pergunta"
       - "«Releia a placa da entrada», exibido quando o jogador erra a pergunta"
       - "«Tentativa 2 de 3» e «Tentativa 3 de 3»: uma só mensagem, porque só o número muda"
+      - "as três legendas da cena exibida depois da captura, uma depois da outra e sem ação do jogador entre elas: uma só mensagem"
+      - "a frase da tela de falha e, em seguida, as legendas da cena de consequência: duas mensagens, porque são duas telas"
     contraexemplos:
       - "a buzina ou o X vermelho, sem texto nem fala"
       - "a instrução da missão, exibida antes de qualquer ação do jogador"
@@ -252,12 +256,14 @@ termos:
     termo: objeto interativo
     gatilhos: [objeto interativo, objetos interativos]
     ancora: D32
-    texto: "um objeto do jogo sobre o qual o jogador executa ao menos uma ação (examinar, pegar, usar, abrir, mover, combinar ou selecionar) e ao qual o jogo responde com mudança de estado ou com mensagem; objetos iguais (mesmo nome e mesma função) contam uma vez, e não são objeto interativo o objeto que o jogador apenas vê, sem ação possível, nem o elemento de interface (botão, menu, barra)"
+    texto: "um objeto do jogo sobre o qual o jogador executa ao menos uma ação (examinar, pegar, tocar, usar, abrir, mover, combinar ou selecionar) e ao qual o jogo responde com mudança de estado ou com mensagem; o contato do personagem do jogador com o objeto conta como ação quando o jogo responde a ele; objetos iguais (mesmo nome e mesma função) contam uma vez, e não são objeto interativo o objeto que o jogador apenas vê, sem ação possível, nem o elemento de interface (botão, menu, barra)"
     unidade: true
     exemplos:
       - "a alavanca que o jogador puxa e que abre a porta"
       - "o livro que o jogador examina e que exibe um texto"
       - "a chave que o jogador pega e que vai para o inventário"
+      - "o alimento que some e enche a barra quando o personagem do jogador o toca"
+      - "o predador ou o obstáculo que, ao contato com o personagem do jogador, tira uma vida ou encerra a fase"
     contraexemplos:
       - "a árvore do fundo, que o jogador só vê"
       - "o botão «Pausar» e a barra de vida: são interface"

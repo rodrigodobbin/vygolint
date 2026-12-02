@@ -209,6 +209,20 @@ class RenderEsqueletoTest(unittest.TestCase):
         so_video = _modelo_comentado(self._render_com(["video"], True), "D06")["componentes"]
         self.assertEqual(so_video["conteudo_livre"], {"fontes": {}})
 
+    def test_example_total_of_learning_objectives_never_comes_from_video(self):
+        g = self.cat["glossario"]
+        d02 = next(d for d in self.cat["diretrizes"] if d["id"] == "D02")
+        self.assertEqual(modelo_de_entrada(d02, ["video"], g)["total"], "desconhecido")
+        self.assertEqual(modelo_de_entrada(d02, ["documentacao", "video"], g)["total"]["fonte"], "documentacao")
+        d01 = next(d for d in self.cat["diretrizes"] if d["id"] == "D01")
+        self.assertEqual(modelo_de_entrada(d01, ["video"], g)["total"]["fonte"], "video")
+
+    def test_header_explains_the_unobserved_unit_with_components_and_the_item_note(self):
+        texto = self._render_com(["video"], False)
+        cabecalho = texto[: texto.index("jogo:")]
+        self.assertIn("a que não foi observada fica só com o `nome`", cabecalho)
+        self.assertIn("`observacao` (opcional) diz por que ele não foi observado", cabecalho)
+
     def test_emitir_round_trips(self):
         doc = {
             "total": {"valor": 2, "fonte": "video", "prova": "v.mp4 00:00:01 — texto: com \"aspas\" e # cerquilha"},
@@ -294,6 +308,14 @@ class InventarioTest(unittest.TestCase):
             self.assertIn(f"| # | {titulo} | Onde aparece |", texto)
             self.assertIn(f"Denominador de: {', '.join(ids)}.", texto)
         self.assertIn("Definição: " + " ".join(g["transicao"]["texto"].split()), texto)
+
+    def test_warns_where_the_denominator_restricts_the_unit(self):
+        texto = render_inventario(self.cat, "J", ["video"], {"video": ["gameplay"]})
+        avisos = [l for l in texto.splitlines() if l.startswith("Atenção: ")]
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("em D33 e D34 o denominador é «desafios, sem contar o primeiro»", avisos[0])
+        self.assertLess(texto.index("## Desafio"), texto.index(avisos[0]))
+        self.assertLess(texto.index(avisos[0]), texto.index("## Cenário jogável"))
 
     def test_lists_scope_files_with_placeholders(self):
         texto = render_inventario(

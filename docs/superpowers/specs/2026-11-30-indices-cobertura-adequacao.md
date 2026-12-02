@@ -1,7 +1,7 @@
 # vygolint — Adequação à proposta "Diretrizes como indicadores"
 
 Data: 2026-11-30
-Status: implementado; piloto feito só com vídeo (5.18), a repetir com GDD e código se existirem. Regras em `docs/regras.md`; definições e vocabulário em `catalog/definicoes.yaml`; os 40 indicadores em `catalog/D01.yaml` … `D40.yaml`, com versão legível em `docs/catalogo.md`; scripts, skills, manifestos e textos no modelo de indicadores, versão 0.5.0; modelo de graus e níveis removido (5.16, 5.17); decisões registradas na seção 5; resultado e pendências do piloto em `docs/experimentos/2026-12-02-piloto-indicadores.md`
+Status: implementado; piloto feito só com vídeo (5.18) e refeito com as decisões de 5.19, a repetir com GDD e código se existirem. Regras em `docs/regras.md`; definições e vocabulário em `catalog/definicoes.yaml`; os 40 indicadores em `catalog/D01.yaml` … `D40.yaml`, com versão legível em `docs/catalogo.md`; scripts, skills, manifestos e textos no modelo de indicadores, versão 0.5.0; modelo de graus e níveis removido (5.16, 5.17); decisões registradas na seção 5; resultado e pendências do piloto em `docs/experimentos/2026-12-02-piloto-indicadores.md`
 Branch: `feat/indices-cobertura`
 Vocabulário: seção 7. Base metodológica: seção 8.
 
@@ -618,6 +618,30 @@ Execução de 4.7. O relato completo, com o perfil, a comparação com a avalia�
 8. **Comparação com a avaliação antiga.** Descritiva, por diretriz, como previsto em 5.16, item 4.
 
 O relato termina com seis pontos a decidir (seção 6 dele); nenhum foi decidido aqui.
+
+### 5.19 Decisões do autor depois do piloto (2026-12-02)
+
+O autor recebeu, em quatro blocos, as lacunas e os pontos em aberto do relato do piloto, com uma recomendação em cada um e o aviso do que tocava em decisão anterior, e aceitou todas as recomendações. O efeito no piloto está na seção 7 do relato.
+
+1. **Correções sem escolha de método.** A skill `vygolint-indicador` diz o que vale quando o total é conhecido e nada foi observado (unidade listada com `fontes: {}` e total provado). O esqueleto explica a unidade não observada de D19 e D40, não mostra total de objetivo de aprendizagem vindo de vídeo e avisa, no inventário, os indicadores cujo denominador restringe a unidade (D33, D34). A skill documenta `prova` e `provas` em D10. Os sinais de vídeo de D17 (legenda que o próprio jogo corta), D32 (sem documento, objetos existentes e não observados) e D34 (total pela gravação inteira) foram ajustados.
+2. **`observacao` por item.** Unidade, componente, condição e trecho aceitam uma `observacao` própria, opcional. Revê 5.15, item 2, que só previa a da entrada e a de cada fonte.
+3. **Contagem.**
+   - Ponto de feedback: cada tipo de interação com mensagem, dentro da missão ou do minijogo; a missão com um só tipo conta como um ponto. Refina a definição aprovada em 5.12.
+   - Mensagem de feedback: as legendas ou falas de uma mesma cena, sem ação do jogador entre elas, contam como uma mensagem. Refina a definição aprovada em 5.12.
+   - Objeto interativo: o contato do personagem do jogador com o objeto conta como ação quando o jogo responde a ele.
+   - Total mostrado pela gravação inteira: vale para o que está no caminho do jogo (missões, minijogos, desafios, cenários jogáveis, transições, pontos de seleção, tempo) e não para o que depende de ações do jogador. Estende `docs/regras.md`, 3.1.
+   - D10: as telas de abertura antes do menu, o menu inicial e a tela final ficam fora das partes avaliadas.
+   - D03, ritmo: pressão de tempo anunciada sem contador visível deixa o desafio não observado no vídeo.
+   - D05 e D29: percurso automático sem tentativa de sair do caminho é não observado; o vídeo não decide a restrição.
+   - D19: sem lista de objetivos de aprendizagem, formação de conceitos não se decide, e o desafio fica não observado. Mantém a regra de 5.15, item 3 (a unidade só conta com tudo decidido).
+   - D30: basta a fonte nomear ou descrever o referente; nome de pessoa, instituição ou apoiador nos créditos não é fonte do referente; o mesmo trecho pode provar referente e correspondência.
+   - D28: a ameaça ou o evento anunciado no texto de instrução conta como evento sem desfecho.
+4. **Leitura e apresentação.**
+   - Cobertura com total desconhecido: o número continua 0 (`docs/regras.md`, 3.2; decisão 5.1). O perfil ganha a coluna "Itens vistos, total desconhecido", com os ids, e o radar marca a categoria; `resultado.yaml` guarda a contagem por categoria.
+   - Corte de 50%: mantido, com 50% contando como alto.
+   - Denominador zero: o relatório escreve, antes da recomendação do catálogo, que o jogo não tem nenhuma unidade do que o indicador conta e que a recomendação só se aplica quando houver ao menos uma.
+   - D33 com cobertura de 100% por total zero vindo de fonte que o indicador não aceita: mantido.
+5. **Continuam abertos.** Repetir o piloto com GDD e código; medir a concordância entre avaliadores; refazer os 40 indicadores com a skill e o catálogo revistos (a reexecução só alterou as entradas que as decisões alcançavam).
 
 ## 6. Ordem sugerida
 

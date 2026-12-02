@@ -152,6 +152,22 @@ class UnidadesTest(Base):
         av["indicadores"]["D01"]["unidades"][0]["fontes"]["documentacao"] = {"atende": True, "provas": ["d p. 1 — x"]}
         self.assertErro(av, "fonte documentacao não está em contexto.fontes")
 
+    def test_item_aceita_observacao_propria(self):
+        av = self.av()
+        ind = av["indicadores"]
+        ind["D01"]["unidades"].append({"nome": "Missão 3", "fontes": {}, "observacao": "o vídeo termina antes"})
+        ind["D01"]["total"]["valor"] = 3
+        ind["D06"]["componentes"]["canal"]["observacao"] = "canal visto só no código"
+        ind["D17"]["unidades"][0]["observacao"] = "ponto visto em duas fases"
+        ind["D17"]["unidades"][0]["itens"][0]["observacao"] = "texto exibido duas vezes"
+        ind["D19"]["unidades"].append({"nome": "Desafio não visto", "observacao": "sem lista de objetivos"})
+        ind["D19"]["total"]["valor"] = 3
+        ind["D40"]["unidades"][0]["condicao"]["observacao"] = "a mensagem cita o objeto"
+        ind["D10"]["tempo"]["trechos"].append({"nome": "Cena pulada", "observacao": "sem barra de progresso"})
+        self.assertEqual(self.erros(av), [])
+        ind["D01"]["unidades"][-1]["observacao"] = " "
+        self.assertTrue(any("Missão 3" in e and "observacao deve ser texto não vazio" in e for e in self.erros(av)))
+
     def test_fonte_precisa_de_resultado_e_provas(self):
         av = self.av()
         av["indicadores"]["D01"]["unidades"][0]["fontes"]["video"] = {"atende": "sim", "provas": []}

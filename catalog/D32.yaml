@@ -42,6 +42,7 @@ indicador:
         - "o jogador executa ação sobre o objeto, e o jogo responde com mudança de estado ou com mensagem"
         - "o objeto é representado com o nome e a função que tem fora do jogo e consta no documento como item do cotidiano do público-alvo"
         - "o objeto visto sem ação do jogador conta como não observado: o vídeo não mostra se ele é interativo"
+        - "nenhum documento foi entregue: os objetos interativos registrados contam como existentes e não observados, e não como objetos que não atendem"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente o público-alvo (faixa etária, série ou perfil) e os itens do cotidiano do público-alvo, citados pelo nome, ou os objetos de um local da rotina atribuído ao público-alvo (casa, escola, bairro, transporte). Registrar os objetos do jogo que são item do cotidiano do público-alvo, com a ação que o jogador executa sobre cada um e a resposta do jogo"
     design: "Trocar objetos interativos fantásticos, inventados ou de ambiente especializado por itens do cotidiano do público-alvo, nos termos das definições, com o nome e a função que têm fora do jogo. Definir, para os itens do cotidiano que hoje aparecem só como elemento visual, ao menos uma ação do jogador (examinar, pegar, usar, abrir, mover, combinar ou selecionar) e a resposta do jogo a essa ação, com mudança de estado ou mensagem"

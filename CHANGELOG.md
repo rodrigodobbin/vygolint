@@ -23,6 +23,8 @@ Modelo de indicadores, índices e cobertura no lugar do modelo de graus e nívei
 
 - `scripts/vygolint_sensibilidade.py`: recalcula o perfil com regras alternativas (indicador sem evidência fora da média, média geométrica, peso por indicador).
 - `docs/experimentos/2026-12-02-piloto-indicadores.md`: piloto do modelo na Corrida Antártica, só com vídeo.
+- O perfil lista, por categoria, os indicadores com itens vistos e total desconhecido; o indicador de denominador zero traz uma frase fixa antes da recomendação; cada item de `avaliacao.yaml` aceita `observacao` própria.
+- Decisões de contagem depois do piloto: ponto e mensagem de feedback, objeto interativo, total mostrado pela gravação inteira (`docs/regras.md`, 3.1) e sinais de D03, D05, D10, D17, D19, D28, D29, D30, D32 e D34.
 
 ### Removido
 

@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from .avaliacao import DESCONHECIDO, FONTES, blocos_do_indicador, indicadores_por_id
-from .calculo import descrever_cobertura, descrever_contagem, hms, itens_que_nao_atendem, pct
+from .calculo import FRASE_DENOMINADOR_ZERO, descrever_cobertura, descrever_contagem, hms, itens_que_nao_atendem, pct
 from .render_indicadores import CLAUSULA, formula, resumo_do_calculo
 
 _TEMPLATE = Path(__file__).with_name("relatorio_aderencia_template.html")
@@ -68,6 +68,7 @@ def _no(rotulo, item, campo, texto=None):
     return {
         "rotulo": rotulo,
         "texto": texto,
+        "observacao": item.get("observacao"),
         "fontes": [
             {
                 "fonte": f,
@@ -113,11 +114,11 @@ def _provas_do_bloco(entrada, bloco, tipo):
         if tipo == "unidades":
             no = _no(u["nome"], u, "atende")
         elif tipo == "unidades_com_itens":
-            no = _no(u["nome"], None, "atende")
+            no = _no(u["nome"], {"observacao": u.get("observacao")}, "atende")
             no["total"] = _total(u.get("total"))
             no["filhos"] = [_no(it["nome"], it, "atende") for it in u.get("itens") or []]
         else:
-            no = _no(u["nome"], None, "atende")
+            no = _no(u["nome"], {"observacao": u.get("observacao")}, "atende")
             if u.get("componentes") is not None or u.get("condicao") is not None:
                 no["filhos"] = _componentes(u.get("componentes"), bloco["componentes"])
                 if "condicao" in bloco:
@@ -175,6 +176,7 @@ def build_data(res, av, catalog):
             "leitura": c["leitura"],
             "indicadores": list(c["indicadores"]),
             "calculados": c["calculados"],
+            "vistos_sem_total": list(c["vistos_sem_total"]),
         })
     indicadores = []
     for iid, r in res["indicadores"].items():
@@ -217,7 +219,10 @@ def build_data(res, av, catalog):
         "categorias": categorias,
         "indicadores": indicadores,
         "o_que_mudar": [
-            {"id": m["id"], "vias": [{"via": v, "texto": t} for v, t in m["vias"]], "nao_atendem": list(m["nao_atendem"])}
+            {
+                "id": m["id"], "vias": [{"via": v, "texto": t} for v, t in m["vias"]], "nao_atendem": list(m["nao_atendem"]),
+                "denominador_zero": FRASE_DENOMINADOR_ZERO if m["denominador_zero"] else None,
+            }
             for m in res["o_que_mudar"]
         ],
         "para_avaliar": [_para_avaliar(p, res["indicadores"][p["id"]]) for p in res["para_avaliar"]],

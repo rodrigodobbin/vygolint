@@ -27,7 +27,7 @@ indicador:
         - "o cenário só tem objetos cuja resposta não se relaciona a nenhum objetivo listado, ou não tem objeto interativo: não atende"
     documentacao: null
     video:
-      procedimento: "Percorrer cada cenário jogável que aparece no vídeo e registrar, com o instante, os objetos com os quais o jogador interage e a resposta do jogo. Comparar cada resposta com os objetivos de aprendizagem listados no GDD ou documento equivalente. O vídeo mostra o cenário que atende; o cenário em que o jogador gravado não usa objeto ligado a objetivo conta como não observado, porque pode haver objeto que ele não usou. O vídeo mostra o total de cenários jogáveis quando exibe uma tela que os lista"
+      procedimento: "Percorrer cada cenário jogável que aparece no vídeo e registrar, com o instante, os objetos com os quais o jogador interage e a resposta do jogo. Comparar cada resposta com os objetivos de aprendizagem listados no GDD ou documento equivalente. O vídeo mostra o cenário que atende; o cenário em que o jogador gravado não usa objeto ligado a objetivo conta como não observado, porque pode haver objeto que ele não usou. O vídeo mostra o total de cenários jogáveis quando exibe uma tela que os lista, ou quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o jogador age sobre um objeto do cenário, e o objeto muda de estado ou o jogo exibe informação"
         - "a mudança de estado ou a informação enuncia, exemplifica ou testa um objetivo listado, ou é dado necessário para resolver um desafio ligado a ele"

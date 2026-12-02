@@ -118,7 +118,9 @@ class SkillsTest(unittest.TestCase):
             return h * 3600 + m * 60 + s_
 
         gravado = sum(seg(e["fim"]) - seg(e["t"]) for e in passivos)
-        self.assertEqual(registro["tempo_fora_dos_trechos_passivos"], seg(registro["duracao"]) - gravado)
+        avaliado = seg(registro["fim_do_desfecho"]) - seg(registro["inicio_do_jogo"])
+        self.assertLessEqual(seg(registro["fim_do_desfecho"]), seg(registro["duracao"]))
+        self.assertEqual(registro["tempo_fora_dos_trechos_passivos"], avaliado - gravado)
         self.assertIn(registro["percorre_o_jogo_inteiro"], ("sim", "nao", True, False))
         for trecho in ("comprimento integral", "tempo_fora_dos_trechos_passivos", "nao_determinado", "transicao", "selecao"):
             self.assertIn(trecho, t)

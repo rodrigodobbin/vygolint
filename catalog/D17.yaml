@@ -36,7 +36,7 @@ indicador:
       procedimento: "Registrar, com o instante, cada texto ou fala que o jogo exibe em resposta a uma ação do jogador. Agrupar os registros por ponto de feedback, contar uma vez as mensagens repetidas e marcar em cada mensagem se orienta a próxima ação. O vídeo só mostra as mensagens das ações que o jogador fez: no ponto em que ele só acerta, as mensagens de ação incorreta ficam sem ser vistas. Sem código ou documentação, o total de mensagens é desconhecido"
       sinais:
         - "a mensagem aparece inteira e legível, ou a fala é audível, no trecho citado"
-        - "a mensagem cortada pela edição ou ilegível conta como não observada"
+        - "a mensagem cortada pela edição ou ilegível conta como não observada; a que o próprio jogo exibe cortada, com o trecho legível suficiente para decidir se orienta, conta como observada"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente, para cada ponto de feedback, a lista das mensagens exibidas em resposta às ações do jogador e a próxima ação que cada uma indica"
     design: "Definir, para cada mensagem de feedback que só sinaliza ou só explica o resultado, inclusive a de ação correta, o que ela passa a dizer ao jogador sobre o que fazer em seguida: uma ação a executar, um conteúdo a rever ou o próximo objetivo"

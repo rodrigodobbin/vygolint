@@ -14,20 +14,22 @@
 
 Os 12 índices de categoria, cada um com a sua cobertura. Não há índice geral do jogo nem nível. Valor e cobertura são lidos juntos, com corte em 50% (docs/regras.md, seção 8).
 
-| Categoria | Índice | Cobertura | Indicadores | Leitura |
-|---|---|---|---|---|
-| Interação | 89% | 81% | 15 | o jogo faz |
-| Mediação | 100% | 100% | 7 | o jogo faz |
-| Autonomia | 100% | 100% | 2 | o jogo faz |
-| Socialização | 50% | 50% | 2 | o jogo faz |
-| Lúdico | 100% | 100% | 2 | o jogo faz |
-| Realismo | 100% | 100% | 3 | o jogo faz |
-| Personalização | 100% | 100% | 3 | o jogo faz |
-| Organização | 100% | 100% | 1 | o jogo faz |
-| Resolução de problemas | 100% | 100% | 1 | o jogo faz |
-| Linguagem | 100% | 100% | 1 | o jogo faz |
-| Atenção | 100% | 100% | 1 | o jogo faz |
-| Aprendizado | 100% | 100% | 1 | o jogo faz |
+| Categoria | Índice | Cobertura | Indicadores | Itens vistos, total desconhecido | Leitura |
+|---|---|---|---|---|---|
+| Interação | 89% | 81% | 15 | D10, D13 | o jogo faz |
+| Mediação | 100% | 100% | 7 | — | o jogo faz |
+| Autonomia | 100% | 100% | 2 | — | o jogo faz |
+| Socialização | 50% | 50% | 2 | — | o jogo faz |
+| Lúdico | 100% | 100% | 2 | — | o jogo faz |
+| Realismo | 100% | 100% | 3 | — | o jogo faz |
+| Personalização | 100% | 100% | 3 | — | o jogo faz |
+| Organização | 100% | 100% | 1 | — | o jogo faz |
+| Resolução de problemas | 100% | 100% | 1 | — | o jogo faz |
+| Linguagem | 100% | 100% | 1 | — | o jogo faz |
+| Atenção | 100% | 100% | 1 | — | o jogo faz |
+| Aprendizado | 100% | 100% | 1 | — | o jogo faz |
+
+Nos indicadores da coluna «Itens vistos, total desconhecido», as fontes mostraram itens e nenhuma mostrou quantos existem. A cobertura deles conta 0 (docs/regras.md, 3.2); isso não quer dizer que nada foi visto.
 
 ## 3. Indicadores por categoria
 
@@ -147,6 +149,7 @@ Indicadores com valor abaixo de 100% e alguma evidência, começando pelos de va
 - Leitura: denominador zero: o jogo não faz: é o que mudar
 - Não atendem:
   - Denominador zero. O GDD ou documento equivalente não lista objetivos de aprendizagem: não há objetivo a contar
+- Denominador zero: O jogo não tem nenhuma unidade do que este indicador conta. A recomendação do catálogo, abaixo, só se aplica depois que o jogo tiver ao menos uma.
 - Documentação: Listar no GDD ou documento equivalente os objetivos de aprendizagem. Registrar, para cada objetivo listado, a missão ou cenário de introdução e a missão ou cenário de cobrança, com o objetivo da missão e os objetos ou dados manipulados em cada uma
 - Design: Incluir, para cada objetivo de aprendizagem que não é cobrado fora da situação de introdução, ao menos uma missão ou cenário em que ele seja cobrado com objetivo de missão, ou conjunto de objetos ou dados manipulados, diferente do da introdução
 
@@ -224,6 +227,7 @@ Itens em que duas fontes deram resultados diferentes. Código vale contra vídeo
     - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D01
   - Conflito entre vídeo e documentação: adotado "não atende". GDD descreve versão anterior da missão
 - Missão 3: não observada
+  - Observação do avaliador: a gravação termina antes da missão 3, e o GDD não a descreve
 
 ### D02 — Transposição de conceitos — 0% (denominador zero), cobertura 100% (nenhuma unidade existe)
 - Total: 0 (documentação): docs/gdd.md p. 1 — trecho que satisfaz total

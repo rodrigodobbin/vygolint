@@ -50,12 +50,13 @@ indicador:
         - "o documento diz quais desafios têm limite de tempo"
         - "o documento diz se há opção do jogador para desativar ou ampliar o limite"
     video:
-      procedimento: "Fazer três registros, com o instante. Pontos de seleção: cada tela, menu, mapa ou hub que mostra missões ou minijogos, quantos aparecem disponíveis e qual o jogador inicia. Transições: cada passagem de uma missão ou minijogo para outro, e se houve ação do jogador antes dela. Limite de tempo: em cada missão e minijogo, se há contador de tempo visível e o que ocorre quando ele chega a zero. O vídeo mostra o total de desafios quando exibe uma tela que os lista; sem código, o total de pontos de seleção e de transições é desconhecido"
+      procedimento: "Fazer três registros, com o instante. Pontos de seleção: cada tela, menu, mapa ou hub que mostra missões ou minijogos, quantos aparecem disponíveis e qual o jogador inicia. Transições: cada passagem de uma missão ou minijogo para outro, e se houve ação do jogador antes dela. Limite de tempo: em cada missão e minijogo, se há contador de tempo visível e o que ocorre quando ele chega a zero. O vídeo mostra o total de desafios quando exibe uma tela que os lista, e o de desafios, de pontos de seleção e de transições quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1); fora disso, sem código, o total de pontos de seleção e de transições é desconhecido"
       sinais:
         - "no ponto de seleção, dois ou mais itens aparecem disponíveis ao mesmo tempo, e o jogador inicia um deles"
         - "a transição é precedida por ação do jogador"
         - "o jogador permanece no desafio sem ser interrompido por esgotamento de tempo; se há contador visível e o vídeo mostra o esgotamento, o desafio não termina nem falha"
         - "o desafio com contador visível cujo esgotamento o vídeo não mostra conta como não observado"
+        - "o desafio em que o jogo anuncia pressão de tempo em texto ou fala, sem contador visível e sem que a gravação mostre o que ocorre quando o jogador demora, conta como não observado: o vídeo não mostra se há temporizador"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente as regras de tempo de cada missão e minijogo, indicando quais têm limite de tempo. Registrar, para cada um com limite, a opção do jogador que o desativa ou amplia"
     design: "Definir, em cada ponto de seleção, duas ou mais missões ou minijogos disponíveis ao mesmo tempo, para o jogador escolher qual iniciar. Prever, ao fim de cada missão ou minijogo, uma ação do jogador que dispare a passagem para o seguinte. Retirar o limite de tempo obrigatório de cada desafio que o tem, ou prever uma opção do jogador que o desative ou amplie"

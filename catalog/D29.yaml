@@ -36,12 +36,13 @@ indicador:
         - "a descoberta e a informação descritas se enquadram na definição de incentivo de exploração"
         - "o cenário citado só pelo nome, sem a descrição do que há fora do caminho obrigatório, conta como existente e não observado"
     video:
-      procedimento: "Registrar, com o instante, cada momento em que o jogador obtém recompensa, descoberta ou informação: o cenário, se há missão em curso nele, o que foi obtido e se o objetivo da missão em curso exigia o que foi obtido (o objetivo listado no GDD ou, sem GDD, o anunciado pelo jogo). O vídeo mostra os incentivos que o jogador gravado obteve: o cenário em que ele obtém um incentivo fora do caminho obrigatório está observado e conta no numerador; o cenário em que ele não obtém nenhum conta como não observado, porque a falta de incentivo no vídeo não prova que o jogo não o oferece. Sem código ou documentação, o total de cenários jogáveis é desconhecido"
+      procedimento: "Registrar, com o instante, cada momento em que o jogador obtém recompensa, descoberta ou informação: o cenário, se há missão em curso nele, o que foi obtido e se o objetivo da missão em curso exigia o que foi obtido (o objetivo listado no GDD ou, sem GDD, o anunciado pelo jogo). O vídeo mostra os incentivos que o jogador gravado obteve: o cenário em que ele obtém um incentivo fora do caminho obrigatório está observado e conta no numerador; o cenário em que ele não obtém nenhum conta como não observado, porque a falta de incentivo no vídeo não prova que o jogo não o oferece. Sem código ou documentação, o total de cenários jogáveis é desconhecido, salvo quando a gravação percorre o jogo do início ao fim (docs/regras.md, 3.1)"
       sinais:
         - "o jogador está fora do caminho obrigatório, e nenhum objetivo da missão em curso exigia o que foi obtido"
         - "o que foi obtido é recompensa, descoberta ou informação nos termos da definição de incentivo de exploração"
         - "há missão em curso no cenário em que a obtenção ocorre"
         - "a obtenção exigida pelo caminho obrigatório não é incentivo de exploração"
+        - "o cenário percorrido inteiro sem incentivo obtido conta como não observado, também quando o percurso é automático"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente a lista de cenários jogáveis. Registrar, para cada cenário jogável, ao menos um incentivo de exploração (recompensa, descoberta ou informação) que nenhum objetivo da missão exige. Registrar que cada um desses incentivos só é obtido fora do caminho obrigatório"
     design: "Incluir, em cada cenário jogável sem incentivo de exploração, ao menos um incentivo de exploração, nos termos das definições, fora do caminho obrigatório. Definir que nenhum objetivo nem condição de conclusão da missão exija obter esse incentivo e que o jogador que segue apenas o caminho obrigatório não o receba"
