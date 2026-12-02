@@ -39,6 +39,7 @@ indicador:
         - "o item obtido passa a constar em inventário, diário, caderno ou painel"
         - "em momento posterior, uma missão ou desafio só avança com a posse, o valor ou o conteúdo do item coletado: há uso posterior"
         - "a informação coletável cuja coleta o vídeo mostra, sem mostrar o uso, conta como não observada"
+        - "sem GDD ou documento equivalente e sem código entre as fontes, nenhum item pode ser classificado como informação coletável: nenhuma unidade é listada, e o total é desconhecido, e não zero"
   recomendacao:
     documentacao: "Registrar no GDD ou documento equivalente o que o jogador coleta, como o jogo o guarda e a qual objetivo de aprendizagem cada informação é relativa. Registrar, para cada informação coletável, a missão ou o desafio posterior que exige a posse, o valor ou o conteúdo dela"
     design: "Incluir, para cada informação coletável que não tem uso posterior, uma condição em missão ou desafio posterior à coleta que exija a posse, o valor ou o conteúdo dela. No jogo sem informação coletável, definir ao menos uma informação relativa a um objetivo de aprendizagem que o jogador obtenha por ação própria e que o jogo guarde em inventário, diário, caderno ou painel"

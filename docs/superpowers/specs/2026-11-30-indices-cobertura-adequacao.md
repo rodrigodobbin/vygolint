@@ -641,7 +641,9 @@ O autor recebeu, em quatro blocos, as lacunas e os pontos em aberto do relato do
    - Corte de 50%: mantido, com 50% contando como alto.
    - Denominador zero: o relatório escreve, antes da recomendação do catálogo, que o jogo não tem nenhuma unidade do que o indicador conta e que a recomendação só se aplica quando houver ao menos uma.
    - D33 com cobertura de 100% por total zero vindo de fonte que o indicador não aceita: mantido.
-5. **Continuam abertos.** Repetir o piloto com GDD e código; medir a concordância entre avaliadores; refazer os 40 indicadores com a skill e o catálogo revistos (a reexecução só alterou as entradas que as decisões alcançavam).
+5. **Segunda execução.** Os 40 indicadores foram refeitos do esqueleto vazio por quatro subagentes novos, com a skill e o catálogo revistos e o mesmo inventário: nenhum indicador mudou de valor, de cobertura nem de estado (relato, seção 8). O resultado mede reprodução com o mesmo inventário e o mesmo modelo, e não concordância entre avaliadores. A execução relatou nove lacunas novas (relato, 8.3). Sete foram corrigidas na skill, no esqueleto, no inventário e nos sinais de D04 e D11, sem mudar cálculo (relato, 8.4); o inventário passou a ter uma coluna de nome curto por unidade.
+6. **D39 e D30, decididos pelo autor.** Em D39 vale a definição local: só sinaliza o marcador, o destaque ou o texto ou fala que cita o elemento e diz onde ele está ou qual valor ler; nomear ou ilustrar o elemento não sinaliza, e o sinal de vídeo passou a dizer o mesmo que o de código. Em D30, o que o jogo exibe no início da primeira missão conta como documento equivalente para o indicador. O piloto não muda (relato, 8.5).
+7. **Continuam abertos.** Repetir o piloto com GDD e código; medir a concordância entre avaliadores.
 
 ## 6. Ordem sugerida
 

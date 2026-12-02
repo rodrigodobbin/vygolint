@@ -31,6 +31,7 @@ indicador:
       sinais:
         - "o jogador age sobre um objeto do cenário, e o objeto muda de estado ou o jogo exibe informação"
         - "a mudança de estado ou a informação enuncia, exemplifica ou testa um objetivo listado, ou é dado necessário para resolver um desafio ligado a ele"
+        - "sem GDD ou documento equivalente e sem código entre as fontes, o vídeo não liga a resposta de um objeto interativo a um objetivo de aprendizagem: o cenário conta como não observado, e não como cenário que não atende"
   recomendacao:
     documentacao: null
     design: "Definir, para cada cenário jogável, ao menos um objeto interativo cuja resposta enuncie, exemplifique ou teste um objetivo de aprendizagem do GDD ou documento equivalente, ou seja dado necessário para resolver um desafio ligado a ele"

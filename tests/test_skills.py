@@ -77,6 +77,20 @@ class SkillsTest(unittest.TestCase):
                        "Você não atribui valor", "docs/regras.md"):
             self.assertIn(trecho, t)
 
+    def test_indicador_covers_the_cases_the_pilot_found(self):
+        t = self._ler("vygolint-indicador")
+        for trecho in (
+            "o total é conhecido (o inventário traz a lista e a prova)",
+            "o total não é conhecido, mas o inventário lista unidades que existem",
+            "Registre na `observacao` da unidade o que a fonte mostrou dos componentes que se decidem",
+            "A `observacao` da entrada é opcional aqui",
+            "nome curto da segunda coluna da tabela do inventário",
+            "`fora_dos_trechos` e `declarado` levam `prova` (um texto)",
+            "quando a gravação percorre o jogo do início ao fim",
+        ):
+            self.assertIn(trecho, t)
+        self.assertIn("Cada item tem um nome curto (segunda coluna)", self._ler("vygolint-avaliar"))
+
     def test_clause_matches_the_one_the_report_prints(self):
         from vygolint_catalog.render_indicadores import CLAUSULA as do_relatorio
 

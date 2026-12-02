@@ -244,4 +244,61 @@ A análise de sensibilidade quase não muda: sem evidência fora da média, a ma
 
 ### 7.3 O que a reexecução não testou
 
-A reexecução aplicou as decisões às entradas que elas alcançavam; os quatro subagentes não refizeram os 40 indicadores com a skill e o catálogo novos. As leituras de 5.1, que decidem entre 0% e 100% em indicadores de uma só unidade, são as mesmas da primeira execução.
+A reexecução aplicou as decisões às entradas que elas alcançavam; os quatro subagentes não refizeram os 40 indicadores com a skill e o catálogo novos. Isso foi feito em seguida, na segunda execução (seção 8).
+
+## 8. Segunda execução, com a skill e o catálogo revistos
+
+Os 40 indicadores foram preenchidos de novo, do esqueleto vazio, por quatro subagentes novos, nos mesmos quatro grupos. Eles leram a skill, o catálogo e as regras já com as decisões de 5.19, e não tinham acesso à primeira execução nem às partes uns dos outros. O inventário e o registro de vídeo foram os mesmos da reexecução (seção 7). A pasta é `vygolint-out-indicadores-2/`, ao lado da primeira.
+
+### 8.1 Resultado
+
+O relatório saiu com `--strict` sem avisos: 12 calculados, 25 sem evidência, 2 com denominador zero, 1 fora do contexto. `vygolint_diff.py` entre a reexecução (7.2) e a segunda execução: **nenhum dos 40 indicadores mudou de valor, de cobertura nem de estado**, e os 12 índices são os mesmos.
+
+- D03 e D10 saíram como nas decisões (ritmo não observado; 33 s de 98 s) sem instrução no pedido aos subagentes: eles aplicaram os sinais novos do catálogo.
+- Nos sete indicadores de uma só unidade em que uma leitura decide o valor (5.1), os subagentes novos adotaram a mesma leitura dos primeiros e registraram a mesma alternativa.
+- Os quatro subagentes somaram cerca de 724 mil tokens e terminaram em menos de 4 minutos cada.
+
+### 8.2 O que essa igualdade mede, e o que não mede
+
+Mede que o preenchimento é reproduzível quando o inventário, o registro de vídeo, o catálogo e o modelo que avalia são os mesmos: dois grupos de agentes sem contato chegaram às mesmas 40 entradas.
+
+Não mede concordância entre avaliadores. O registro de vídeo e o inventário já trazem decisões de quem os escreveu (o que é um ponto de feedback, quais mensagens existem, o que conta como objeto), e os dois grupos partiram deles. Os avaliadores são instâncias do mesmo modelo, com o mesmo pedido. A dúvida de 5.1 continua: outro avaliador, humano ou outro modelo, pode adotar a leitura alternativa, e em indicador de uma só unidade isso leva de 100% a 0%.
+
+### 8.3 Lacunas novas
+
+Relatadas pelos subagentes da segunda execução. As duas primeiras pediam decisão do autor, tomada em seguida (8.5); as outras sete foram corrigidas (8.4).
+
+1. **D39.** O sinal de vídeo ("nenhum texto visto antes da ação se refere a esse elemento") e a definição local de "sinalizado explicitamente" ("cita o elemento e informa onde ele está") não coincidem, e neste jogo dão resultados opostos. Falta dizer qual prevalece e se a ilustração do elemento em uma cutscene conta como dica.
+2. **D30.** A definição local de "documento equivalente neste indicador" cita a tela de abertura, os créditos e a tela Sobre, e não o início da primeira missão, que o procedimento de vídeo manda registrar. Não fica claro se o texto exibido ali prova componente; a leitura decide entre 100% e sem evidência.
+3. **D19.** A unidade listada só pelo nome não tem onde registrar o que a fonte mostra dos quatro componentes que se decidem; a informação se perde.
+4. **D33.** O esqueleto traz a entrada com total desconhecido e a observação "nenhuma fonte do contexto", enquanto o comentário acima anuncia o denominador zero. Não há modelo de denominador zero para o indicador sem fonte aceita no contexto.
+5. **Skill, seção 5.** Falta o caso "total desconhecido, com unidades conhecidas e não observadas" (D32): a skill diz lista vazia, e o sinal de D32 e a proibição de tirar unidade pedem a lista.
+6. **Skill.** Não diz se a entrada de média de partes precisa de `observacao` quando mistura parte com denominador zero provado e parte sem item observado (D03), nem se a entrada de denominador zero aceita `observacao`.
+7. **Esqueleto de D10.** O modelo só mostra `total_do_jogo: desconhecido`; a forma com segundos, fonte e prova só está na skill.
+8. **D04 e D11.** O texto de denominador zero e o procedimento de código tratam do GDD que não lista objetivos, e não do caso sem GDD nem código.
+9. **Inventário.** As tabelas de mensagem de feedback e de conteúdo fornecido misturam nome e descrição na mesma célula; falta um nome curto para repetir nas entradas.
+
+Achado de precisão, sem efeito no resultado: a 1 quadro por segundo, os limites dos trechos passivos de D10 têm folga de até 1 s (00:00:38 e 00:00:44 ainda mostram jogo nas folhas).
+
+### 8.4 Correção das lacunas 3 a 9
+
+| Lacuna | Correção |
+|---|---|
+| 3. D19 | a skill manda registrar, na `observacao` da unidade listada só pelo nome, o que a fonte mostrou dos componentes que se decidem e qual ficou por decidir |
+| 4. D33 | no indicador sem fonte aceita no contexto e com caso de denominador zero, o esqueleto avisa que o total pode vir de qualquer fonte e mostra a forma da entrada de total zero |
+| 5. Skill, seção 5 | entra o caso de total desconhecido com unidades conhecidas e não observadas: `total: desconhecido` e as unidades listadas com `fontes: {}` |
+| 6. `observacao` da entrada | a skill diz que ela é opcional no denominador zero e no indicador de partes em que alguma parte tem item observado ou total zero provado, como o validador já fazia |
+| 7. Esqueleto de D10 | o comentário traz a forma de `total_do_jogo` e a diferença entre `prova` e `provas` |
+| 8. D04 e D11 | sinal de vídeo para o caso sem GDD nem código: cenário não observado em D04; nenhuma unidade listada e total desconhecido em D11 |
+| 9. Inventário | cada tabela de unidade tem uma coluna de nome curto, que se repete no campo `nome` das entradas, e outra para a descrição ou o texto literal |
+
+As correções não mudam cálculo nem resultado. O inventário das duas execuções do piloto ficou no formato anterior, de três colunas.
+
+### 8.5 Decisões sobre D39 e D30
+
+O autor decidiu as duas lacunas que dependiam dele.
+
+- **D39.** Vale a definição local de "sinalizado explicitamente": só sinaliza o marcador, o destaque ou o texto ou fala que cita o elemento e diz onde ele está ou qual valor ler. O texto, a fala ou a imagem que só nomeia ou mostra o elemento, ou a categoria dele, não sinaliza. O procedimento e os sinais de vídeo passaram a usar a mesma redação do código.
+- **D30.** O que o jogo exibe no início da primeira missão (texto de instrução, fala ou cena de abertura) conta como documento equivalente para este indicador, ao lado da tela de abertura, dos créditos e da tela Sobre.
+
+As duas decisões confirmam a leitura que os subagentes adotaram nas duas execuções: D39 e D30 continuam em 100%, e o resultado do piloto não muda. Consequência que fica registrada: só com vídeo, a abertura que nomeia coisas reais já leva D30 a 100%, com cobertura de 67%, porque o vídeo não decide a falta da fonte do referente.

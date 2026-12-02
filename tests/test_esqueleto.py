@@ -223,6 +223,22 @@ class RenderEsqueletoTest(unittest.TestCase):
         self.assertIn("a que não foi observada fica só com o `nome`", cabecalho)
         self.assertIn("`observacao` (opcional) diz por que ele não foi observado", cabecalho)
 
+    def test_indicator_without_accepted_source_still_shows_the_zero_denominator_form(self):
+        texto = self._render_com(["video"], False)
+        d33 = texto[texto.index("  # D33 — "): texto.index("  # D34 — ")]
+        self.assertIn("# Nenhuma fonte deste contexto é aceita pelo indicador", d33)
+        self.assertIn('troque a entrada por: total: {valor: 0, fonte: video, prova: "..."} e unidades: [].', d33)
+        # D15 has no accepted source here and no zero-denominator case: no such note
+        d15 = texto[texto.index("  # D15 — "): texto.index("  # D16 — ")]
+        self.assertIn("# Nenhuma fonte deste contexto é aceita pelo indicador", d15)
+        self.assertNotIn("troque a entrada por", d15)
+
+    def test_time_indicator_shows_the_form_of_the_total_and_of_the_proofs(self):
+        texto = self._render_com(["video"], False)
+        d10 = texto[texto.index("  # D10 — "): texto.index("  # D11 — ")]
+        self.assertIn('# total_do_jogo: "desconhecido", ou {segundos, fonte, prova}', d10)
+        self.assertIn("levam `prova` (um texto), e cada fonte de um trecho, `provas` (lista)", d10)
+
     def test_emitir_round_trips(self):
         doc = {
             "total": {"valor": 2, "fonte": "video", "prova": "v.mp4 00:00:01 — texto: com \"aspas\" e # cerquilha"},
@@ -300,12 +316,12 @@ class InventarioTest(unittest.TestCase):
         self.assertIn("D03", usos["ponto_de_selecao"])
         self.assertIn("D22", usos["desafio"])
         texto = render_inventario(self.cat, "J", ["video"], {"video": ["gameplay"]}, arquivos={"video": ["gameplay/s.mp4"]})
-        self.assertEqual(texto.count("| Onde aparece |"), len(usos))
+        self.assertEqual(texto.count("| Descrição ou texto literal | Onde aparece |"), len(usos))
         for chave, ids in usos.items():
             termo = g[chave]["termo"]
             titulo = termo[:1].upper() + termo[1:]
             self.assertIn(f"## {titulo}\n", texto)
-            self.assertIn(f"| # | {titulo} | Onde aparece |", texto)
+            self.assertIn(f"| # | {titulo} | Descrição ou texto literal | Onde aparece |", texto)
             self.assertIn(f"Denominador de: {', '.join(ids)}.", texto)
         self.assertIn("Definição: " + " ".join(g["transicao"]["texto"].split()), texto)
 
@@ -316,6 +332,12 @@ class InventarioTest(unittest.TestCase):
         self.assertIn("em D33 e D34 o denominador é «desafios, sem contar o primeiro»", avisos[0])
         self.assertLess(texto.index("## Desafio"), texto.index(avisos[0]))
         self.assertLess(texto.index(avisos[0]), texto.index("## Cenário jogável"))
+
+    def test_header_says_the_second_column_is_the_name_used_in_the_entries(self):
+        texto = render_inventario(self.cat, "J", ["video"], {"video": ["gameplay"]})
+        self.assertIn("A segunda coluna é o nome curto do item", texto)
+        self.assertIn("no campo `nome` das entradas de avaliacao.yaml", texto)
+        self.assertIn("| 1 | PREENCHER | PREENCHER | PREENCHER |", texto)
 
     def test_lists_scope_files_with_placeholders(self):
         texto = render_inventario(

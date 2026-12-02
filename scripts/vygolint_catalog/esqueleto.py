@@ -226,6 +226,11 @@ def _comentarios(d, glossario):
             linhas.append(f"{prefixo}condição: {bloco['condicao']}")
         if bloco.get("denominador_zero"):
             linhas.append(f"{prefixo}denominador zero (total.valor 0, com prova): {bloco['denominador_zero']}")
+        if bloco.get("forma") == "tempo":
+            linhas.append(
+                f"{prefixo}total_do_jogo: \"{DESCONHECIDO}\", ou {{segundos, fonte, prova}} quando uma fonte mostra a duração "
+                "do jogo inteiro; fora_dos_trechos e declarado levam `prova` (um texto), e cada fonte de um trecho, `provas` (lista)"
+            )
     return linhas
 
 
@@ -289,6 +294,11 @@ def render_esqueleto(catalog, jogo, sala_de_aula, fontes, artefatos, avaliador, 
             entrada = entrada_vazia(ind)
         else:
             linhas.append("  # Nenhuma fonte deste contexto é aceita pelo indicador")
+            if any(b.get("denominador_zero") for _, b, _ in blocos_do_indicador(ind)):
+                linhas += [
+                    "  # O total pode vir de qualquer fonte do contexto. Se uma delas prova que o jogo não tem nenhuma",
+                    f"  # unidade, troque a entrada por: total: {{valor: 0, fonte: {fontes[0]}, prova: \"...\"}} e unidades: [].",
+                ]
             entrada = entrada_vazia(
                 ind, f"o indicador só aceita {', '.join(aceitas)} como fonte e o contexto só tem {', '.join(fontes)}"
             )
@@ -342,7 +352,8 @@ def render_inventario(catalog, jogo, fontes, artefatos, externas=None, arquivos=
         "Há uma tabela por unidade que serve de denominador de algum indicador. Onde o jogo não tem a unidade, apague a",
         "tabela e escreva \"Nenhum observado\" e o que mostra isso. Cada item diz onde aparece: arquivo:linha, documento p. N",
         "ou vídeo hh:mm:ss. Aplique a definição impressa antes de contar: ela diz o que conta e o que conta uma vez. O total",
-        "de cada tabela é o `total` dos indicadores que usam a unidade. -->",
+        "de cada tabela é o `total` dos indicadores que usam a unidade. A segunda coluna é o nome curto do item: é ele que",
+        "se repete, igual, no campo `nome` das entradas de avaliacao.yaml. O texto literal e a descrição vão na terceira. -->",
         "",
     ]
     for chave, ids in unidades_do_catalogo(catalog).items():
@@ -363,9 +374,9 @@ def render_inventario(catalog, jogo, fontes, artefatos, externas=None, arquivos=
                 "",
             ]
         linhas += [
-            f"| # | {titulo} | Onde aparece |",
-            "|---|---|---|",
-            f"| 1 | {p} | {p} |",
+            f"| # | {titulo} | Descrição ou texto literal | Onde aparece |",
+            "|---|---|---|---|",
+            f"| 1 | {p} | {p} | {p} |",
             "",
         ]
     linhas += ["## Fontes lidas", ""]

@@ -54,7 +54,7 @@ Faça, para cada fonte não nula no indicador e disponível no contexto (`contex
 2. Para cada item, decida pelos `sinais` e pelo `numerador` se ele atende, e registre `atende: true` ou `atende: false` (no componente, `presente`), com a prova.
 3. Registre a fonte só no item que ela mostra. Se o vídeo não chega a uma missão, a missão fica sem a fonte `video`; não escreva `false` por falta de evidência. "Não vimos" reduz a cobertura; "vimos que não atende" reduz o valor.
 4. No indicador de componentes, o vídeo registra presença, e não ausência: a gravação mostra o que o jogador gravado fez, não tudo o que o jogo oferece. `presente: false` vem de código ou de documentação. Dentro de uma unidade observada (D19, D40) o vídeo decide os dois lados, porque ali ele mostra a unidade inteira.
-5. Em D19 e D40, a unidade só conta com todos os componentes decididos (e a `condicao`, em D40). Se a fonte não permite decidir todos, liste a unidade só com o `nome`: ela existe e não foi observada.
+5. Em D19 e D40, a unidade só conta com todos os componentes decididos (e a `condicao`, em D40). Se a fonte não permite decidir todos, liste a unidade só com o `nome`: ela existe e não foi observada. Registre na `observacao` da unidade o que a fonte mostrou dos componentes que se decidem e qual ficou por decidir: a unidade só com o nome não tem outro lugar para isso.
 6. Em D17, cada ponto de feedback traz o `total` de mensagens de feedback dele e os `itens` (uma mensagem por item).
 7. Em D10, registre tempo, em segundos:
    - com vídeo, `fora_dos_trechos`: o tempo gravado fora dos trechos passivos, com a prova;
@@ -73,6 +73,8 @@ Formato das `provas` (uma lista de textos por fonte, ao menos um; texto livre ap
 | documentacao | `documento p. N — trecho` ou `documento, seção X — trecho` | `docs/gdd.pdf p. 12 — tabela de erros com mensagem orientadora` |
 | video | `arquivo hh:mm:ss[-hh:mm:ss] — observação` | `gameplay/sessao1.mp4 00:04:10-00:06:30 — missão 2 resolvida repetindo a mesma ação` |
 
+Use como `nome` de cada unidade ou item o nome curto da segunda coluna da tabela do inventário, igual em todos os indicadores; o texto literal e a descrição vão nas provas.
+
 Cite só arquivos que estão nos artefatos da fonte (`contexto.artefatos` de `avaliacao.yaml`: o próprio arquivo ou um arquivo dentro de uma pasta declarada), com o caminho escrito como lá; o script avisa quando uma prova aponta para fora. A prova do `total` segue o mesmo formato.
 
 Use `observacao` dentro de uma fonte (opcional) para o que ajuda a ler as provas. O item (unidade, componente, condição ou trecho) também aceita uma `observacao` própria, opcional: é onde se escreve por que um item listado não foi observado, quando a entrada tem outros itens vistos.
@@ -90,11 +92,12 @@ Registre o que cada fonte mostra, também quando elas divergem sobre o mesmo ite
 
 1. **Nenhum item observado.** Quando as fontes disponíveis não mostram se nenhum item atende, escreva a `observacao` da entrada (qual fonte faltou ou o que as fontes não mostraram) e registre o que se sabe sobre o que existe:
    - o total é conhecido (o inventário traz a lista e a prova): mantenha `total` com a prova e liste cada unidade com `fontes: {}`;
-   - o total não é conhecido: `total: desconhecido` e `unidades: []`;
+   - o total não é conhecido e nenhuma unidade é conhecida: `total: desconhecido` e `unidades: []`;
+   - o total não é conhecido, mas o inventário lista unidades que existem (os objetos com que o jogador interagiu, em D32): `total: desconhecido` e cada unidade listada com `fontes: {}`. Não tire da entrada a unidade que existe;
    - nos componentes: `fontes: {}` em cada um.
 
-   Nos três casos o script calcula valor 0 com cobertura 0 e marca o indicador como "sem evidência". Não invente item para evitar o zero.
-2. **Denominador zero.** Quando uma fonte prova que o jogo não tem nenhuma unidade (seção 2, item 5), o valor é 0 com cobertura de 100%, e o relatório lê "o jogo não faz". É diferente do caso anterior: aqui há prova.
+   Em todos esses casos o script calcula valor 0 com cobertura 0 e marca o indicador como "sem evidência". Não invente item para evitar o zero.
+2. **Denominador zero.** Quando uma fonte prova que o jogo não tem nenhuma unidade (seção 2, item 5), o valor é 0 com cobertura de 100%, e o relatório lê "o jogo não faz". É diferente do caso anterior: aqui há prova. A `observacao` da entrada é opcional aqui: a prova do total já diz por que não há unidade. O mesmo vale no indicador de partes (D03, D22) quando ao menos uma parte tem item observado ou total zero provado; ela só é exigida quando nenhuma parte tem nem um nem outro. Onde uma parte ficou sem item observado, escreva o motivo na `observacao` do item, ou na da entrada.
 3. **Fora do contexto.** Use `fora_do_contexto: true` com `razao` só quando a diretriz tem `aplicabilidade` não nula e o contexto declarado não a satisfaz (hoje só D22, com `sala_de_aula: false`). Falta de recurso nunca é fora do contexto: o jogo sem multijogador é medido em D06.
 
 ## 6. Proibições
