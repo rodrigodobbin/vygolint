@@ -20,10 +20,10 @@ Você conta as unidades ou os componentes do indicador e registra, para cada um,
 | No catálogo | O que você registra | Indicadores |
 |---|---|---|
 | `calculo: razao`, `forma: unidades` | `total` e `unidades`, cada uma com `atende` por fonte | a maioria |
-| `calculo: razao`, `forma: componentes` | `componentes`, um por chave da lista do catálogo, com `presente` por fonte | D06, D07, D14, D15, D16, D30, D35 |
+| `calculo: razao`, `forma: componentes` | `componentes`, um por chave da lista do catálogo, com `presente` por fonte | D06, D07, D14, D15, D16, D19, D30, D35 |
 | `calculo: razao`, `forma: tempo` | `tempo`, com os trechos passivos em segundos | D10 |
 | `calculo: media_por_unidade`, com `item` | cada unidade com o `total` e os `itens` dela | D17 |
-| `calculo: media_por_unidade`, com `componentes` | cada unidade com os `componentes` dela e, se houver, a `condicao` | D19, D40 |
+| `calculo: media_por_unidade`, com `componentes` | cada unidade com os `componentes` dela e, se houver, a `condicao` | D40 |
 | `calculo: media_de_partes` | `partes`, com um bloco por parte, na forma de cada parte | D03, D22 |
 
 4. Leia `evidencia`: para cada fonte (`codigo`, `documentacao`, `video`), um `procedimento` e uma lista de `sinais`. Fonte `null` não serve para este indicador.
@@ -42,7 +42,7 @@ O esqueleto de `avaliacao.yaml` (`scripts/vygolint_scaffold.py`) traz, em coment
    - quando a gravação percorre o jogo do início ao fim, e só para o que está no caminho do jogo: missões, minijogos, desafios, cenários jogáveis, transições, pontos de seleção e tempo. O que depende do que o jogador faz dentro da missão (respostas a erro, pontos de feedback, mensagens, objetos interativos, situações de troca, pontos de entrada de linguagem, informações coletáveis, conteúdos fornecidos) só tem total por código ou documentação.
 3. Quando nenhuma fonte mostra o total, escreva `total: desconhecido`. O valor sai calculado sobre o que foi visto, e a cobertura conta 0.
 4. A unidade que existe e que nenhuma fonte mostrou entra na lista com `fontes: {}`: ela reduz a cobertura, e não o valor. O total pode ser maior que a lista.
-5. `total` com `valor: 0` só vale com prova de que o jogo não tem a unidade, e só onde o catálogo traz `denominador_zero`. A lista fica vazia. O documento que não foi entregue não prova que não há objetivos de aprendizagem: nesse caso o total é `desconhecido`.
+5. `total` com `valor: 0` só vale com prova de que o jogo não tem a unidade, e só onde o catálogo traz `denominador_zero`. A lista fica vazia. O documento que não foi entregue não prova que não há objetivos de aprendizagem: nesse caso o total é `desconhecido`. O total de objetivos de aprendizagem (D02, D23, D25, D31), zero ou não, só aceita `fonte: documentacao`: vídeo e código não mostram a lista, e o script recusa outra fonte.
 6. No indicador de componentes não há total: a lista é a do catálogo, e a entrada tem uma chave por componente.
 7. Alguns indicadores restringem a unidade no denominador (D33 e D34 contam os desafios depois do primeiro). Neles o `total` segue o `denominador` do catálogo, e não o número de linhas da tabela do inventário; o inventário avisa quais são.
 
@@ -53,8 +53,8 @@ Faça, para cada fonte não nula no indicador e disponível no contexto (`contex
 1. Execute o `procedimento` daquela fonte.
 2. Para cada item, decida pelos `sinais` e pelo `numerador` se ele atende, e registre `atende: true` ou `atende: false` (no componente, `presente`), com a prova.
 3. Registre a fonte só no item que ela mostra. Se o vídeo não chega a uma missão, a missão fica sem a fonte `video`; não escreva `false` por falta de evidência. "Não vimos" reduz a cobertura; "vimos que não atende" reduz o valor.
-4. No indicador de componentes, o vídeo registra presença, e não ausência: a gravação mostra o que o jogador gravado fez, não tudo o que o jogo oferece. `presente: false` vem de código ou de documentação. Dentro de uma unidade observada (D19, D40) o vídeo decide os dois lados, porque ali ele mostra a unidade inteira.
-5. Em D19 e D40, a unidade só conta com todos os componentes decididos (e a `condicao`, em D40). Se a fonte não permite decidir todos, liste a unidade só com o `nome`: ela existe e não foi observada. Registre na `observacao` da unidade o que a fonte mostrou dos componentes que se decidem e qual ficou por decidir: a unidade só com o nome não tem outro lugar para isso.
+4. No indicador de componentes, o vídeo registra presença, e não ausência: a gravação mostra o que o jogador gravado fez, não tudo o que o jogo oferece. `presente: false` vem de código ou de documentação. Dentro de uma unidade observada (D40) o vídeo decide os dois lados, porque ali ele mostra a unidade inteira. D19 é a exceção entre os indicadores de componentes: o catálogo traz `video_decide_ausencia`, e o vídeo registra `presente: false` em uma função quando mostra todos os desafios do jogo, cada um do início à conclusão, e nenhum a exige; se algum desafio não aparece inteiro, a função não encontrada fica com `fontes: {}`.
+5. Em D40, a unidade só conta com os três componentes e a `condicao` decididos. Se a fonte não permite decidir todos, liste a unidade só com o `nome`: ela existe e não foi observada. Registre na `observacao` da unidade o que a fonte mostrou dos componentes que se decidem e qual ficou por decidir: a unidade só com o nome não tem outro lugar para isso.
 6. Em D17, cada ponto de feedback traz o `total` de mensagens de feedback dele e os `itens` (uma mensagem por item).
 7. Em D10, registre tempo, em segundos:
    - com vídeo, `fora_dos_trechos`: o tempo gravado fora dos trechos passivos, com a prova;
@@ -173,4 +173,4 @@ Nenhum item observado, e fora do contexto:
     razao: "o jogo não é aplicado em sala de aula no contexto declarado"
 ```
 
-As formas de D03, D10, D17, D19, D22 e D40 estão no modelo em comentário do esqueleto. Ponha entre aspas toda prova, razão, observação e justificativa. Mais regras: `${VYGOLINT_ROOT}/docs/regras.md`, seções 2 a 4 e 10.
+As formas de D03, D10, D17, D22 e D40 estão no modelo em comentário do esqueleto. Ponha entre aspas toda prova, razão, observação e justificativa. Mais regras: `${VYGOLINT_ROOT}/docs/regras.md`, seções 2 a 4 e 10.

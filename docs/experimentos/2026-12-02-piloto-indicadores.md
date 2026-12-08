@@ -302,3 +302,28 @@ O autor decidiu as duas lacunas que dependiam dele.
 - **D30.** O que o jogo exibe no início da primeira missão (texto de instrução, fala ou cena de abertura) conta como documento equivalente para este indicador, ao lado da tela de abertura, dos créditos e da tela Sobre.
 
 As duas decisões confirmam a leitura que os subagentes adotaram nas duas execuções: D39 e D30 continuam em 100%, e o resultado do piloto não muda. Consequência que fica registrada: só com vídeo, a abertura que nomeia coisas reais já leva D30 a 100%, com cobertura de 67%, porque o vídeo não decide a falta da fonte do referente.
+
+## 9. Terceira execução: D13 e D19 no catálogo depois da 0.5.0
+
+D13 e D19 mudaram de definição depois da 0.5.0 (spec, 5.20, item 9), e as duas execuções anteriores não valiam mais para eles. Em 2026-12-08 os dois foram refeitos, com o vídeo e o registro da segunda execução; as outras 38 entradas foram copiadas da segunda execução sem alteração. A pasta é `vygolint-out-indicadores-3/`, ao lado das outras duas.
+
+### 9.1 Resultado
+
+O relatório saiu com `--strict` sem avisos: 13 calculados, 24 sem evidência, 2 com denominador zero, 1 fora do contexto. `vygolint_diff.py` entre a segunda e a terceira execução:
+
+| | Segunda execução | Terceira execução |
+|---|---|---|
+| D13 | 0%, cobertura 100% | 0%, cobertura 100% |
+| D19 | sem evidência (0%, cobertura 0%) | 75% (3 de 4), cobertura 80% (4 de 5) |
+| Índice de Mediação | 17%, cobertura 0% | 27%, cobertura 11% |
+
+Nenhum outro indicador e nenhuma outra categoria mudou.
+
+- **D13.** O número é o mesmo, e a base é outra: a gravação percorre o jogo do início ao fim, o menu só traz "Iniciar", "Créditos" e "Sair", e nenhuma tela oferece a entrada de outro jogador. Fica registrado que o vídeo não mostra o dispositivo de entrada: um segundo controle sem tela própria não apareceria.
+- **D19.** Memória, atenção voluntária e linguagem saíram presentes; planejamento, ausente (a gravação mostra o único desafio do início à conclusão, e a única ação é deslocar o pinguim na vertical); formação de conceitos ficou por decidir, porque nenhuma fonte traz a lista de objetivos de aprendizagem.
+
+### 9.2 Achado: duas leituras de "função exigida"
+
+A definição local dizia que a função é exigida quando o desafio não pode ser concluído sem a operação do componente. O procedimento e os sinais de vídeo pediam menos: que o elemento que atende ao teste apareça no desafio. No piloto as duas leituras se separam em memória e em linguagem: a barra sobe a cada contato com alimento, e o jogador pode redescobrir pelo efeito o que os balões mostraram; as fases 2 e 3 terminam em ataque, e o jogo segue adiante sem a leitura dos cartões. Uma gravação de uma só sessão não prova que a missão não se conclui sem a operação. Pela leitura estrita, as duas funções ficariam por decidir, e D19 sairia com 50% (1 de 2) e cobertura de 40%.
+
+O autor decidiu pela leitura do elemento presente: a função é exigida por um desafio quando ele contém um elemento que atende ao teste do componente, sem prova de que o desafio não possa ser concluído sem a operação. A definição local, a recomendação de design e a ficha de D19 (validade, especificidade e transparência metodológica) foram reescritas. O resultado da terceira execução não muda com a decisão: as três funções já estavam marcadas pelo procedimento, e as observações de memória e de linguagem registram que o jogador pode contornar o elemento.

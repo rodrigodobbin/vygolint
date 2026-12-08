@@ -242,16 +242,18 @@ termos:
     termo: informação coletável
     gatilhos: [informação coletável, informações coletáveis]
     ancora: D11
-    texto: "cada item, dado, texto, imagem ou medida, relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente, que o jogador pode obter por ação própria e que o jogo guarda (inventário, diário, caderno ou painel) para consulta ou uso posterior; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo"
+    texto: "cada item, dado, texto, imagem ou medida, relativo a ao menos um objetivo de aprendizagem listado no GDD ou documento equivalente, que o jogador pode obter por ação própria e que o jogo guarda (inventário, diário, caderno ou painel) para consulta ou uso posterior; é relativo a um objetivo quando o GDD ou documento equivalente, ou a marcação do item no código (campo, identificador ou etiqueta de objetivo), o associa a esse objetivo; cada informação distinta conta uma vez: informações de conteúdo diferente contam em separado, ainda que sejam do mesmo tipo, e as cópias de uma mesma informação contam como uma"
     unidade: true
     exemplos:
       - "a ficha do animal que o jogador fotografa e que vai para o diário de campo, em jogo cujo GDD lista o objetivo «reconhecer espécies da fauna local»"
       - "a medida de temperatura que o jogador registra no painel e que o GDD associa ao objetivo «ler um termômetro»"
+      - "as dez fichas de animais diferentes de um mesmo diário de campo: são dez informações coletáveis, uma por animal"
     contraexemplos:
       - "a moeda ou o ponto de experiência: o jogo guarda, mas não é relativo a objetivo de aprendizagem"
       - "o texto da placa que o jogador lê e que o jogo não guarda"
       - "a pista que o jogo põe sozinho no diário, sem ação do jogador"
       - "o item guardado que nem o GDD ou documento equivalente nem o código associam a um objetivo de aprendizagem"
+      - "o segundo exemplar da ficha de um animal já fotografado, ou o décimo peixe igual aos outros nove: é cópia de informação já contada, e não outra informação coletável"
   - chave: objeto_interativo
     termo: objeto interativo
     gatilhos: [objeto interativo, objetos interativos]

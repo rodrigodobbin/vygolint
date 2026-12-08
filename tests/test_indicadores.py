@@ -118,6 +118,14 @@ class ValidateIndicadorTest(unittest.TestCase):
         d = self._razao_de_unidades()
         del d["indicador"]["denominador_zero"]
         self.assertTrue(any("ausente: denominador_zero" in e for e in self.check(d)))
+        d = self._de_componentes()
+        d["indicador"]["video_decide_ausencia"] = True
+        self.assertEqual(self.check(d), [])
+        d["indicador"]["video_decide_ausencia"] = False
+        self.assertTrue(any("video_decide_ausencia só aceita true" in e for e in self.check(d)))
+        d = self._razao_de_unidades()
+        d["indicador"]["video_decide_ausencia"] = True
+        self.assertTrue(any("não cabe aqui: video_decide_ausencia" in e for e in self.check(d)))
         d = _d17()
         d["indicador"]["forma"] = "componentes"
         self.assertTrue(any("exige forma unidades" in e for e in self.check(d)))
@@ -258,9 +266,10 @@ class LoadIndicadoresTest(unittest.TestCase):
         por_id = {d["id"]: d["indicador"] for d in cat["diretrizes"]}
         self.assertEqual(sorted(por_id), [f"D{n:02d}" for n in range(1, 41)])
         de_componentes = {i for i, ind in por_id.items() if ind.get("forma") == "componentes"}
-        self.assertEqual(de_componentes, {"D06", "D07", "D14", "D15", "D16", "D30", "D35"})
+        self.assertEqual(de_componentes, {"D06", "D07", "D14", "D15", "D16", "D19", "D30", "D35"})
+        self.assertEqual({i for i, ind in por_id.items() if ind.get("video_decide_ausencia")}, {"D19"})
         self.assertEqual({i for i, ind in por_id.items() if ind["calculo"] == "media_de_partes"}, {"D03", "D22"})
-        self.assertEqual({i for i, ind in por_id.items() if ind["calculo"] == "media_por_unidade"}, {"D17", "D19", "D40"})
+        self.assertEqual({i for i, ind in por_id.items() if ind["calculo"] == "media_por_unidade"}, {"D17", "D40"})
         self.assertEqual({i for i, ind in por_id.items() if ind.get("forma") == "tempo"}, {"D10"})
         self.assertEqual(len(por_id["D15"]["componentes"]), 4)
         self.assertEqual(len(por_id["D19"]["componentes"]), 5)

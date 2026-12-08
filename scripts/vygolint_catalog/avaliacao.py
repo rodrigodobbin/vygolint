@@ -26,6 +26,8 @@ from .validate import _is_text, load_yaml
 FONTES = ("codigo", "documentacao", "video")
 PLACEHOLDER = "PREENCHER"
 DESCONHECIDO = "desconhecido"
+# Units whose list only the GDD or equivalent document defines: no other source shows their total, zero included.
+TOTAL_SO_DA_DOCUMENTACAO = ("objetivo_de_aprendizagem",)
 _DATA_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _CONFLITO = ("justificativa_conflito", "resultado_adotado")
 
@@ -267,6 +269,19 @@ def _validate_unidades(prefix, entrada, bloco, tipo, ctx):
     if "total" not in entrada:
         ctx.erro(prefix, f"total ausente (use \"{DESCONHECIDO}\" quando nenhuma fonte mostra o total)")
     unidades = _lista_nomeada(prefix, entrada.get("unidades"), "unidades", ctx)
+    declarado = entrada.get("total")
+    if (
+        bloco.get("unidade") in TOTAL_SO_DA_DOCUMENTACAO
+        and isinstance(declarado, dict)
+        and declarado.get("fonte") in FONTES
+        and declarado["fonte"] != "documentacao"
+    ):
+        ctx.erro(
+            prefix,
+            f"total.fonte deve ser documentacao (recebido {declarado['fonte']}): só a lista do GDD ou documento "
+            "equivalente define os objetivos de aprendizagem, e nenhuma outra fonte mostra quantos são nem que não há "
+            f"nenhum; sem essa lista entre as fontes, use total: \"{DESCONHECIDO}\"",
+        )
     if total is not None and total is not False:
         if total < len(unidades):
             ctx.erro(prefix, f"total.valor ({total}) é menor que o número de unidades listadas ({len(unidades)})")
@@ -365,7 +380,9 @@ def _validate_tempo(prefix, entrada, ctx):
 def _validate_bloco(prefix, entrada, bloco, tipo, ctx, extras=()):
     if tipo == "componentes":
         _chaves(prefix, entrada, ("componentes",) + extras, ctx.errors)
-        _validate_componentes(prefix, entrada.get("componentes"), bloco["componentes"], ctx, False)
+        _validate_componentes(
+            prefix, entrada.get("componentes"), bloco["componentes"], ctx, bloco.get("video_decide_ausencia", False)
+        )
     elif tipo == "tempo":
         _chaves(prefix, entrada, ("tempo",) + extras, ctx.errors)
         _validate_tempo(prefix, entrada, ctx)

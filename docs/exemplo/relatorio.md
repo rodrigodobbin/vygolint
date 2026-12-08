@@ -17,7 +17,7 @@ Os 12 índices de categoria, cada um com a sua cobertura. Não há índice geral
 | Categoria | Índice | Cobertura | Indicadores | Itens vistos, total desconhecido | Leitura |
 |---|---|---|---|---|---|
 | Interação | 89% | 81% | 15 | D10, D13 | o jogo faz |
-| Mediação | 100% | 100% | 7 | — | o jogo faz |
+| Mediação | 96% | 97% | 7 | — | o jogo faz |
 | Autonomia | 100% | 100% | 2 | — | o jogo faz |
 | Socialização | 50% | 50% | 2 | — | o jogo faz |
 | Lúdico | 100% | 100% | 2 | — | o jogo faz |
@@ -58,14 +58,14 @@ Nos indicadores da coluna «Itens vistos, total desconhecido», as fontes mostra
 
 - D02: denominador zero. O GDD ou documento equivalente não lista objetivos de aprendizagem: não há objetivo a contar.
 
-### Mediação — índice 100%, cobertura 100%
+### Mediação — índice 96%, cobertura 97%
 
 | ID | Indicador | Valor | Contagem | Cobertura | Leitura |
 |---|---|---|---|---|---|
 | D16 | Pedir ajuda a jogadores | 100% | 2 de 2 | 100% (2 de 2) | o jogo faz |
 | D17 | Feedback construtivo | 100% | média de 2 unidades | 100% (2 de 2) | o jogo faz |
 | D18 | Feedback individualizado | 100% | 2 de 2 | 100% (2 de 2) | o jogo faz |
-| D19 | Ferramentas mentais | 100% | média de 2 unidades | 100% (2 de 2) | o jogo faz |
+| D19 | Ferramentas mentais | 75% | 3 de 4 | 80% (4 de 5) | o jogo faz |
 | D20 | Pistas | 100% | 2 de 2 | 100% (2 de 2) | o jogo faz |
 | D21 | Simulações | 100% | 2 de 2 | 100% (2 de 2) | o jogo faz |
 | D22 | Professor como mediador | — | — | — | fora do contexto |
@@ -153,6 +153,16 @@ Indicadores com valor abaixo de 100% e alguma evidência, começando pelos de va
 - Documentação: Listar no GDD ou documento equivalente os objetivos de aprendizagem. Registrar, para cada objetivo listado, a missão ou cenário de introdução e a missão ou cenário de cobrança, com o objetivo da missão e os objetos ou dados manipulados em cada uma
 - Design: Incluir, para cada objetivo de aprendizagem que não é cobrado fora da situação de introdução, ao menos uma missão ou cenário em que ele seja cobrado com objetivo de missão, ou conjunto de objetos ou dados manipulados, diferente do da introdução
 
+#### D19 — Ferramentas mentais — 75% (3 de 4), cobertura 80% (4 de 5)
+
+**O que mede.** Os desafios do jogo, em conjunto, exigem as cinco funções psicológicas superiores avaliadas (memória, atenção voluntária, planejamento, linguagem e formação de conceitos): cada função é exigida por ao menos um desafio
+
+- Leitura: o jogo faz
+- Não atendem:
+  - planejamento: planejamento: ao menos um desafio exige escolher e ordenar, antes de agir, ao menos duas ações dependentes entre si (a segunda só é possível, ou só tem efeito, depois da primeira), sem que o jogo dite a sequência passo a passo
+- Documentação: Registrar no GDD ou documento equivalente cada desafio e as funções psicológicas superiores (memória, atenção voluntária, planejamento, linguagem e formação de conceitos) que ele exige. Registrar, para cada função, o elemento do desafio que a exige (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), diferente do elemento de outra função no mesmo desafio
+- Design: Definir, para cada função que nenhum desafio do jogo exige (memória, atenção voluntária, planejamento, linguagem ou formação de conceitos), ao menos um desafio com um elemento próprio dela que atenda ao teste do componente, nos termos das definições
+
 #### D01 — Resolução de problemas — 50% (1 de 2), cobertura 20% (2 de 10)
 
 **O que mede.** Cada desafio apresenta uma situação-problema cuja resolução exige uma decisão do jogador, e não apenas a repetição de uma mesma ação
@@ -193,7 +203,13 @@ Indicadores com cobertura abaixo de 100%: o que falta para avaliá-los. O que ca
 #### D13 — Missões em grupo — 100% (2 de 2), cobertura 0% (2 unidades vistas, total desconhecido)
 
 - 2 unidades com resultado, total desconhecido: entregar código ou documentação para contar as unidades.
-- Fonte que falta: código. O que ela precisa mostrar: Localizar a condição de conclusão de cada missão e verificar se ela lê ações ou contribuições de mais de um identificador de jogador. Marcar a missão cuja conclusão só é registrada depois da ação prevista de cada um de dois ou mais jogadores diferentes. O código mostra o total de missões e decide as missões que não exigem mais de um jogador
+- Fonte que falta: código. O que ela precisa mostrar: Localizar o que permite a entrada de mais de um jogador (sessão, sala, convite, segundo controle ou registro compartilhado) e, em cada missão, verificar se o código aceita ações de mais de um identificador de jogador sobre o mesmo estado da missão. Marcar a missão em que dois ou mais jogadores podem atuar. O código mostra o total de missões e decide as missões em que só um jogador pode atuar
+
+#### D19 — Ferramentas mentais — 75% (3 de 4), cobertura 80% (4 de 5)
+
+- Cobertura parcial: parte dos itens não foi vista.
+- Não vistos: formacao_de_conceitos.
+- As fontes que o indicador aceita já foram usadas; falta o que elas não mostraram (outra gravação, outra sessão ou documento mais completo).
 
 #### D26 — Competição — 0% (nenhum item observado), cobertura 0% (total desconhecido)
 
@@ -446,60 +462,29 @@ Itens em que duas fontes deram resultados diferentes. Código vale contra vídeo
   - Vídeo (atende):
     - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D18
 
-### D19 — Ferramentas mentais — 100% (média de 2 unidades), cobertura 100% (2 de 2)
-- Total: 2 (documentação): docs/gdd.md p. 1 — trecho que satisfaz D19
-- Unidade 1: 100%
-  - Componente `memoria`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `atencao_voluntaria`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `planejamento`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `linguagem`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `formacao_de_conceitos`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-- Unidade 2: 100%
-  - Componente `memoria`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `atencao_voluntaria`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `planejamento`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `linguagem`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-  - Componente `formacao_de_conceitos`: presente
-    - Documentação (presente):
-      - docs/gdd.md p. 1 — trecho que satisfaz D19
-    - Vídeo (presente):
-      - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+### D19 — Ferramentas mentais — 75% (3 de 4), cobertura 80% (4 de 5)
+- Componente `memoria` (memória: ao menos um desafio exige usar, na ação pedida, informação que o jogo exibiu antes e que deixou de estar visível ou audível no momento da ação): presente
+  - Documentação (presente):
+    - docs/gdd.md p. 1 — trecho que satisfaz D19
+  - Vídeo (presente):
+    - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+- Componente `atencao_voluntaria` (atenção voluntária: ao menos um desafio exige identificar, entre dois ou mais estímulos exibidos ao mesmo tempo (objetos, sons ou trechos de texto), o estímulo que a ação correta exige usar, sem que o jogo o destaque ou o indique): presente
+  - Documentação (presente):
+    - docs/gdd.md p. 1 — trecho que satisfaz D19
+  - Vídeo (presente):
+    - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+- Componente `planejamento` (planejamento: ao menos um desafio exige escolher e ordenar, antes de agir, ao menos duas ações dependentes entre si (a segunda só é possível, ou só tem efeito, depois da primeira), sem que o jogo dite a sequência passo a passo): ausente
+  - Documentação (ausente):
+    - docs/gdd.md p. 1 — trecho que satisfaz D19
+  - Vídeo (ausente):
+    - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+- Componente `linguagem` (linguagem: ao menos um desafio exige obter de texto ou fala a informação que define qual ação o resolve (e não apenas como operar os controles), ou produzir texto ou fala que o jogo usa ou avalia): presente
+  - Documentação (presente):
+    - docs/gdd.md p. 1 — trecho que satisfaz D19
+  - Vídeo (presente):
+    - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+- Componente `formacao_de_conceitos` (formação de conceitos: ao menos um desafio exige classificar, comparar ou agrupar objetos, situações ou exemplos segundo um conceito dos objetivos de aprendizagem, ou aplicar esse conceito a um caso novo, de modo que a ação correta depende da propriedade do conceito): não decidido
+  - Observação do avaliador: nenhum desafio descrito ou gravado mostra classificação por conceito, e o documento não descreve todos os desafios
 
 ### D20 — Pistas — 100% (2 de 2), cobertura 100% (2 de 2)
 - Total: 2 (documentação): docs/gdd.md p. 1 — trecho que satisfaz D20

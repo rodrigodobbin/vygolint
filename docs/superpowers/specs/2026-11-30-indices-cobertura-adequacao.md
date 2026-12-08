@@ -511,7 +511,7 @@ Os 40 arquivos de `catalog/indicadores/` validam e têm versão legível em `doc
 - O conteúdo que não se pode ler (fala sem transcrição, vídeo sem áudio, item citado só pelo nome) deixa a unidade existente e não observada.
 - O meio-termo dos critérios 0.4.0 (o descritor "parcial") não conta no numerador.
 
-**Pontos a conferir pelo autor.** Em todos, o indicador segue a decisão registrada; o que se lista é a consequência.
+**Pontos a conferir pelo autor.** Em todos, o indicador segue a decisão registrada; o que se lista é a consequência. Desde 2026-12-08 a comparação com a 0.4.0 não é mais critério de conferência (5.20, item 7).
 
 | Indicador | Ponto |
 |---|---|
@@ -531,7 +531,7 @@ Os 40 arquivos de `catalog/indicadores/` validam e têm versão legível em `doc
 | D40 | O critério 0.4.0 pedia ao menos duas modalidades; pela fórmula, a resposta que informa vale a fração das três que usa. |
 | D08, D09, D17, D38, D40 | Remover uma unidade pobre (uma pergunta de enfeite, uma fala pronta, um "Parabéns!", um diálogo só em áudio, um ramo de erro) sobe o valor. As fichas registram em `especificidade`, e as recomendações mandam melhorar a unidade, e não removê-la. |
 
-**Lacuna no glossário.** "Informação coletável" não diz se dez itens do mesmo tipo (dez fichas de animais) contam como um ou como dez. "Objeto interativo" diz (objetos iguais contam uma vez). Fica para decidir antes do piloto.
+**Lacuna no glossário.** "Informação coletável" não diz se dez itens do mesmo tipo (dez fichas de animais) contam como um ou como dez. "Objeto interativo" diz (objetos iguais contam uma vez). Fica para decidir antes do piloto. Decidido em 2026-12-08 (5.20, item 1).
 
 **Indicadores que mantêm o sentido do critério 0.4.0:** D01, D02, D04, D05, D06, D07, D14, D16, D18, D28, D29, D31, D35, D37, D38. Os que passam de "ao menos um" a fração do total: D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39 (4.2), além de D09, D12 e D26 (5.9, item 3).
 
@@ -645,6 +645,26 @@ O autor recebeu, em quatro blocos, as lacunas e os pontos em aberto do relato do
 6. **D39 e D30, decididos pelo autor.** Em D39 vale a definição local: só sinaliza o marcador, o destaque ou o texto ou fala que cita o elemento e diz onde ele está ou qual valor ler; nomear ou ilustrar o elemento não sinaliza, e o sinal de vídeo passou a dizer o mesmo que o de código. Em D30, o que o jogo exibe no início da primeira missão conta como documento equivalente para o indicador. O piloto não muda (relato, 8.5).
 7. **Continuam abertos.** Repetir o piloto com GDD e código; medir a concordância entre avaliadores.
 
+### 5.20 Decisões do autor depois da versão 0.5.0 (2026-12-08)
+
+O autor recebeu a lista do que ficou pendente depois da 0.5.0 e decidiu quatro pontos, aceitando a recomendação em cada um.
+
+1. **Informação coletável: o que conta uma vez.** Cada informação distinta conta uma vez. Informações de conteúdo diferente contam em separado, ainda que sejam do mesmo tipo (dez fichas de animais diferentes são dez), e as cópias de uma mesma informação contam como uma (dez peixes iguais são um). É a mesma regra de "objeto interativo", em que objetos iguais contam uma vez. Fecha a lacuna de 5.14 e o segundo ponto de divergência da ficha de D11; vale para D11 e D36. A contagem por tipo foi descartada porque esconde a informação coletada e nunca usada, que é o que D11 mostra. Não muda o piloto, em que o total de informações coletáveis é desconhecido.
+2. **Total de objetivos de aprendizagem só da documentação.** Só a lista do GDD ou documento equivalente define os objetivos de aprendizagem. O script passa a recusar, em D02, D23, D25 e D31, o total (zero ou não) cuja fonte não é a documentação; sem essa lista entre as fontes, o total é desconhecido, e o indicador fica sem evidência, e não com denominador zero. Antes, o validador aceitava o total zero provado por vídeo, o que dava cobertura de 100% sem que nenhuma fonte tivesse mostrado a lista. Não revê 5.19, item 4 (D33): lá o total é de desafios, que o vídeo mostra. Não muda o piloto nem o exemplo, que já seguiam a regra.
+3. **Inventários do piloto.** Os `inventario.md` das duas execuções ficam no formato de três colunas em que foram escritos, como registro do que foi rodado. O formato de quatro colunas vale para as próximas avaliações; o autor prevê outros jogos para testar.
+4. **Script de concordância.** Fica para quando houver um segundo avaliador. As duas execuções do piloto são idênticas e não testariam o script, e a regra de pareamento das unidades depende de uma decisão de protocolo ainda não tomada: os avaliadores partem do mesmo inventário ou cada um faz o seu.
+5. **Relatório HTML.** É feito para ser lido no desktop; o layout em tela de celular não é requisito.
+6. **D40, jogo sem erro possível.** Mantido: o jogo que não avalia nenhuma ação do jogador como incorreta sai com denominador zero, valor 0 e cobertura de 100% em D40, e a categoria Aprendizado, que só tem esse indicador, sai com 0%. Razão do autor: mesmo no jogo de exploração livre, o jogo deve informar ao jogador que o que ele faz, ou fez, não leva a nada, isto é, que ele está errando; o jogo que nunca informa isso não viabiliza o aprendizado pelo erro. Fecha o ponto que estava reservado para a orientadora.
+7. **A versão 0.4.0 deixa de ser termo de comparação.** Os critérios da 0.4.0 foram descontinuados, e os indicadores são validados contra a 0.5.0: contra o texto da diretriz, a definição do indicador e `docs/regras.md`. A tabela de 5.14 fica como registro de 2026-12-01; a diferença de resultado em relação a um critério da 0.4.0 não é, por si, ponto a conferir. As fichas de D08, D09, D10, D27 e D32 deixaram de citar o catálogo 0.4.0. Dos pontos de 5.14, continuam por conferir os que são consequência do indicador como está escrito: D10 (o valor depende do ritmo do jogador gravado), D13 (a diretriz diz "permite", e o indicador conta a missão que exige dois ou mais jogadores), D19 (100% pede as cinco funções em todo desafio), D26 (um ranking geral leva o valor de 0% a 100%), D32 (jogo em que 100% não é desejável), D38 (sempre há unidade) e o efeito de remover uma unidade pobre (D08, D09, D17, D38, D40).
+8. **Fichas para validação.** As 40 fichas foram reunidas em uma página gerada do catálogo, com leitura por propriedade e por indicador, para o autor validar com a orientadora, a começar pela validade.
+9. **Pontos de 5.14 decididos pelo autor.** Os sete pontos que restavam do item 7 foram apresentados com uma sugestão em cada um.
+   - **D13, "permite".** O indicador passa a contar a missão em que dois ou mais jogadores podem atuar, mesmo quando ela também pode ser concluída por um só. A missão que só se conclui com a ação de cada jogador continua medida em D27. Com o vídeo, a gravação com um só jogador só decide que a missão não admite outro quando percorre o jogo do início ao fim e nenhuma tela oferece a entrada de outro jogador. **Diverge da proposta da orientadora**, cuja fórmula era "missões que exigem ação de 2 ou mais jogadores ÷ missões" (seção 2.3); o autor foi avisado e decidiu pelo texto da diretriz.
+   - **D19, no jogo inteiro.** O indicador deixa de ser a média, por desafio, das funções exigidas ÷ 5 e passa a ser funções exigidas por ao menos um desafio ÷ funções decididas, na forma de componentes: a diretriz fala dos desafios no plural, e o jogo em que cada desafio exercita uma função diferente proporciona as cinco. A função está ausente quando a fonte descreve ou mostra todos os desafios e nenhum a exige. Para isso o catálogo ganhou o campo `video_decide_ausencia`, que só D19 usa: o vídeo que mostra todos os desafios, cada um do início à conclusão, decide a ausência. Sem lista de objetivos de aprendizagem, só o componente formação de conceitos fica por decidir, e os outros quatro são decididos; isso revê 5.19, item 3 (D19), em que o desafio inteiro ficava não observado. O sugerido era manter a média por desafio e levar a pergunta à orientadora; o autor escolheu a medida no jogo inteiro. **Diverge da proposta da orientadora** ("média, por desafio, das funções psicológicas superiores exigidas ÷ 5") e, para D19, do sentido de 4.2 (de "existe um" para fração do total). O formato da entrada de D19 em `avaliacao.yaml` muda de `total` e `unidades` para `componentes`.
+   - **D10, D26, D32 e D38.** Mantidos. D10: a fração de tempo é a decisão 5.3, com a dependência do ritmo registrada na ficha. D26: a diretriz é do jogo inteiro, e o ranking geral a atende. D32: o valor descreve o jogo, e não há isenção por tipo de jogo (5.19 e decisão de 2026-12-02). D38: a instrução que falta continua contando, o que impede a saída por remoção.
+   - **Remoção de unidade pobre (D08, D09, D17, D38, D40).** O cálculo não muda. `vygolint_diff.py` ganha a seção "Valor subiu com menos unidades", que aponta o indicador, ou a parte, cujo valor subiu enquanto o total de unidades existentes caiu (ou, com total desconhecido, as unidades observadas). A comparação continua sem dizer por que o número mudou.
+   - **Efeito no piloto.** As duas execuções do piloto foram feitas com D13 e D19 na forma anterior. A entrada de D19 nesses `avaliacao.yaml` não é mais aceita, e D13 e D19 precisam ser refeitos para o piloto valer no catálogo atual.
+10. **Terceira execução do piloto e "função exigida" em D19.** Em 2026-12-08, D13 e D19 foram refeitos na Corrida Antártica, em `vygolint-out-indicadores-3/` (`docs/experimentos/2026-12-02-piloto-indicadores.md`, seção 9): D13 segue em 0% com cobertura de 100%; D19 passou de sem evidência a 75% (3 de 4), com cobertura de 80%; o índice de Mediação foi de 17% a 27%. O piloto mostrou que a definição local de função exigida (o desafio não pode ser concluído sem a operação) e o procedimento de vídeo (o elemento que atende ao teste aparece no desafio) davam leituras diferentes para memória e linguagem. O autor decidiu pela leitura do elemento presente: a função é exigida por um desafio quando ele contém um elemento que atende ao teste do componente, sem prova de que o desafio não possa ser concluído sem a operação. Isso revê a definição aprovada no item 9; a sugestão foi apresentada com esse aviso. A definição local, a recomendação de design e a ficha de D19 foram reescritas; o cálculo e o resultado da terceira execução não mudam.
+
 ## 6. Ordem sugerida
 
 1. Regras e vocabulário (4.1, seção 7). Feito: `docs/regras.md`.
@@ -715,14 +735,26 @@ Escolhas que o manual pede para declarar e justificar, e que as regras (4.1) e o
 - **Média aritmética (passo 6).** É compensatória: um indicador alto compensa um baixo na mesma categoria. A média geométrica reduz essa compensação e pune o desequilíbrio. A escolha pela aritmética deve ser dita e testada na análise de sensibilidade.
 - **Pesos iguais (passo 6).** O manual observa que peso igual não é ausência de peso e que, com indicadores agrupados em dimensões, peso igual em um nível gera peso desigual no outro. É o efeito descrito em 5.6. O Delphi previsto corresponde aos métodos de peso por opinião de especialistas que o manual descreve.
 
-### 8.3 Fontes a conferir antes de citar
+### 8.3 Lazarsfeld: do conceito ao índice
 
-Encaixam no modelo, mas o texto original não foi lido neste levantamento (norma paga ou fonte primária não encontrada):
+LAZARSFELD, Paul F. Evidence and Inference in Social Research. *Daedalus*, Cambridge, v. 87, n. 4, p. 99-130, 1958. Disponível em acesso aberto em https://www.jstor.org/stable/20026465. Lido por inteiro em 2026-12-08; até então constava aqui como fonte a conferir.
 
-- ISO/IEC 25023:2016 (SQuaRE, medição da qualidade de produto de software): define medidas de qualidade por função de medição sobre elementos de medida.
-- ISO/IEC/IEEE 15939:2017 (processo de medição): modelo de informação de medição, com medida básica, medida derivada e indicador.
-- LAZARSFELD, Paul F. (1958): passagem do conceito às dimensões, aos indicadores e ao índice.
+O que o artigo fornece:
+
+- **Do conceito ao índice (seção I, p. 100-105).** A passagem do conceito ao índice empírico tem quatro passos: a imagem inicial do conceito, a especificação do conceito em dimensões, a escolha de indicadores observáveis para cada dimensão e a combinação dos indicadores em índices. Sustenta a cadeia diretriz, indicador, índice e perfil, ao lado de Jannuzzi (8.1) e do manual (8.2).
+- **Relação de probabilidade (p. 102-104).** Cada indicador tem só uma relação de probabilidade com o conceito, e nenhum o representa por inteiro. Sustenta a cláusula: o resultado mede a aderência aos indicadores, e não classifica o jogo.
+- **Intercambialidade dos índices (seção II, p. 105-109).** Dois índices razoáveis do mesmo conceito não classificam os casos do mesmo modo, mas levam a relações parecidas com uma variável externa. O preço é que a classificação nunca é pura, e o pesquisador não deve iludir o leitor sobre a incerteza que resta. Sustenta a análise de sensibilidade (passo 7 do manual) e a leitura do valor sempre com a cobertura e as provas.
+- **Propriedades de coletivos (seção III, p. 109-117).** O artigo distingue a propriedade analítica, obtida por operação sobre uma propriedade de cada membro (uma média, uma proporção), da propriedade global, que não depende de informação sobre os membros. Leitura do vygolint, e não do artigo: o indicador de unidades (missões que atendem ÷ missões) é do primeiro tipo, com o jogo como coletivo e as unidades como membros; o indicador de componentes (o jogo tem canal de comunicação) é do segundo.
+
+Ressalvas:
+
+- O artigo trata de pesquisa por levantamento, com pessoas e atitudes, e não de avaliação de artefato. Serve como fundamento da cadeia do conceito ao índice, e não como método do vygolint.
+- O artigo defende muitos indicadores para cada dimensão, justamente porque cada um é falho. O vygolint tem um indicador por diretriz. O texto final deve dizer isso; o que o vygolint tem a oferecer em troca é a ficha de cada indicador (8.1), com a validade e a especificidade declaradas.
+- O artigo admite um índice geral único quando a decisão o exige. Ele não sustenta a recusa de nota única, que vem das ressalvas de Jannuzzi e do manual.
+- As seções IV (análise de relações estatísticas) e V (modelos matemáticos) não tocam no vygolint.
 
 ### 8.4 Fora da base
 
 O relatório do W3C sobre métricas de acessibilidade (Vigo, Brajnik e O Connor, 2012), levantado como precedente por tratar da passagem de níveis para métrica contínua, não é usado (decisão 5.9, item 4): o vygolint deixa de se apoiar nas WCAG.
+
+As normas ISO/IEC 25023:2016 (SQuaRE, medição da qualidade de produto de software) e ISO/IEC/IEEE 15939:2017 (processo de medição) constavam como fontes a conferir e saíram da lista por decisão do autor em 2026-12-08. O texto completo é pago e não foi lido; a prévia gratuita da plataforma da ISO só abre com o aceite de termos de uso que vedam o processamento do conteúdo por sistema de IA, e por isso também não foi lida. O que se sabia delas vinha de citação de terceiros. Não devem ser citadas como fundamento do vygolint.

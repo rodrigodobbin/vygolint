@@ -2,6 +2,21 @@
 
 Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/). A versão vale para o catálogo, os scripts, as skills e os manifestos de todos os harnesses (`tests/test_manifests.py` falha se divergirem).
 
+## [Não lançado]
+
+### Alterado
+
+- **Informação coletável.** O glossário diz o que conta uma vez: cada informação distinta conta uma vez; informações de conteúdo diferente contam em separado, ainda que sejam do mesmo tipo, e as cópias de uma mesma informação contam como uma. Vale para D11 e D36.
+- **Total de objetivos de aprendizagem.** O script recusa, em D02, D23, D25 e D31, o total (zero ou não) cuja fonte não é a documentação: só a lista do GDD ou documento equivalente define os objetivos. Sem essa lista entre as fontes, o total é `desconhecido`. A avaliação que provava o total zero desses indicadores com vídeo ou código deixa de ser aceita.
+- **D13.** Conta a missão em que dois ou mais jogadores podem atuar, como diz a diretriz ("permite"), e não só a que exige a ação de cada um; a exigência continua medida em D27.
+- **D19.** Passa a medir as funções psicológicas superiores no jogo inteiro: funções exigidas por ao menos um desafio ÷ funções decididas, na forma de componentes, no lugar da média por desafio. **A entrada de D19 em `avaliacao.yaml` muda** de `total` e `unidades` para `componentes`. Sem lista de objetivos de aprendizagem, só o componente formação de conceitos fica por decidir. A função é exigida por um desafio quando ele contém um elemento que atende ao teste do componente; não se pede prova de que o desafio não possa ser concluído sem a operação.
+- As fichas de D08, D09, D10, D27 e D32 deixam de citar o catálogo 0.4.0, que foi descontinuado.
+
+### Adicionado
+
+- Campo `video_decide_ausencia` no catálogo, para o indicador de componentes em que o vídeo pode decidir que um componente está ausente. Só D19 o usa: o vídeo que mostra todos os desafios do início à conclusão decide que nenhum exige a função.
+- `vygolint_diff.py`: seção "Valor subiu com menos unidades", que aponta o indicador cujo valor subiu enquanto o número de unidades contadas caiu.
+
 ## [0.5.0] — 2026-12-02
 
 Modelo de indicadores, índices e cobertura no lugar do modelo de graus e níveis. **Incompatível com a 0.4.0**: o catálogo, o formato de `avaliacao.yaml` e de `resultado.yaml`, os relatórios e as skills mudaram, e os arquivos da 0.4.0 não são lidos.

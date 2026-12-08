@@ -3,7 +3,9 @@
 The comparison is by difference: value and coverage of each indicator, index and coverage of each
 category, and the change of state of an indicator (in or out of context, with or without evidence,
 zero denominator). It does not say why a number changed; that is up to the evaluator
-(docs/regras.md, section 10). Pure functions; the CLI is scripts/vygolint_diff.py.
+(docs/regras.md, section 10). It does point out the indicator whose value went up while the units
+counted went down, because removing a unit that does not meet raises the value without the game
+having improved. Pure functions; the CLI is scripts/vygolint_diff.py.
 """
 
 from .calculo import pct
@@ -62,6 +64,38 @@ def _delta(antes, depois):
     return round(depois - antes, 4)
 
 
+NOTA_MENOS_UNIDADES = (
+    "Nestes indicadores o valor subiu e o número de unidades contadas caiu. Remover do jogo uma unidade que não "
+    "atende sobe o valor sem que o jogo tenha melhorado. Confira, no inventário das duas avaliações, se a unidade "
+    "foi melhorada, foi removida ou só deixou de ser observada."
+)
+_CONTAGENS = (("existentes", "existentes"), ("observados", "observadas"))
+
+
+def menos_unidades(antes, depois):
+    """Blocks of one indicator (itself, or its parts) whose value went up while the units counted went down.
+
+    The total of existing units decides when both files bring it; the units observed are compared only
+    when the total is unknown on either side.
+    """
+    blocos = [(None, antes, depois)]
+    partes_antes, partes_depois = antes.get("partes") or {}, depois.get("partes") or {}
+    blocos += [(chave, partes_antes[chave] or {}, partes_depois[chave] or {}) for chave in partes_depois if chave in partes_antes]
+    achados = []
+    for parte, a, d in blocos:
+        va, vd = _numero(a.get("valor")), _numero(d.get("valor"))
+        if va is None or vd is None or vd <= va:
+            continue
+        for campo, rotulo in _CONTAGENS:
+            na, nd = _numero(a.get(campo)), _numero(d.get(campo))
+            if na is None or nd is None:
+                continue
+            if nd < na:
+                achados.append({"parte": parte, "contagem": rotulo, "valor": (va, vd), "unidades": (na, nd)})
+            break
+    return achados
+
+
 def _tipo(delta_valor, delta_cobertura, mudanca):
     """Kind of change of one indicator; None when nothing changed."""
     if delta_valor:
@@ -118,6 +152,7 @@ def comparar(antes, depois):
             "cobertura": cobertura,
             "delta_valor": delta_valor,
             "delta_cobertura": delta_cobertura,
+            "menos_unidades": menos_unidades(a, d),
         })
     mudancas.sort(key=lambda m: (posicao(m["categoria"]), m["id"]))
 
@@ -256,6 +291,17 @@ def render_diff(d):
             linhas.append(
                 f"| {m['id']} | {nomes.get(m['categoria'], m['categoria'] or '')} | {_par(m['valor'])} "
                 f"| {_par(m['cobertura'])} | {pontos(m['delta_cobertura'])} |"
+            )
+        linhas.append("")
+
+    com_menos = [(m, u) for m in d["mudancas"] for u in m.get("menos_unidades") or []]
+    if com_menos:
+        linhas += ["## Valor subiu com menos unidades", "", NOTA_MENOS_UNIDADES, ""]
+        linhas.append("| Indicador | Parte | Valor | Unidades | Contagem |")
+        linhas.append("|---|---|---|---|---|")
+        for m, u in com_menos:
+            linhas.append(
+                f"| {m['id']} | {u['parte'] or ''} | {_par(u['valor'])} | {_seta(u['unidades'])} | {u['contagem']} |"
             )
         linhas.append("")
 

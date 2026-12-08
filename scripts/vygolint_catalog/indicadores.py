@@ -65,7 +65,12 @@ def _check_razao(bloco, prefix, schema_ind, errors, extra=("forma",)):
     if forma not in schema_ind["formas"]:
         errors.append(f"{prefix}: forma inválida: {forma!r}")
         return
-    _check_campos(bloco, prefix, extra + _RAZAO[forma], schema_ind["campos_de_calculo"], errors)
+    exigidos = extra + _RAZAO[forma]
+    if forma == "componentes" and "video_decide_ausencia" in bloco:
+        exigidos += ("video_decide_ausencia",)
+        if bloco["video_decide_ausencia"] is not True:
+            errors.append(f"{prefix}: video_decide_ausencia só aceita true (sem o campo, o vídeo só registra presença)")
+    _check_campos(bloco, prefix, exigidos, schema_ind["campos_de_calculo"], errors)
 
 
 def _check_calculo(ind, prefix, schema_ind, errors):

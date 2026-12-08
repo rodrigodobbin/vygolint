@@ -9,7 +9,9 @@ indicator asks for; the evaluator replaces the entry in place. Pure functions, n
 
 import json
 
-from .avaliacao import DESCONHECIDO, FONTES, PLACEHOLDER, blocos_do_indicador, fontes_aceitas
+from .avaliacao import (
+    DESCONHECIDO, FONTES, PLACEHOLDER, TOTAL_SO_DA_DOCUMENTACAO, blocos_do_indicador, fontes_aceitas,
+)
 from .indicadores import blocos_de_calculo, unidades_do_indicador
 from .render_indicadores import formula
 
@@ -128,13 +130,9 @@ def _total(valor, fonte, campo="valor"):
     return {campo: valor, "fonte": fonte, "prova": _PROVA[fonte]}
 
 
-# Units whose list only the GDD or equivalent document defines: no other source shows their total.
-_TOTAL_SO_DA_DOCUMENTACAO = ("objetivo_de_aprendizagem",)
-
-
 def _total_do_modelo(bloco, n, usaveis, fontes_ctx):
     """Total of the example: from a source that can show it, or unknown when the context has none."""
-    if bloco.get("unidade") in _TOTAL_SO_DA_DOCUMENTACAO:
+    if bloco.get("unidade") in TOTAL_SO_DA_DOCUMENTACAO:
         return _total(n, "documentacao") if "documentacao" in fontes_ctx else DESCONHECIDO
     return _total(n, usaveis[0])
 
@@ -151,7 +149,7 @@ def _modelo_componentes(lista, usaveis, video_decide_ausencia):
 
 def _modelo_bloco(bloco, tipo, usaveis, fontes_ctx, glossario):
     if tipo == "componentes":
-        return {"componentes": _modelo_componentes(bloco["componentes"], usaveis, False)}
+        return {"componentes": _modelo_componentes(bloco["componentes"], usaveis, bloco.get("video_decide_ausencia", False))}
     if tipo == "tempo":
         tempo = {}
         if "video" in usaveis:
@@ -222,6 +220,11 @@ def _comentarios(d, glossario):
         prefixo = f"parte {chave}: " if chave else ""
         for c in bloco.get("componentes") or []:
             linhas.append(f"{prefixo}componente {c['chave']}: {c['texto']}")
+        if bloco.get("video_decide_ausencia"):
+            linhas.append(
+                f"{prefixo}neste indicador o vídeo pode registrar `presente: false`, nas condições da evidência de vídeo "
+                "do catálogo; fora delas, deixe o componente com `fontes: {}`"
+            )
         if bloco.get("condicao"):
             linhas.append(f"{prefixo}condição: {bloco['condicao']}")
         if bloco.get("denominador_zero"):
@@ -248,7 +251,7 @@ def render_esqueleto(catalog, jogo, sala_de_aula, fontes, artefatos, avaliador, 
         "# conta e divide.",
         "#   - Unidade: nome, e por fonte usada `atende` (true ou false) e `provas`. Componente: `presente` e `provas`.",
         "#   - `fontes: {}` é o item que existe e nenhuma fonte mostrou: ele reduz a cobertura, e não o valor. Na unidade",
-        "#     que traz `componentes` (D19, D40), a que não foi observada fica só com o `nome`. Em qualquer item,",
+        "#     que traz `componentes` (D40), a que não foi observada fica só com o `nome`. Em qualquer item,",
         "#     `observacao` (opcional) diz por que ele não foi observado ou o que ajuda a ler as provas.",
         f"#   - `total` é \"{DESCONHECIDO}\" ou {{valor, fonte, prova}}: quantas unidades existem e a fonte que o mostra.",
         "#   - Vídeo e documentação divergem sobre um item, sem código que decida: escreva `justificativa_conflito`",

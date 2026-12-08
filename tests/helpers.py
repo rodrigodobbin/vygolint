@@ -4,6 +4,8 @@ from pathlib import Path
 
 import yaml
 
+from vygolint_catalog.avaliacao import TOTAL_SO_DA_DOCUMENTACAO
+
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -58,6 +60,13 @@ def total_de(valor, fontes, rotulo="total"):
     return {"valor": valor, "fonte": fontes[0], "prova": _prova(fontes[0], rotulo)}
 
 
+def total_do_bloco(valor, bloco, fontes, rotulo="total"):
+    """Total of a block of units: learning objectives are only counted by the documentation, or stay unknown."""
+    if bloco.get("unidade") in TOTAL_SO_DA_DOCUMENTACAO:
+        return total_de(valor, ["documentacao"], rotulo) if "documentacao" in fontes else "desconhecido"
+    return total_de(valor, fontes, rotulo)
+
+
 def _bloco_cheio(iid, ind, bloco, tipo, fontes):
     """Entry of one calculation block with two units (or every component), all observed and all meeting."""
     if tipo == "componentes":
@@ -89,7 +98,7 @@ def _bloco_cheio(iid, ind, bloco, tipo, fontes):
             if "condicao" in bloco:
                 u["condicao"] = {"fontes": fontes_do_item(ind, fontes, rotulo=iid)}
         unidades.append(u)
-    return {"total": total_de(2, fontes, iid), "unidades": unidades}
+    return {"total": total_do_bloco(2, bloco, fontes, iid), "unidades": unidades}
 
 
 def _bloco_vazio(bloco, tipo):
