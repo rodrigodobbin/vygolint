@@ -72,7 +72,11 @@ não é contável no jogo. O valor fino não é meta: mede-se fino onde a mediç
   denominador (por exemplo, nenhum objetivo de aprendizagem listado, para D02, D23, D25 e
   D31; nenhum erro possível, para D40), o indicador vale 0 e o relatório registra o motivo.
   A cobertura conta 1: a fonte que prova que não há unidade mostrou o denominador inteiro.
-  O total zero precisa de prova, como qualquer total (seção 10).
+  O total zero precisa de prova, como qualquer total (seção 10). O total de objetivos de
+  aprendizagem, zero ou não, só vem da documentação: só a lista do GDD ou documento
+  equivalente os define, e o vídeo e o código não mostram quantos são nem que não há
+  nenhum. Sem essa lista entre as fontes, o total é desconhecido (3.2), e o script recusa
+  outra fonte nesse total.
 - **Fora do contexto.** O indicador cuja `aplicabilidade` não é satisfeita no contexto
   declarado da avaliação (D22, quando o jogo não é aplicado em sala de aula) não é
   calculado, não entra no índice da categoria e é listado no relatório com a razão. O

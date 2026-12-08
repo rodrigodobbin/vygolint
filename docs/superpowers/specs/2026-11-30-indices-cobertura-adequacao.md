@@ -531,7 +531,7 @@ Os 40 arquivos de `catalog/indicadores/` validam e têm versão legível em `doc
 | D40 | O critério 0.4.0 pedia ao menos duas modalidades; pela fórmula, a resposta que informa vale a fração das três que usa. |
 | D08, D09, D17, D38, D40 | Remover uma unidade pobre (uma pergunta de enfeite, uma fala pronta, um "Parabéns!", um diálogo só em áudio, um ramo de erro) sobe o valor. As fichas registram em `especificidade`, e as recomendações mandam melhorar a unidade, e não removê-la. |
 
-**Lacuna no glossário.** "Informação coletável" não diz se dez itens do mesmo tipo (dez fichas de animais) contam como um ou como dez. "Objeto interativo" diz (objetos iguais contam uma vez). Fica para decidir antes do piloto.
+**Lacuna no glossário.** "Informação coletável" não diz se dez itens do mesmo tipo (dez fichas de animais) contam como um ou como dez. "Objeto interativo" diz (objetos iguais contam uma vez). Fica para decidir antes do piloto. Decidido em 2026-12-08 (5.20, item 1).
 
 **Indicadores que mantêm o sentido do critério 0.4.0:** D01, D02, D04, D05, D06, D07, D14, D16, D18, D28, D29, D31, D35, D37, D38. Os que passam de "ao menos um" a fração do total: D08, D11, D13, D20, D21, D23, D24, D25, D27, D32, D33, D34, D36, D39 (4.2), além de D09, D12 e D26 (5.9, item 3).
 
@@ -644,6 +644,16 @@ O autor recebeu, em quatro blocos, as lacunas e os pontos em aberto do relato do
 5. **Segunda execução.** Os 40 indicadores foram refeitos do esqueleto vazio por quatro subagentes novos, com a skill e o catálogo revistos e o mesmo inventário: nenhum indicador mudou de valor, de cobertura nem de estado (relato, seção 8). O resultado mede reprodução com o mesmo inventário e o mesmo modelo, e não concordância entre avaliadores. A execução relatou nove lacunas novas (relato, 8.3). Sete foram corrigidas na skill, no esqueleto, no inventário e nos sinais de D04 e D11, sem mudar cálculo (relato, 8.4); o inventário passou a ter uma coluna de nome curto por unidade.
 6. **D39 e D30, decididos pelo autor.** Em D39 vale a definição local: só sinaliza o marcador, o destaque ou o texto ou fala que cita o elemento e diz onde ele está ou qual valor ler; nomear ou ilustrar o elemento não sinaliza, e o sinal de vídeo passou a dizer o mesmo que o de código. Em D30, o que o jogo exibe no início da primeira missão conta como documento equivalente para o indicador. O piloto não muda (relato, 8.5).
 7. **Continuam abertos.** Repetir o piloto com GDD e código; medir a concordância entre avaliadores.
+
+### 5.20 Decisões do autor depois da versão 0.5.0 (2026-12-08)
+
+O autor recebeu a lista do que ficou pendente depois da 0.5.0 e decidiu quatro pontos, aceitando a recomendação em cada um.
+
+1. **Informação coletável: o que conta uma vez.** Cada informação distinta conta uma vez. Informações de conteúdo diferente contam em separado, ainda que sejam do mesmo tipo (dez fichas de animais diferentes são dez), e as cópias de uma mesma informação contam como uma (dez peixes iguais são um). É a mesma regra de "objeto interativo", em que objetos iguais contam uma vez. Fecha a lacuna de 5.14 e o segundo ponto de divergência da ficha de D11; vale para D11 e D36. A contagem por tipo foi descartada porque esconde a informação coletada e nunca usada, que é o que D11 mostra. Não muda o piloto, em que o total de informações coletáveis é desconhecido.
+2. **Total de objetivos de aprendizagem só da documentação.** Só a lista do GDD ou documento equivalente define os objetivos de aprendizagem. O script passa a recusar, em D02, D23, D25 e D31, o total (zero ou não) cuja fonte não é a documentação; sem essa lista entre as fontes, o total é desconhecido, e o indicador fica sem evidência, e não com denominador zero. Antes, o validador aceitava o total zero provado por vídeo, o que dava cobertura de 100% sem que nenhuma fonte tivesse mostrado a lista. Não revê 5.19, item 4 (D33): lá o total é de desafios, que o vídeo mostra. Não muda o piloto nem o exemplo, que já seguiam a regra.
+3. **Inventários do piloto.** Os `inventario.md` das duas execuções ficam no formato de três colunas em que foram escritos, como registro do que foi rodado. O formato de quatro colunas vale para as próximas avaliações; o autor prevê outros jogos para testar.
+4. **Script de concordância.** Fica para quando houver um segundo avaliador. As duas execuções do piloto são idênticas e não testariam o script, e a regra de pareamento das unidades depende de uma decisão de protocolo ainda não tomada: os avaliadores partem do mesmo inventário ou cada um faz o seu.
+5. **Relatório HTML.** É feito para ser lido no desktop; o layout em tela de celular não é requisito.
 
 ## 6. Ordem sugerida
 

@@ -133,6 +133,39 @@ class UnidadesTest(Base):
         av["indicadores"]["D02"] = {"total": total_de(0, ["documentacao"]), "unidades": []}
         self.assertEqual(self.erros(av), [])
 
+    def test_total_de_objetivos_de_aprendizagem_so_vem_da_documentacao(self):
+        # Só a lista do GDD ou documento equivalente define os objetivos: vídeo e código não mostram o total, nem o zero.
+        for iid in ("D02", "D23", "D25", "D31"):
+            for fonte in ("video", "codigo"):
+                for valor in (0, 2):
+                    with self.subTest(iid=iid, fonte=fonte, valor=valor):
+                        av = self.av()
+                        if valor == 0:
+                            av["indicadores"][iid] = {"total": total_de(0, [fonte]), "unidades": []}
+                        else:
+                            av["indicadores"][iid]["total"] = total_de(valor, [fonte])
+                        self.assertErro(av, f"{iid}: total.fonte deve ser documentacao (recebido {fonte})")
+            with self.subTest(iid=iid, fonte="documentacao"):
+                av = self.av()
+                av["indicadores"][iid] = {"total": total_de(0, ["documentacao"]), "unidades": []}
+                self.assertEqual(self.erros(av), [])
+
+    def test_sem_documentacao_o_total_de_objetivos_fica_desconhecido(self):
+        av = self.av(("video",))
+        for iid in ("D02", "D23", "D25", "D31"):
+            self.assertEqual(av["indicadores"][iid]["total"], "desconhecido")
+        self.assertEqual(self.erros(av), [])
+        av["indicadores"]["D02"] = {"total": total_de(0, ["video"]), "unidades": []}
+        erros = [e for e in self.erros(av) if e.startswith("D02")]
+        self.assertEqual(len(erros), 1)
+        self.assertIn('use total: "desconhecido"', erros[0])
+
+    def test_a_regra_do_total_so_da_documentacao_nao_alcanca_outras_unidades(self):
+        # D11 conta informação coletável, e o código mostra o total dela.
+        av = self.av()
+        av["indicadores"]["D11"]["total"] = total_de(2, ["codigo"])
+        self.assertEqual(self.erros(av), [])
+
     def test_nome_de_unidade_obrigatorio_e_unico(self):
         av = self.av()
         u = av["indicadores"]["D01"]["unidades"]

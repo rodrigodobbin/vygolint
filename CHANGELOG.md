@@ -2,6 +2,13 @@
 
 Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/). A versão vale para o catálogo, os scripts, as skills e os manifestos de todos os harnesses (`tests/test_manifests.py` falha se divergirem).
 
+## [Não lançado]
+
+### Alterado
+
+- **Informação coletável.** O glossário diz o que conta uma vez: cada informação distinta conta uma vez; informações de conteúdo diferente contam em separado, ainda que sejam do mesmo tipo, e as cópias de uma mesma informação contam como uma. Vale para D11 e D36.
+- **Total de objetivos de aprendizagem.** O script recusa, em D02, D23, D25 e D31, o total (zero ou não) cuja fonte não é a documentação: só a lista do GDD ou documento equivalente define os objetivos. Sem essa lista entre as fontes, o total é `desconhecido`. A avaliação que provava o total zero desses indicadores com vídeo ou código deixa de ser aceita.
+
 ## [0.5.0] — 2026-12-02
 
 Modelo de indicadores, índices e cobertura no lugar do modelo de graus e níveis. **Incompatível com a 0.4.0**: o catálogo, o formato de `avaliacao.yaml` e de `resultado.yaml`, os relatórios e as skills mudaram, e os arquivos da 0.4.0 não são lidos.

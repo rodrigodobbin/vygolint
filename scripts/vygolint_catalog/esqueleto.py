@@ -9,7 +9,9 @@ indicator asks for; the evaluator replaces the entry in place. Pure functions, n
 
 import json
 
-from .avaliacao import DESCONHECIDO, FONTES, PLACEHOLDER, blocos_do_indicador, fontes_aceitas
+from .avaliacao import (
+    DESCONHECIDO, FONTES, PLACEHOLDER, TOTAL_SO_DA_DOCUMENTACAO, blocos_do_indicador, fontes_aceitas,
+)
 from .indicadores import blocos_de_calculo, unidades_do_indicador
 from .render_indicadores import formula
 
@@ -128,13 +130,9 @@ def _total(valor, fonte, campo="valor"):
     return {campo: valor, "fonte": fonte, "prova": _PROVA[fonte]}
 
 
-# Units whose list only the GDD or equivalent document defines: no other source shows their total.
-_TOTAL_SO_DA_DOCUMENTACAO = ("objetivo_de_aprendizagem",)
-
-
 def _total_do_modelo(bloco, n, usaveis, fontes_ctx):
     """Total of the example: from a source that can show it, or unknown when the context has none."""
-    if bloco.get("unidade") in _TOTAL_SO_DA_DOCUMENTACAO:
+    if bloco.get("unidade") in TOTAL_SO_DA_DOCUMENTACAO:
         return _total(n, "documentacao") if "documentacao" in fontes_ctx else DESCONHECIDO
     return _total(n, usaveis[0])
 
