@@ -1,6 +1,6 @@
 {
   "name": "vygolint",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Adherence evaluation of educational games with 40 socio-interactionist indicators: value, coverage and a profile of 12 category indices",
   "author": { "name": "Rodrigo Dobbin Fellows" },
   "homepage": "https://github.com/rodrigodobbin/vygolint",
