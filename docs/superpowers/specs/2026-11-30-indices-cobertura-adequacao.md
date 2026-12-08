@@ -735,14 +735,26 @@ Escolhas que o manual pede para declarar e justificar, e que as regras (4.1) e o
 - **Média aritmética (passo 6).** É compensatória: um indicador alto compensa um baixo na mesma categoria. A média geométrica reduz essa compensação e pune o desequilíbrio. A escolha pela aritmética deve ser dita e testada na análise de sensibilidade.
 - **Pesos iguais (passo 6).** O manual observa que peso igual não é ausência de peso e que, com indicadores agrupados em dimensões, peso igual em um nível gera peso desigual no outro. É o efeito descrito em 5.6. O Delphi previsto corresponde aos métodos de peso por opinião de especialistas que o manual descreve.
 
-### 8.3 Fontes a conferir antes de citar
+### 8.3 Lazarsfeld: do conceito ao índice
 
-Encaixam no modelo, mas o texto original não foi lido neste levantamento (norma paga ou fonte primária não encontrada):
+LAZARSFELD, Paul F. Evidence and Inference in Social Research. *Daedalus*, Cambridge, v. 87, n. 4, p. 99-130, 1958. Disponível em acesso aberto em https://www.jstor.org/stable/20026465. Lido por inteiro em 2026-12-08; até então constava aqui como fonte a conferir.
 
-- ISO/IEC 25023:2016 (SQuaRE, medição da qualidade de produto de software): define medidas de qualidade por função de medição sobre elementos de medida.
-- ISO/IEC/IEEE 15939:2017 (processo de medição): modelo de informação de medição, com medida básica, medida derivada e indicador.
-- LAZARSFELD, Paul F. (1958): passagem do conceito às dimensões, aos indicadores e ao índice.
+O que o artigo fornece:
+
+- **Do conceito ao índice (seção I, p. 100-105).** A passagem do conceito ao índice empírico tem quatro passos: a imagem inicial do conceito, a especificação do conceito em dimensões, a escolha de indicadores observáveis para cada dimensão e a combinação dos indicadores em índices. Sustenta a cadeia diretriz, indicador, índice e perfil, ao lado de Jannuzzi (8.1) e do manual (8.2).
+- **Relação de probabilidade (p. 102-104).** Cada indicador tem só uma relação de probabilidade com o conceito, e nenhum o representa por inteiro. Sustenta a cláusula: o resultado mede a aderência aos indicadores, e não classifica o jogo.
+- **Intercambialidade dos índices (seção II, p. 105-109).** Dois índices razoáveis do mesmo conceito não classificam os casos do mesmo modo, mas levam a relações parecidas com uma variável externa. O preço é que a classificação nunca é pura, e o pesquisador não deve iludir o leitor sobre a incerteza que resta. Sustenta a análise de sensibilidade (passo 7 do manual) e a leitura do valor sempre com a cobertura e as provas.
+- **Propriedades de coletivos (seção III, p. 109-117).** O artigo distingue a propriedade analítica, obtida por operação sobre uma propriedade de cada membro (uma média, uma proporção), da propriedade global, que não depende de informação sobre os membros. Leitura do vygolint, e não do artigo: o indicador de unidades (missões que atendem ÷ missões) é do primeiro tipo, com o jogo como coletivo e as unidades como membros; o indicador de componentes (o jogo tem canal de comunicação) é do segundo.
+
+Ressalvas:
+
+- O artigo trata de pesquisa por levantamento, com pessoas e atitudes, e não de avaliação de artefato. Serve como fundamento da cadeia do conceito ao índice, e não como método do vygolint.
+- O artigo defende muitos indicadores para cada dimensão, justamente porque cada um é falho. O vygolint tem um indicador por diretriz. O texto final deve dizer isso; o que o vygolint tem a oferecer em troca é a ficha de cada indicador (8.1), com a validade e a especificidade declaradas.
+- O artigo admite um índice geral único quando a decisão o exige. Ele não sustenta a recusa de nota única, que vem das ressalvas de Jannuzzi e do manual.
+- As seções IV (análise de relações estatísticas) e V (modelos matemáticos) não tocam no vygolint.
 
 ### 8.4 Fora da base
 
 O relatório do W3C sobre métricas de acessibilidade (Vigo, Brajnik e O Connor, 2012), levantado como precedente por tratar da passagem de níveis para métrica contínua, não é usado (decisão 5.9, item 4): o vygolint deixa de se apoiar nas WCAG.
+
+As normas ISO/IEC 25023:2016 (SQuaRE, medição da qualidade de produto de software) e ISO/IEC/IEEE 15939:2017 (processo de medição) constavam como fontes a conferir e saíram da lista por decisão do autor em 2026-12-08. O texto completo é pago e não foi lido; a prévia gratuita da plataforma da ISO só abre com o aceite de termos de uso que vedam o processamento do conteúdo por sistema de IA, e por isso também não foi lida. O que se sabia delas vinha de citação de terceiros. Não devem ser citadas como fundamento do vygolint.
