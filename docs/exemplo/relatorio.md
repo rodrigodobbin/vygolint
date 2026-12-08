@@ -161,7 +161,7 @@ Indicadores com valor abaixo de 100% e alguma evidência, começando pelos de va
 - Não atendem:
   - planejamento: planejamento: ao menos um desafio exige escolher e ordenar, antes de agir, ao menos duas ações dependentes entre si (a segunda só é possível, ou só tem efeito, depois da primeira), sem que o jogo dite a sequência passo a passo
 - Documentação: Registrar no GDD ou documento equivalente cada desafio e as funções psicológicas superiores (memória, atenção voluntária, planejamento, linguagem e formação de conceitos) que ele exige. Registrar, para cada função, o elemento do desafio que a exige (informação exibida e depois ocultada, estímulos simultâneos, ações dependentes, texto ou fala que define a ação, objetos ou exemplos a classificar), diferente do elemento de outra função no mesmo desafio
-- Design: Definir, para cada função que nenhum desafio do jogo exige (memória, atenção voluntária, planejamento, linguagem ou formação de conceitos), ao menos um desafio com um elemento próprio dela, nos termos das definições, sem o qual o desafio não pode ser concluído
+- Design: Definir, para cada função que nenhum desafio do jogo exige (memória, atenção voluntária, planejamento, linguagem ou formação de conceitos), ao menos um desafio com um elemento próprio dela que atenda ao teste do componente, nos termos das definições
 
 #### D01 — Resolução de problemas — 50% (1 de 2), cobertura 20% (2 de 10)
 
