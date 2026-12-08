@@ -380,7 +380,9 @@ def _validate_tempo(prefix, entrada, ctx):
 def _validate_bloco(prefix, entrada, bloco, tipo, ctx, extras=()):
     if tipo == "componentes":
         _chaves(prefix, entrada, ("componentes",) + extras, ctx.errors)
-        _validate_componentes(prefix, entrada.get("componentes"), bloco["componentes"], ctx, False)
+        _validate_componentes(
+            prefix, entrada.get("componentes"), bloco["componentes"], ctx, bloco.get("video_decide_ausencia", False)
+        )
     elif tipo == "tempo":
         _chaves(prefix, entrada, ("tempo",) + extras, ctx.errors)
         _validate_tempo(prefix, entrada, ctx)

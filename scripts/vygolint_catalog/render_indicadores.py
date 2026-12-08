@@ -61,6 +61,8 @@ def _linhas_do_bloco(bloco, glossario, calculo, recuo=""):
         linhas.append(f"{recuo}- condição: {bloco['condicao']}")
     if "justificativa_da_forma" in bloco:
         linhas.append(f"{recuo}- por que componentes: {bloco['justificativa_da_forma']}")
+    if bloco.get("video_decide_ausencia"):
+        linhas.append(f"{recuo}- o vídeo pode decidir a ausência de um componente, nas condições da evidência de vídeo")
     if "denominador_zero" in bloco:
         motivo = bloco["denominador_zero"] or "não ocorre (todo jogo tem ao menos uma missão)"
         linhas.append(f"{recuo}- denominador zero: {motivo}")

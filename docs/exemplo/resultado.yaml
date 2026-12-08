@@ -234,12 +234,12 @@ indicadores:
   D19:
     categoria: mediacao
     estado: calculado
-    valor: 1.0
-    cobertura: 1.0
-    numerador: 2.0
-    denominador: 2
-    observados: 2
-    existentes: 2
+    valor: 0.75
+    cobertura: 0.8
+    numerador: 3
+    denominador: 4
+    observados: 4
+    existentes: 5
     total_desconhecido: false
     leitura: faz
   D20:
@@ -475,8 +475,8 @@ categorias:
     com_itens_vistos_e_total_desconhecido: 2
   mediacao:
     nome: Mediação
-    indice: 1.0
-    cobertura: 1.0
+    indice: 0.9643
+    cobertura: 0.9714
     indicadores: 7
     com_itens_vistos_e_total_desconhecido: 0
   autonomia:

@@ -51,14 +51,14 @@ O catálogo declara, em cada indicador, a forma do denominador:
 | Forma | Denominador | Quando se usa | Exemplos |
 |---|---|---|---|
 | Unidades | unidades do jogo, contadas | a propriedade varia entre missões, cenários, desafios ou pontos do jogo | D01, D13, D26 |
-| Componentes | itens de uma lista fixa do catálogo | o recurso é do jogo inteiro, existe ou não existe, e não varia entre missões | D06, D15, D30 |
+| Componentes | itens de uma lista fixa do catálogo | o recurso é do jogo inteiro, existe ou não existe, e não varia entre missões; ou a diretriz fala do conjunto das unidades, e basta uma para o componente estar presente (D19) | D06, D15, D19, D30 |
 | Tempo | tempo total das partes avaliadas | D10: tempo ativo ÷ tempo total, em que tempo ativo é o tempo total menos a soma dos trechos passivos | D10 |
 
 Alguns indicadores são média de razões, e o catálogo diz quais são as partes:
 
 - média de razões independentes: D03 (três razões) e D22 (duas razões);
 - média, por unidade, de uma razão interna: D17 (por ponto de feedback, mensagens que
-  orientam a próxima ação ÷ mensagens do ponto), D19 e D40.
+  orientam a próxima ação ÷ mensagens do ponto) e D40.
 
 O indicador na forma de componentes só assume os valores que a lista permite (com dois
 componentes: 0%, 50% e 100%). O catálogo registra, nesses indicadores, por que o recurso
@@ -110,8 +110,10 @@ valor é apresentado sem a cobertura.
   de linguagem, informações coletáveis e conteúdos fornecidos): o jogador gravado não fez
   tudo, e nelas o total só vem de código ou de documentação.
 - **Componentes.** Componente decidido é aquele que alguma fonte mostra presente, ou que
-  código ou documentação permitem afirmar ausente. O vídeo sozinho não decide ausência. A
-  cobertura é componentes decididos ÷ componentes da lista.
+  código ou documentação permitem afirmar ausente. O vídeo sozinho não decide ausência,
+  salvo no indicador em que o catálogo traz `video_decide_ausencia`: em D19, o vídeo que
+  mostra todos os desafios do jogo, cada um do início à conclusão, decide que nenhum exige
+  a função. A cobertura é componentes decididos ÷ componentes da lista.
 - **Tempo (D10).** Tempo observado ÷ tempo total do jogo, quando alguma fonte mostra o
   total; sem isso, vale a regra do total desconhecido.
 - **Média de razões.** A cobertura é a média das coberturas das partes; em D17, mensagens
@@ -300,9 +302,9 @@ valor, índice nem recomendação fora do catálogo.
     (true ou false) e `provas`;
   - **componentes:** `componentes`, com uma entrada por componente da lista do catálogo e,
     por fonte usada, `presente` (true ou false) e `provas`; o vídeo registra presença, e não
-    ausência (3.1);
+    ausência (3.1), salvo no indicador em que o catálogo traz `video_decide_ausencia` (D19);
   - **média por unidade:** cada unidade traz os seus `itens` e o `total` deles (D17), ou os
-    seus `componentes` e, quando o catálogo a tem, a `condicao` (D19, D40); nesta segunda
+    seus `componentes` e, quando o catálogo a tem, a `condicao` (D40); nesta segunda
     forma a unidade só conta como observada com tudo decidido;
   - **média de partes:** `partes`, com um bloco por parte, na forma da parte;
   - **tempo (D10):** `tempo`, com o tempo gravado fora dos trechos passivos
@@ -346,7 +348,11 @@ diz quantos indicadores faltam e qual é o próximo.
 
 `scripts/vygolint_diff.py <antes>/resultado.yaml <depois>/resultado.yaml` compara duas
 avaliações do mesmo jogo pela diferença de valor e de cobertura de cada indicador e de cada
-índice. A comparação não diz por que um número mudou; isso cabe ao avaliador.
+índice. A comparação não diz por que um número mudou; isso cabe ao avaliador. Ela aponta,
+em seção própria, o indicador cujo valor subiu enquanto o número de unidades contadas caiu:
+remover do jogo uma unidade que não atende sobe o valor sem que o jogo tenha melhorado, e o
+avaliador confere, no inventário das duas avaliações, se a unidade foi melhorada, removida
+ou só deixou de ser observada.
 
 ## Referências
 

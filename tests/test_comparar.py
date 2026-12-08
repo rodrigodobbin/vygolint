@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 from helpers import REPO
-from vygolint_catalog.comparar import classificar_estado, comparar, pontos, render_diff, resumo
+from vygolint_catalog.comparar import classificar_estado, comparar, menos_unidades, pontos, render_diff, resumo
 
 
 def _ind(valor=1.0, cobertura=1.0, estado="calculado", categoria="interacao"):
@@ -158,6 +158,47 @@ class CompararTest(unittest.TestCase):
         self.assertEqual(d["mudancas"], [])
         self.assertEqual(d["categorias"], [])
         self.assertIn("Os arquivos não trazem índices", render_diff(d))
+
+
+def _contado(valor, existentes, observados=None, **extra):
+    return dict(_ind(valor), existentes=existentes, observados=existentes if observados is None else observados, **extra)
+
+
+class MenosUnidadesTest(unittest.TestCase):
+    """Removing a unit that does not meet raises the value: the comparison points it out and decides nothing."""
+
+    def test_value_up_with_fewer_existing_units_is_pointed_out(self):
+        achados = menos_unidades(_contado(0.5, 4), _contado(1.0, 2))
+        self.assertEqual(achados, [{"parte": None, "contagem": "existentes", "valor": (0.5, 1.0), "unidades": (4, 2)}])
+
+    def test_value_up_with_the_same_units_is_an_improvement(self):
+        self.assertEqual(menos_unidades(_contado(0.5, 4), _contado(1.0, 4)), [])
+        self.assertEqual(menos_unidades(_contado(0.5, 4), _contado(1.0, 5)), [])
+
+    def test_value_down_or_equal_is_not_pointed_out(self):
+        self.assertEqual(menos_unidades(_contado(0.5, 4), _contado(0.25, 2)), [])
+        self.assertEqual(menos_unidades(_contado(0.5, 4), _contado(0.5, 2)), [])
+
+    def test_known_total_decides_even_when_fewer_units_were_observed(self):
+        # Same game, less evidence: the total did not fall, so nothing was removed.
+        self.assertEqual(menos_unidades(_contado(0.5, 4, 4), _contado(1.0, 4, 2)), [])
+
+    def test_unknown_total_falls_back_to_the_units_observed(self):
+        achados = menos_unidades(_contado(0.5, None, 4), _contado(1.0, None, 2))
+        self.assertEqual([(a["contagem"], a["unidades"]) for a in achados], [("observadas", (4, 2))])
+
+    def test_parts_are_compared_one_by_one(self):
+        antes = _contado(0.5, None, partes={"escolha": _contado(0.0, 2), "ritmo": _contado(1.0, 3)})
+        depois = _contado(0.75, None, partes={"escolha": _contado(0.5, 1), "ritmo": _contado(1.0, 3)})
+        self.assertEqual([(a["parte"], a["unidades"]) for a in menos_unidades(antes, depois)], [("escolha", (2, 1))])
+
+    def test_render_has_the_section_only_when_something_was_found(self):
+        texto = render_diff(comparar(_resultado(D17=_contado(0.5, 4)), _resultado(D17=_contado(1.0, 2))))
+        self.assertIn("## Valor subiu com menos unidades", texto)
+        self.assertIn("| D17 |  | 50% → 100% | 4 → 2 | existentes |", texto)
+        self.assertIn("foi melhorada, foi removida ou só deixou de ser observada", texto)
+        sem = render_diff(comparar(_resultado(D17=_contado(0.5, 4)), _resultado(D17=_contado(1.0, 4))))
+        self.assertNotIn("Valor subiu com menos unidades", sem)
 
 
 class PontosTest(unittest.TestCase):

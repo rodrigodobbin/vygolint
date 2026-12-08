@@ -203,14 +203,18 @@ class MediaPorUnidadeTest(Base):
             u["condicao"] = {"fontes": {"video": {"atende": condicao, "provas": [_prova("video")]}}}
         return u
 
-    def test_d19_funcoes_presentes_sobre_cinco(self):
-        lista = [c["chave"] for c in self.por_id["D19"]["indicador"]["componentes"]]
-        r = self.um("D19", {
-            "total": total_de(4, ["video"]),
-            "unidades": [self.unidade("Fase 1", lista[:2], lista), self.unidade("Fase 2", lista, lista)],
-        })
-        self.assertAlmostEqual(r["valor"], (0.4 + 1.0) / 2)
-        self.assertEqual(r["cobertura"], 0.5)
+    def test_d19_funcoes_do_jogo_inteiro_sobre_as_decididas(self):
+        # Two functions required by some challenge, one that no challenge requires, two undecided.
+        r = self.um("D19", {"componentes": {
+            "memoria": comp(video=True),
+            "atencao_voluntaria": comp(documentacao=True),
+            "planejamento": comp(video=False),
+            "linguagem": {"fontes": {}},
+            "formacao_de_conceitos": {"fontes": {}},
+        }})
+        self.assertEqual(r["forma"], "componentes")
+        self.assertAlmostEqual(r["valor"], 2 / 3)
+        self.assertAlmostEqual(r["cobertura"], 3 / 5)
 
     def test_d40_modalidades_vezes_condicao(self):
         lista = ["texto", "som", "animacao"]

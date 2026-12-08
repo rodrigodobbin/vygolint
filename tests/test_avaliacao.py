@@ -1,3 +1,4 @@
+import copy
 import unittest
 
 from helpers import avaliacao_de_indicadores, catalogo_de_indicadores, fontes_do_item, total_de
@@ -41,7 +42,7 @@ class FormasTest(Base):
         self.assertEqual(tipos["D06"], ["componentes"])
         self.assertEqual(tipos["D10"], ["tempo"])
         self.assertEqual(tipos["D17"], ["unidades_com_itens"])
-        self.assertEqual(tipos["D19"], ["unidades_com_componentes"])
+        self.assertEqual(tipos["D19"], ["componentes"])
         self.assertEqual(tipos["D40"], ["unidades_com_componentes"])
         self.assertEqual(tipos["D03"], ["unidades", "unidades", "unidades"])
         self.assertEqual(tipos["D22"], ["unidades", "componentes"])
@@ -193,8 +194,9 @@ class UnidadesTest(Base):
         ind["D06"]["componentes"]["canal"]["observacao"] = "canal visto só no código"
         ind["D17"]["unidades"][0]["observacao"] = "ponto visto em duas fases"
         ind["D17"]["unidades"][0]["itens"][0]["observacao"] = "texto exibido duas vezes"
-        ind["D19"]["unidades"].append({"nome": "Desafio não visto", "observacao": "sem lista de objetivos"})
-        ind["D19"]["total"]["valor"] = 3
+        ind["D19"]["componentes"]["formacao_de_conceitos"] = {"fontes": {}, "observacao": "sem lista de objetivos"}
+        ind["D40"]["unidades"].append({"nome": "Erro não visto", "observacao": "ramo que a gravação não percorre"})
+        ind["D40"]["total"]["valor"] = 3
         ind["D40"]["unidades"][0]["condicao"]["observacao"] = "a mensagem cita o objeto"
         ind["D10"]["tempo"]["trechos"].append({"nome": "Cena pulada", "observacao": "sem barra de progresso"})
         self.assertEqual(self.erros(av), [])
@@ -264,6 +266,20 @@ class ComponentesTest(Base):
         }
         self.assertErro(av, "o vídeo sozinho não decide a ausência de um componente")
 
+    def test_video_decide_ausencia_onde_o_catalogo_declara(self):
+        # D19: the video that shows every challenge can say that no challenge requires the function.
+        self.assertIs(self.ind("D19").get("video_decide_ausencia"), True)
+        av = self.av(("video",))
+        av["indicadores"]["D19"]["componentes"]["memoria"]["fontes"]["video"]["presente"] = False
+        self.assertEqual(self.erros(av), [])
+        self.assertNotIn("video_decide_ausencia", self.ind("D06"))
+
+    def test_d19_decide_cada_funcao_em_separado(self):
+        # Without the list of learning objectives, concept formation stays undecided and the other four are decided.
+        av = self.av(("video",))
+        av["indicadores"]["D19"]["componentes"]["formacao_de_conceitos"] = {"fontes": {}}
+        self.assertEqual(self.erros(av), [])
+
     def test_codigo_decide_ausencia_de_componente(self):
         av = self.av()
         av["indicadores"]["D06"]["componentes"]["canal"]["fontes"] = {
@@ -293,10 +309,10 @@ class MediaPorUnidadeTest(Base):
 
     def test_unidade_de_componentes_decide_tudo_ou_nada(self):
         av = self.av()
-        u = av["indicadores"]["D19"]["unidades"][0]
-        u["componentes"]["memoria"] = {"fontes": {}}
-        self.assertErro(av, "sem fonte: memoria; a unidade só é observada com tudo decidido")
-        av["indicadores"]["D19"]["unidades"][0] = {"nome": "Desafio não visto"}
+        u = av["indicadores"]["D40"]["unidades"][0]
+        u["componentes"]["som"] = {"fontes": {}}
+        self.assertErro(av, "sem fonte: som; a unidade só é observada com tudo decidido")
+        av["indicadores"]["D40"]["unidades"][0] = {"nome": "Erro não visto"}
         self.assertEqual(self.erros(av), [])
 
     def test_condicao_de_d40_entra_no_tudo_ou_nada(self):
@@ -311,9 +327,11 @@ class MediaPorUnidadeTest(Base):
         self.assertEqual(self.erros(av), [])
 
     def test_condicao_so_onde_o_catalogo_tem(self):
-        av = self.av()
-        av["indicadores"]["D19"]["unidades"][0]["condicao"] = {"fontes": {}}
-        self.assertErro(av, "campo desconhecido: condicao")
+        # No indicator of the catalog has a list per unit without a condition: take the condition out of a copy of D40.
+        cat = copy.deepcopy(self.cat)
+        del indicadores_por_id(cat)["D40"]["indicador"]["condicao"]
+        erros = validate_avaliacao(self.av(), cat)
+        self.assertTrue(any("campo desconhecido: condicao" in e for e in erros), erros)
 
 
 class PartesTest(Base):

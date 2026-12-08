@@ -472,115 +472,51 @@ indicadores:
           provas:
           - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D18
   D19:
-    total:
-      valor: 2
-      fonte: documentacao
-      prova: docs/gdd.md p. 1 — trecho que satisfaz D19
-    unidades:
-    - nome: Unidade 1
-      componentes:
-        memoria:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        atencao_voluntaria:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        planejamento:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        linguagem:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        formacao_de_conceitos:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-    - nome: Unidade 2
-      componentes:
-        memoria:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        atencao_voluntaria:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        planejamento:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        linguagem:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
-        formacao_de_conceitos:
-          fontes:
-            documentacao:
-              presente: true
-              provas:
-              - docs/gdd.md p. 1 — trecho que satisfaz D19
-            video:
-              presente: true
-              provas:
-              - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+    componentes:
+      memoria:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D19
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+      atencao_voluntaria:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D19
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+      planejamento:
+        fontes:
+          documentacao:
+            presente: false
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D19
+          video:
+            presente: false
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+      linguagem:
+        fontes:
+          documentacao:
+            presente: true
+            provas:
+            - docs/gdd.md p. 1 — trecho que satisfaz D19
+          video:
+            presente: true
+            provas:
+            - gameplay/sessao1.mp4 00:00:00 — observação que satisfaz D19
+      formacao_de_conceitos:
+        fontes: {}
+        observacao: nenhum desafio descrito ou gravado mostra classificação por conceito,
+          e o documento não descreve todos os desafios
   D20:
     total:
       valor: 2
