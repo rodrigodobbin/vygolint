@@ -25,6 +25,11 @@ Modelo de indicadores, índices e cobertura no lugar do modelo de graus e nívei
 - `docs/experimentos/2026-12-02-piloto-indicadores.md`: piloto do modelo na Corrida Antártica, só com vídeo.
 - O perfil lista, por categoria, os indicadores com itens vistos e total desconhecido; o indicador de denominador zero traz uma frase fixa antes da recomendação; cada item de `avaliacao.yaml` aceita `observacao` própria.
 - Decisões de contagem depois do piloto: ponto e mensagem de feedback, objeto interativo, total mostrado pela gravação inteira (`docs/regras.md`, 3.1) e sinais de D03, D05, D10, D17, D19, D28, D29, D30, D32 e D34.
+- Segunda execução do piloto, com os 40 indicadores refeitos do esqueleto vazio: mesmo resultado nos 40 (relato do piloto, seção 8).
+- `inventario.md` tem, em cada tabela de unidade, uma coluna de nome curto, repetido no campo `nome` das entradas, e outra para a descrição ou o texto literal; a tabela avisa quando o denominador de um indicador restringe a unidade (D33, D34).
+- O esqueleto mostra como registrar o total zero provado no indicador sem fonte aceita no contexto (D33) e a forma de `total_do_jogo` e das provas de D10; o total de exemplo de objetivo de aprendizagem não vem de vídeo.
+- D39: só sinaliza o detalhe o marcador, o destaque ou o texto ou fala que cita o elemento e diz onde ele está ou qual valor ler. D30: o que o jogo exibe no início da primeira missão conta como documento equivalente. D04 e D11: sinais de vídeo para a avaliação sem GDD nem código.
+- `vygolint-indicador` cobre o total desconhecido com unidades conhecidas e não observadas, a unidade não observada de D19 e quando a `observacao` da entrada é opcional.
 
 ### Removido
 
