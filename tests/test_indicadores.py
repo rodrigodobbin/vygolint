@@ -173,18 +173,21 @@ class ValidateIndicadorTest(unittest.TestCase):
         d["indicador"]["evidencia"]["video"]["sinais"].append("o jogador comete dois erros")
         self.assertTrue(any('não lista "erro"' in e for e in self.check(d)))
 
-    def test_ficha_has_the_twelve_properties_in_order(self):
+    def test_ficha_has_the_ten_indicator_properties_in_order(self):
         d = _d17()
         self.assertEqual(list(d["indicador"]["ficha"]), self.schema["indicador"]["ficha"]["propriedades"])
-        self.assertEqual(len(d["indicador"]["ficha"]), 12)
+        self.assertEqual(len(d["indicador"]["ficha"]), 10)
         del d["indicador"]["ficha"]["validade"]
-        self.assertTrue(any("12 propriedades" in e for e in self.check(d)))
+        self.assertTrue(any("10 propriedades" in e for e in self.check(d)))
+        d = _d17()
+        d["indicador"]["ficha"]["periodicidade"] = "O indicador é recalculado a cada avaliação."
+        self.assertTrue(any("10 propriedades" in e for e in self.check(d)))
         d = _d17()
         d["indicador"]["ficha"]["sensibilidade"] = " "
         self.assertTrue(any("ficha.sensibilidade vazio" in e for e in self.check(d)))
         d = _d17()
         d["indicador"]["ficha"]["cobertura"] = d["indicador"]["ficha"].pop("cobertura_populacional")
-        self.assertTrue(any("12 propriedades" in e for e in self.check(d)))
+        self.assertTrue(any("10 propriedades" in e for e in self.check(d)))
 
     def test_evidence_recommendation_and_unknown_fields(self):
         d = _d17()
@@ -228,14 +231,21 @@ class ValidateConjuntoTest(unittest.TestCase):
         b["id"] = "D18"
         return a, b
 
-    def test_common_properties_must_match(self):
+    def test_method_properties_are_declared_once_in_the_schema(self):
         a, b = self._par()
         self.assertEqual(validate_conjunto([a, b], self.schema), [])
-        b["indicador"]["ficha"]["periodicidade"] += " Outra frase."
-        errors = validate_conjunto([a, b], self.schema)
-        self.assertTrue(any("ficha.periodicidade" in e and "D17" in e and "D18" in e for e in errors), errors)
-        b["indicador"]["ficha"]["validade"] = "Outra."
-        self.assertEqual(len(validate_conjunto([a, b], self.schema)), 1)
+        ficha = self.schema["indicador"]["ficha"]
+        self.assertEqual(list(ficha["do_metodo"]), ["periodicidade", "comparabilidade"])
+        self.assertEqual(len(ficha["propriedades"]) + len(ficha["do_metodo"]), 12)
+        schema = copy.deepcopy(self.schema)
+        schema["indicador"]["ficha"]["do_metodo"]["periodicidade"] = " "
+        self.assertTrue(any("do_metodo.periodicidade vazio" in e for e in validate_conjunto([a, b], schema)))
+        schema = copy.deepcopy(self.schema)
+        schema["indicador"]["ficha"]["do_metodo"]["validade"] = "Outra."
+        self.assertTrue(any("do_metodo.validade também está" in e for e in validate_conjunto([a, b], schema)))
+        schema = copy.deepcopy(self.schema)
+        del schema["indicador"]["ficha"]["do_metodo"]
+        self.assertTrue(any("ficha.do_metodo deve ser mapa" in e for e in validate_conjunto([a, b], schema)))
 
     def test_depende_de_targets_and_cycles(self):
         a, b = self._par()
@@ -298,7 +308,13 @@ class RenderIndicadoresTest(unittest.TestCase):
         cat, errors = load_indicadores(REPO / "catalog")
         self.assertEqual(errors, [])
         self.cat = cat
-        self.out = render_markdown(cat["diretrizes"], cat["categorias"], cat["glossario"], cat["vocabulario"])
+        self.out = render_markdown(
+            cat["diretrizes"],
+            cat["categorias"],
+            cat["glossario"],
+            cat["vocabulario"],
+            cat["schema"]["indicador"]["ficha"]["do_metodo"],
+        )
 
     def test_generated_file_is_up_to_date(self):
         self.assertEqual((REPO / "docs" / "catalogo.md").read_text(encoding="utf-8"), self.out)
@@ -326,8 +342,11 @@ class RenderIndicadoresTest(unittest.TestCase):
                 self.assertIn(trecho, self.out)
 
     def test_each_indicator_has_ficha_table_with_quadro_1_wording(self):
-        self.assertEqual(self.out.count("| Propriedade | Avaliação |"), 40)
+        self.assertEqual(self.out.count("| Propriedade | Avaliação |"), 41)
         self.assertEqual(self.out.count("| Validade de representação do conceito | "), 40)
+        self.assertEqual(self.out.count("| Periodicidade na sua atualização | "), 1)
+        self.assertEqual(self.out.count("| Comparabilidade da série histórica | "), 1)
+        self.assertIn("## Propriedades do método", self.out)
         self.assertEqual(self.out.count("| Cobertura populacional | "), 40)
         self.assertIn("**Aviso de consistência.** Valor maior que 0 pressupõe valor maior que 0 em: D06 ou D07.", self.out)
         self.assertIn("- Código: não é fonte deste indicador", self.out)

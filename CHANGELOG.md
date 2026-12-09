@@ -7,6 +7,7 @@ Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões
 ### Alterado
 
 - **Fichas de D17, D18, D33 e D40** (campos `relevancia` e `validade`) e descrição da categoria Mediação. O texto deixa de dizer que o jogo faz o papel do outro mais experiente, de tratar a zona de desenvolvimento proximal como propriedade da tarefa ou como algo que se observa no jogo, e de usar o behaviorismo como contraponto. A mediação de que Vigotski trata é a de pessoas; a mensagem, a resposta ao erro e o ajuste do desafio são descritos como apoio do próprio jogo. D18 cita Wood, Bruner e Ross (1976) e Puntambekar e Hübscher (2005) para o conceito de andaime, e D33 cita Chaiklin (2011). Fórmulas, procedimentos e sinais não mudam, e as avaliações escritas na 0.6.0 continuam válidas.
+- **Ficha com dez propriedades por indicador.** `periodicidade` e `comparabilidade`, que tinham o mesmo texto nos 40 arquivos, saem de `catalog/D*.yaml` e passam a ser declaradas uma vez, em `catalog/schema.yaml` (`ficha.do_metodo`). `docs/catalogo.md` ganha a seção "Propriedades do método", e `docs/regras.md` (seção 6) reproduz as duas e diz como o vygolint usa o Quadro 1 de Jannuzzi (2005). **O arquivo de indicador com as duas propriedades na ficha é recusado pelo build.** `avaliacao.yaml` e `resultado.yaml` não mudam.
 
 ## [0.6.0] — 2026-12-08
 

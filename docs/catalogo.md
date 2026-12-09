@@ -9,7 +9,16 @@ Fonte das diretrizes: CARVALHO, Diego Marques. *Diretrizes para o desenvolviment
 
 > Carvalho (2020, seção 4.4) suprimiu as categorias na apresentação final das diretrizes por considerar que rotular, classificar e ordenar requisitos pode gerar a falsa impressão de que a teoria de Vigotski também pode ser classificada assim. O vygolint usa as categorias apenas como instrumento de organização e de relatório, não como taxonomia da teoria.
 
-Regras de cálculo, cobertura e leitura: `docs/regras.md`. A ficha de cada indicador traz a avaliação dele nas 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140).
+Regras de cálculo, cobertura e leitura: `docs/regras.md`. A ficha de cada indicador traz a avaliação dele em dez das 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140); as outras duas valem para o método e estão na seção Propriedades do método.
+
+## Propriedades do método
+
+Duas das 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140) têm a mesma avaliação para todo indicador, porque decorrem do método, e não de cada indicador. Elas são declaradas aqui, uma vez, e não entram na ficha de cada indicador.
+
+| Propriedade | Avaliação |
+|---|---|
+| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
+| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ## Vocabulário
 
@@ -290,9 +299,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula está neste arquivo, e as definições de missão, minijogo, desafio e situação-problema, em catalog/definicoes.yaml. Escolhas declaradas: todo desafio pesa igual, seja uma fase longa ou um minijogo curto; o desafio conta por inteiro ou não conta, sem meio-termo; a escolha entre alternativas prontas, sem estado inicial a transformar, não conta como situação-problema. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, tantos exigem que o jogador decida como resolver um problema». O relatório lista os desafios que contam e os que não contam, com a prova de cada um. |
 | Factibilidade operacional para sua obtenção | O código não é fonte deste indicador: a estrutura do problema não se lê nele com segurança. Com o GDD, o custo é baixo quando o documento descreve cada missão e minijogo. Com o vídeo, o custo cresce com o número de desafios, e é preciso que a gravação mostre cada um do início à conclusão. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D02 — Transposição de conceitos
 
@@ -348,9 +355,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições locais estão neste arquivo, e a de objetivo de aprendizagem, em catalog/definicoes.yaml. Escolhas declaradas: basta uma cobrança em estrutura diferente; a diferença é de objetivo da missão ou de material manipulado, e não de aparência; a lista do documento é o único universo de objetivos; o objetivo que não é cobrado em parte alguma conta como não atendendo. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 objetivos de aprendizagem do jogo, tantos são cobrados em uma situação diferente daquela em que foram ensinados». O relatório lista, por objetivo, a missão de introdução e a de cobrança. |
 | Factibilidade operacional para sua obtenção | O código não é fonte deste indicador. Com o GDD, o custo é baixo quando o documento já associa objetivos a missões; quando não associa, o avaliador monta a tabela a partir da descrição das missões. Com o vídeo, é preciso que a gravação mostre a introdução e a cobrança de cada objetivo, e ele não prova que um objetivo não é cobrado. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por objetivo de aprendizagem. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D03 — Autorregulação
 
@@ -419,9 +424,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | As três razões, as definições e o que conta uma vez estão neste arquivo e em catalog/definicoes.yaml. Escolhas declaradas: as três partes pesam igual; a parte sem nenhuma unidade vale 0, e não sai da média; basta um estado do jogo com duas opções para o ponto de seleção contar; o limite de tempo que o jogador pode desativar ou ampliar não conta como obrigatório. |
 | Comunicabilidade ao público | Lê-se melhor pelas partes: «em tantos por cento dos pontos de seleção o jogador escolhe o que jogar; em tantos por cento das transições é ele quem dispara a passagem; tantos por cento dos desafios não têm limite de tempo obrigatório». O valor do indicador é a média das três. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo a médio: desbloqueio, transições e temporizadores estão em poucos pontos do programa. O GDD só serve à terceira parte. Com o vídeo, as duas primeiras partes ficam com total desconhecido, e a terceira exige que a gravação mostre o que ocorre quando o tempo acaba. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nas três partes e, dentro de cada uma, por ponto de seleção, por transição e por desafio. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D04 — Interação com objetos
 
@@ -481,9 +484,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição local estão neste arquivo, e as de cenário jogável, objeto interativo e objetivo de aprendizagem, em catalog/definicoes.yaml. Escolhas declaradas: basta um objeto por cenário; a resposta precisa se relacionar a objetivo listado, e não a qualquer conteúdo; todo cenário pesa igual; o elemento de interface não conta como objeto. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 cenários do jogo, em tantos o jogador age sobre ao menos um objeto que responde com o conteúdo a ser aprendido». O relatório lista os cenários e, em cada um, o objeto que conta. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: os objetos com manipulador de evento se listam por busca, mas é preciso ler o efeito de cada um e compará-lo com a lista de objetivos. A documentação não é fonte deste indicador, embora a lista de objetivos venha dela. Com o vídeo, só se confirma o cenário que atende, e a cobertura depende de o jogador gravado usar os objetos. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por cenário jogável e, agrupando os cenários, por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D05 — Exploração livre
 
@@ -543,9 +544,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula está neste arquivo, e as definições de cenário jogável e de caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: basta uma área ou um objeto fora do caminho; o cenário conta por inteiro ou não conta; todo cenário pesa igual; no vídeo, a restrição observada vale mais que a saída livre observada no mesmo cenário. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 cenários do jogo, em tantos o jogador pode sair do caminho da missão e ir a outros lugares ou objetos sem ser impedido». O relatório lista os cenários e, em cada um, a área ou o bloqueio encontrado. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso reconstruir o caminho da missão e conferir colisores, gatilhos e verificações de estado. Com o GDD, depende de haver mapa ou descrição dos espaços. Com o vídeo, o cenário só é observado quando o jogador gravado deixa o caminho, o que gravações comuns raramente mostram em todos os cenários. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por cenário jogável e, agrupando os cenários, por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D06 — Comunicação síncrona
 
@@ -603,9 +602,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: o canal limitado a mensagens prontas vale metade; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 2 componentes da comunicação síncrona»: 0% é sem canal, 50% é canal só de mensagens prontas, 100% é canal de conteúdo livre. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta procurar o módulo de rede ou de chat, e a ausência dele decide os dois componentes. Com o GDD, basta a seção de multijogador. Com o vídeo, é preciso gravação de sessão com dois ou mais jogadores, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D07 — Comunicação assíncrona
 
@@ -664,9 +661,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: ler e deixar valem metade cada um; o recurso é avaliado no jogo inteiro, sem contagem por missão; o que só volta para o próprio jogador não conta; o vídeo sozinho não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 2 componentes da comunicação assíncrona»: 0% é sem troca, 50% é o jogador que só lê ou só deixa, 100% é o jogador que lê e deixa. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta procurar a gravação compartilhada e o ponto de leitura, e a ausência deles decide os dois componentes. Com o GDD, basta a descrição da mecânica. Com o vídeo, é preciso que a gravação mostre registros de outro jogador, o que exige jogo já usado por mais de uma pessoa, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D08 — Troca com mecanismos
 
@@ -719,9 +714,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição local estão neste arquivo, e a de situação de troca, em catalog/definicoes.yaml. Escolhas declaradas: a diretriz é lida como fração de todas as situações de troca, e não como «ao menos uma situação»; toda situação pesa igual; bastam duas entradas com saídas diferentes; a situação repetida conta uma vez. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 situações em que o jogo pede uma resposta, uma escolha ou um item ao jogador, em tantas o que ele entrega muda o que acontece depois». O relatório lista as situações que contam e as que não contam. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: diálogos e mecanismos de itens são localizáveis, e é preciso seguir os ramos de cada um. A documentação não é fonte deste indicador. Com o vídeo, o custo é alto: cada situação precisa aparecer duas vezes com entradas diferentes, o que gravações comuns quase nunca trazem, e o total continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por situação de troca e, agrupando as situações, por personagem ou mecanismo e por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D09 — Linguagem escrita
 
@@ -777,9 +770,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições locais estão neste arquivo, e a de ponto de entrada de linguagem, em catalog/definicoes.yaml. Escolhas declaradas: o recurso é contado por ponto de entrada de linguagem, e não para o jogo inteiro; a composição por seleção entra no denominador e não no numerador; a opção avaliada como certa ou errada fica fora da contagem; todo ponto pesa igual, seja o chat ou o campo do nome do personagem. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 pontos em que o jogador usa linguagem escrita no jogo, em tantos ele digita o próprio texto, e não escolhe frases prontas». O relatório lista os pontos e o tipo de entrada de cada um. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: campos de entrada e listas de frases se localizam por busca, e basta ver o que o jogo faz com a opção escolhida. A documentação não é fonte deste indicador. Com o vídeo, só aparecem os pontos que o jogador gravado usou, e o total continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por ponto de entrada de linguagem e, agrupando os pontos, por tipo (chat, resposta aberta, anotação, nome). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D10 — Comportamento ativo
 
@@ -838,9 +829,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições locais estão neste arquivo. Escolhas declaradas: mede-se a fração de tempo, e não um limite por trecho; o trecho passivo conta pelo comprimento integral, mesmo quando o jogador o pula; avançar texto e pular cena não tornam o trecho ativo; conta a oferta de ação, e não o uso; o trecho pulado de comprimento não determinado fica fora do tempo observado; a duração de um trecho tem desempate próprio entre as fontes. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 minutos de jogo, em tantos o jogador tem o que fazer, e não só assiste ou lê». O relatório lista os trechos passivos, com o instante e o comprimento de cada um. |
 | Factibilidade operacional para sua obtenção | Com o vídeo, o custo é alto: é preciso assistir à gravação inteira e marcar cada intervalo, mas é a única fonte que dá o valor sozinha. Com o código, o custo é médio e o resultado é parcial: ele mede os trechos passivos com precisão e não dá o tempo total. Com o GDD, depende de o documento declarar durações, o que é raro. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por trecho passivo e, separando o tempo por parte do jogo, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D11 — Coleta de informações
 
@@ -904,9 +893,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição de uso posterior estão neste arquivo, e a de informação coletável, em catalog/definicoes.yaml. Escolhas declaradas: só conta a informação relativa a objetivo de aprendizagem; coletar sem usar depois não conta no numerador; toda informação coletável pesa igual; a falta de uso no vídeo ou no documento não prova que o jogo não usa a informação, e só o código decide que ela não é usada. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 informações sobre o conteúdo que o jogador pode coletar, tantas voltam a ser exigidas em missão ou desafio». O relatório lista as informações usadas e as não usadas, com a prova de cada uma. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso listar o que entra no inventário ou no diário e procurar onde cada item é verificado depois. Com o GDD, o custo é baixo quando o documento lista o que se coleta e para quê. O vídeo sozinho não serve: não diz se o item é relativo a objetivo de aprendizagem, e só mostra o uso que o jogador gravado chegou a fazer. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por informação coletável e, agrupando, por objetivo de aprendizagem e por missão ou minijogo em que a coleta ocorre. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D12 — Construção
 
@@ -968,9 +955,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de elemento, artefato novo e persiste estão neste arquivo. Escolhas declaradas: a diretriz fala de um recurso do jogo, e o indicador o conta por desafio, de modo que a pergunta passa de «o jogo tem construção?» para «em que fração do jogo ela aparece?»; a combinação cujo resultado não persiste não conta; basta uma combinação no desafio; todo desafio pesa igual. |
 | Comunicabilidade ao público | Lê-se como «em tantos de cada 100 desafios do jogo, o jogador constrói algo que continua existindo depois». O relatório lista os desafios com construção e os sem, com a prova de cada um. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo a médio: a lógica de combinação fica em poucos pontos, e resta ver em quais missões e minijogos ela está ativa. Com o GDD, depende de o documento descrever a mecânica por missão. Com o vídeo, só se confirma o desafio em que o jogador gravado construiu, e a persistência exige que a gravação continue depois da combinação. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D13 — Missões em grupo
 
@@ -1032,9 +1017,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de jogador e de missão em que dois ou mais jogadores podem atuar estão neste arquivo. Escolhas declaradas: conta a missão que admite o grupo, e não só a que o exige; o jogador que só assiste não conta; a ação dos jogadores pode ser na mesma sessão ou em sessões diferentes; toda missão pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 missões do jogo, tantas podem ser jogadas por dois ou mais jogadores». O relatório lista as missões que contam e as que não contam, com a prova de cada uma. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: a ausência de identificador de jogador e de estado compartilhado decide todas as missões, e, havendo multijogador, basta ver em cada missão se as ações de mais de um jogador são aceitas. Com o GDD, depende de o documento dizer quem pode jogar cada missão. Com o vídeo, a gravação com dois ou mais jogadores mostra a missão que conta; a gravação com um só jogador só decide quando percorre o jogo inteiro e mostra as telas de entrada. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D14 — Comentários para outros
 
@@ -1094,9 +1077,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: o comentário exibido em lista geral, sem local associado, vale metade; o comentário é texto digitado, e não frase pronta; a exibição conta só em sessão posterior e para jogador de outro perfil; a documentação não é fonte deste indicador; o vídeo sozinho não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 2 componentes dos comentários para outros jogadores»: 0% é sem comentários, 50% é comentário exibido em lista geral, 100% é comentário exibido no local ou objeto a que se refere. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta procurar onde o texto do jogador é gravado e lido, e a ausência de persistência decide os dois componentes. Com o vídeo, o custo é alto: são precisas duas gravações, de sessões e perfis diferentes, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D15 — Ferramentas de comunicação
 
@@ -1159,9 +1140,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os quatro componentes, a regra de classificação e a justificativa da forma estão neste arquivo. Escolhas declaradas: o denominador é uma lista fixa de quatro tipos, definida pelo vygolint; cada ferramenta conta em um só componente; duas ferramentas do mesmo tipo contam uma vez; o vídeo não é fonte deste indicador. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 4 tipos de ferramenta de comunicação entre jogadores». O relatório diz quais tipos estão presentes e quais faltam. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta localizar os módulos de comunicação, e a ausência de rede decide os quatro componentes. Com o GDD, basta a seção de multijogador ou de comunicação. O vídeo não é fonte: não mostra o conjunto das ferramentas que o jogo oferece. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos quatro componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D16 — Pedir ajuda a jogadores
 
@@ -1222,9 +1201,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: a ação de pedir ajuda atendida só pelo sistema vale metade; o chat geral não conta como ação de pedir ajuda; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 2 componentes do pedido de ajuda a outros jogadores»: 0% é sem ação de pedir ajuda, 50% é ajuda que vem só do sistema, 100% é pedido que chega a outro jogador. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta procurar a ação de ajuda e seguir para onde ela envia o pedido. Com o GDD, basta a descrição da mecânica de ajuda. Com o vídeo, é preciso que o jogador gravado peça ajuda e que a gravação mostre quem recebe o pedido, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D17 — Feedback construtivo
 
@@ -1283,9 +1260,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula, as definições de ponto de feedback e de mensagem de feedback e a regra do que orienta estão neste arquivo e em docs/regras.md. Escolhas declaradas: a mensagem de ação correta entra na conta; cada ponto vale uma fração, e não tudo ou nada; a média é por ponto, de modo que todo ponto pesa igual, tenha 2 ou 20 mensagens. |
 | Comunicabilidade ao público | Lê-se como «em média, tantos por cento das mensagens de cada ponto de feedback dizem ao jogador o que fazer em seguida». O relatório mostra, por ponto, quantas mensagens orientam e quantas existem, com o texto de cada uma. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: as mensagens são textos que se listam por busca. Com o GDD, depende de o documento trazer o texto das mensagens, o que é raro. Com o vídeo, o custo é alto e a cobertura tende a ser baixa: é preciso que a gravação mostre ações corretas e incorretas em cada ponto, e o total de mensagens continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por ponto de feedback e, agrupando os pontos, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D18 — Feedback individualizado
 
@@ -1350,9 +1325,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de ação específica, histórico, feedback individualizado e ocorrências comparáveis estão neste arquivo, e a de ponto de feedback, em catalog/definicoes.yaml. Escolhas declaradas: o ponto conta por inteiro ou não conta; bastam duas mensagens que difiram no que citam da ação; a variação pelo número da tentativa conta, embora em D17 duas exibições que só diferem nesse número sejam a mesma mensagem, porque lá se contam mensagens e aqui se compara o conteúdo; no vídeo, só o ponto com duas ocorrências comparáveis é observado. |
 | Comunicabilidade ao público | Lê-se como «em tantos de cada 100 pontos de feedback do jogo, a mensagem muda conforme o que o jogador fez». O relatório lista os pontos que contam e os que não contam, com as mensagens comparadas. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso localizar cada ponto de feedback e ler como a mensagem é escolhida ou montada. Com o GDD, depende de o documento dizer o que seleciona cada mensagem, o que é raro. Com o vídeo, o custo é alto e a cobertura tende a ser baixa: é preciso que o jogador gravado faça, no mesmo ponto, duas ações diferentes com o mesmo resultado, e o total de pontos continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por ponto de feedback e, agrupando os pontos, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D19 — Ferramentas mentais
 
@@ -1421,9 +1394,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula, os cinco componentes com o teste de cada um, a regra de um elemento por função e as definições de função presente e de função ausente estão neste arquivo. Escolhas declaradas: a lista tem cinco funções e elas pesam igual; a função conta para o jogo inteiro, e basta um desafio que a exija; a função só conta com elemento próprio; a função conta pelo elemento presente no desafio, sem prova de que ele seja indispensável para concluí-lo; a ausência só se decide com todos os desafios descritos ou mostrados; o documento que só nomeia a função, sem descrever o elemento, não conta. |
 | Comunicabilidade ao público | Lê-se como «os desafios do jogo exigem tantas das cinco funções psicológicas superiores avaliadas». O relatório mostra, por função, se está presente e a prova, que cita o desafio e o elemento que a exigem. |
 | Factibilidade operacional para sua obtenção | O código não é fonte deste indicador: o que o desafio exige do jogador não se lê nele com segurança. Com o GDD, o custo depende de o documento descrever os elementos de cada desafio, o que é raro. Com o vídeo, marcar uma função como presente custa pouco, porque basta um desafio que a exija; marcá-la como ausente custa mais, porque pede assistir a todos os desafios inteiros. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por função. A prova de cada função cita o desafio que a exige, mas o valor não se decompõe por desafio. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D20 — Pistas
 
@@ -1481,9 +1452,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de mecanismo de ajuda, pista e solução completa estão neste arquivo. Escolhas declaradas: a diretriz «pode» é calculada como as demais; o desafio conta por inteiro ou não conta; a ajuda que entrega a solução completa não conta; basta um mecanismo com pista por desafio; o vídeo sozinho não prova que um desafio não tem pista. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, tantos oferecem ao jogador uma pista que não entrega a resposta». O relatório lista os desafios com pista, os sem ajuda e os em que a ajuda entrega a solução. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo a médio: botões de dica e contadores de tentativas são localizáveis, e a ausência deles decide o desafio. O GDD não é fonte deste indicador. Com o vídeo, só se vê a ajuda que o jogador gravado acionou, e a cobertura tende a ser baixa. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D21 — Simulações
 
@@ -1545,9 +1514,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de simulação, de forma de resolver e de substituição da ação do jogador estão neste arquivo. Escolhas declaradas: a diretriz «pode» é calculada como as demais; o desafio conta por inteiro ou não conta; a simulação que conclui o desafio pelo jogador não conta; a demonstração de controles não conta; o vídeo sozinho não prova que um desafio não tem simulação. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, tantos mostram ao jogador uma forma de resolver e depois devolvem o desafio a ele». O relatório lista os desafios com simulação, os sem simulação e os em que a simulação joga pelo jogador. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso localizar as rotinas de demonstração e seguir cada uma até o registro de conclusão. Com o GDD, depende de o documento descrever o que ocorre depois da simulação. Com o vídeo, só se vê a simulação que foi exibida na gravação, e a cobertura tende a ser baixa. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D22 — Professor como mediador
 
@@ -1617,9 +1584,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | As duas razões, os dois componentes, a justificativa da forma e as definições estão neste arquivo. Escolhas declaradas: as duas partes pesam igual; pede-se um momento de mediação por desafio; o momento só conta com ponto da sessão, intervenção e objetivo de aprendizagem; o desafio que o documento não cita conta como sem momento; o recurso que só mostra agregados da turma não conta. |
 | Comunicabilidade ao público | Lê-se melhor pelas partes: «tantos por cento dos desafios têm intervenção do professor prevista por escrito; o recurso de acompanhamento tem tantos dos 2 dados de que o professor precisa». O valor do indicador é a média das duas. |
 | Factibilidade operacional para sua obtenção | A primeira parte só se obtém com o GDD ou documento equivalente, e o custo é baixo: basta ler o guia do professor. A segunda se obtém com o código, a custo baixo, ou com a descrição do recurso no documento. O vídeo não é fonte deste indicador. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nas duas partes e, dentro delas, por desafio e por componente. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D23 — Reflexão crítica
 
@@ -1684,9 +1649,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de narrativa, posição, consequência narrativa e dilema estão neste arquivo. Escolhas declaradas: a unidade é o objetivo de aprendizagem, e não a cena, porque a diretriz fala em trabalhar os conteúdos e a cena não tem delimitação estável; basta um dilema por objetivo; a escolha avaliada como certa ou errada não conta; todo objetivo pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 conteúdos que o jogo se propõe a ensinar, tantos aparecem em ao menos um dilema, em que o jogador toma posição e vê a consequência». O relatório lista os objetivos com dilema e os sem dilema, com a situação que serve de prova. |
 | Factibilidade operacional para sua obtenção | Sem o GDD ou documento equivalente não há lista de objetivos, e o indicador não se calcula. Com o código, o custo é médio: é preciso localizar as escolhas da narrativa e seguir os ramos. Com o documento, depende de ele descrever a consequência de cada posição. Com o vídeo, só se vê o dilema que o jogador gravado encontrou, e a cobertura tende a ser baixa. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por objetivo de aprendizagem. Não se decompõe por missão, por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D24 — Escolha de recursos
 
@@ -1748,9 +1711,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de recurso, de disponibilidade ao mesmo tempo e de recursos alternativos válidos estão neste arquivo. Escolhas declaradas: o desafio conta por inteiro ou não conta; bastam dois recursos; os recursos que só concluem o desafio combinados não contam; o desafio que o vídeo mostra concluído de um só modo fica não observado, e não conta contra o jogo. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, em tantos o jogador pode escolher entre dois ou mais meios de resolver». O relatório lista os desafios com escolha, com os recursos alternativos de cada um, e os desafios sem escolha. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio a alto: é preciso seguir, em cada desafio, a condição de conclusão por recurso. Com o GDD, depende de o documento dizer que cada recurso basta sozinho. Com o vídeo, só conta o desafio gravado duas vezes com recursos diferentes, e a cobertura tende a ser baixa. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D25 — Escolha de conteúdo
 
@@ -1813,9 +1774,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de conteúdo opcional e de acesso por escolha do jogador estão neste arquivo, e a de caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: a unidade é o objetivo de aprendizagem; basta um conteúdo opcional por objetivo; não se exige que dois conteúdos opcionais estejam disponíveis ao mesmo tempo; o conteúdo liberado por disparo automático não conta; todo objetivo pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 conteúdos que o jogo se propõe a ensinar, tantos têm material opcional que o jogador pode ir buscar se quiser». O relatório lista os objetivos com conteúdo opcional e os sem, com a parte do jogo que serve de prova. |
 | Factibilidade operacional para sua obtenção | Sem o GDD ou documento equivalente não há lista de objetivos, e o indicador não se calcula. Com o código, o custo é médio: é preciso separar o que as condições de conclusão exigem do que não exigem. Com o vídeo, só conta o conteúdo que a gravação mostra oferecido e não exigido, e a cobertura tende a ser baixa. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por objetivo de aprendizagem. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D26 — Competição
 
@@ -1882,9 +1841,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de resultado, competição e comparação visível estão neste arquivo. Escolhas declaradas: a missão em que o jogo compara sem exibir não conta; o resultado somado a um ranking geral conta para a missão de que veio; a comparação com o próprio resultado anterior ou com personagem não jogável não é competição; toda missão pesa igual. |
 | Comunicabilidade ao público | Lê-se como «em tantos por cento das missões, o jogador vê o seu resultado comparado com o de outros jogadores». O relatório lista as missões que contam, com a regra de comparação e a tela que a exibe. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: a regra de comparação e a tela de ranking estão em poucos pontos do programa, e a ausência delas decide todas as missões. Com o GDD, basta a seção de multijogador ou de ranking. Com o vídeo, é preciso que a gravação mostre a tela de comparação, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D27 — Colaboração
 
@@ -1949,9 +1906,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de objetivo compartilhado e de ações interdependentes estão neste arquivo. Escolhas declaradas: a missão precisa das duas condições, sem meio-termo; basta uma ação interdependente; contribuições somadas a um total comum não contam; pontuações individuais não desfazem o êxito único; toda missão pesa igual. |
 | Comunicabilidade ao público | Lê-se como «em tantos por cento das missões, os jogadores têm um objetivo comum e um depende da ação do outro para alcançá-lo». O relatório lista as missões que contam e, nas que não contam, qual das duas condições faltou. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso ler a condição de conclusão de cada missão e seguir o que a ação de um jogador escreve e a de outro lê; a ausência de multijogador decide todas as missões de uma vez. Com o GDD, depende de o documento descrever as missões em grupo. O vídeo sozinho não decide nenhuma missão. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por missão e, em cada uma, nas duas condições (objetivo compartilhado; ações interdependentes). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D28 — Curiosidade
 
@@ -2011,9 +1966,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de abertura, dispositivo e resolução estão neste arquivo. Escolhas declaradas: o indicador mede o dispositivo, e não a reação do jogador; basta um dispositivo por abertura; o dispositivo resolvido na própria abertura não conta; o enunciado do objetivo da missão não é evento sem desfecho; toda missão pesa igual. |
 | Comunicabilidade ao público | Lê-se como «em tantos por cento das missões, a abertura deixa algo em aberto que o jogador só descobre jogando». O relatório lista, por missão, o dispositivo encontrado e o ponto em que ele se resolve. |
 | Factibilidade operacional para sua obtenção | O código não é fonte deste indicador: a narrativa não se lê nele com segurança. Com o roteiro ou o GDD, o custo é baixo quando o documento traz a abertura de cada missão. Com o vídeo, é preciso que a gravação mostre a abertura inteira e siga até a resolução, o que exige missões gravadas do início ao fim. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por missão e, entre as que contam, pelo tipo de dispositivo (pergunta explícita, evento sem desfecho, informação retida). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D29 — Incentivo à exploração
 
@@ -2080,9 +2033,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição de incentivo de exploração estão neste arquivo, e as de cenário jogável e caminho obrigatório, em catalog/definicoes.yaml. Escolhas declaradas: basta um incentivo por cenário; os três tipos de incentivo valem o mesmo; a área fora do caminho, por si só, não é descoberta; o cenário sem missão em curso não entra; no vídeo, a falta de incentivo não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «em tantos por cento dos cenários do jogo, o jogador que sai do caminho da missão encontra algo que não encontraria seguindo só a missão». O relatório lista, por cenário, o incentivo encontrado. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio a alto: é preciso reconstruir o caminho obrigatório de cada missão e conferir cada item, cena e texto contra ele. Com o GDD, depende de o documento ter mapas ou descrição de cada cenário. Com o vídeo, só se confirmam os incentivos que o jogador gravado obteve, e o total de cenários continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por cenário jogável e, entre os que contam, pelo tipo de incentivo (recompensa, descoberta, informação). Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D30 — Situação realística
 
@@ -2145,9 +2096,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os três componentes, a justificativa da forma e as definições de premissa, referente real e fonte estão neste arquivo. Escolhas declaradas: os três componentes pesam igual; basta um elemento de correspondência; a tela de abertura, de créditos ou Sobre vale como documento equivalente; o vídeo sozinho não prova ausência; a verossimilhança percebida não entra. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 3 registros que ligam a sua premissa a uma situação real: o referente nomeado, a correspondência indicada e a fonte citada». O relatório mostra cada componente com a sua prova. |
 | Factibilidade operacional para sua obtenção | O código não é fonte deste indicador. Com o GDD, o custo é baixo: basta a seção que descreve a premissa. Com o vídeo, é preciso que a gravação mostre a abertura e, de preferência, a tela de créditos ou Sobre, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos três componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D31 — Contexto real do conteúdo
 
@@ -2211,9 +2160,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de situação do jogo e de situação real do jogo estão neste arquivo, e a de objetivo de aprendizagem, em catalog/definicoes.yaml. Escolhas declaradas: só a lista do documento define os objetivos; só o documento classifica uma situação como real; basta uma situação real por objetivo; glossário, menu de ajuda, tela de texto e pergunta que só pede nome ou definição não são situação do jogo; todo objetivo pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 conteúdos que o jogo se propõe a ensinar, tantos aparecem dentro de uma situação do jogo ligada a uma prática real». O relatório lista, por objetivo, a situação em que ele aparece e a prática real a que ela corresponde. |
 | Factibilidade operacional para sua obtenção | O indicador exige o GDD ou documento equivalente: sem a lista de objetivos não há o que contar. Com o documento e o código, o custo é médio: busca-se cada conceito nos diálogos, scripts e bancos de perguntas. Com o documento e o vídeo, só se decidem os objetivos que a gravação mostra em situação real, e os demais ficam não observados. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por objetivo de aprendizagem e, agrupando as situações, por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D32 — Objetos do cotidiano
 
@@ -2276,9 +2223,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição de item do cotidiano do público-alvo estão neste arquivo, e a de objeto interativo, em catalog/definicoes.yaml. Escolhas declaradas: só o documento classifica um objeto como item do cotidiano; objetos iguais contam uma vez; o objeto só visto e o elemento de interface não entram; todo objeto pesa igual, seja central ou secundário. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 objetos com que o jogador interage, tantos são coisas do dia a dia do público a que o jogo se destina». O relatório lista os objetos que contam e os que não contam. |
 | Factibilidade operacional para sua obtenção | O indicador exige o GDD ou documento equivalente para a classificação. Com o documento e o código, o custo é baixo a médio: os objetos interativos se listam pelos manipuladores de evento. Com o documento e o vídeo, só se decidem os objetos com que o jogador gravado interagiu, e o total continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por objeto interativo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D33 — Adaptação ao desempenho
 
@@ -2340,9 +2285,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de primeiro desafio, de métrica de desempenho e de parâmetro do desafio estão neste arquivo. Escolhas declaradas: o primeiro desafio não entra na conta; um parâmetro ajustado basta para o desafio contar; avançar ou repetir conforme o resultado não conta; o vídeo não é fonte, porque uma gravação não mostra que outro desempenho levaria a outro valor do parâmetro. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, sem contar o primeiro, tantos mudam conforme o desempenho do jogador». O relatório lista, por desafio, o parâmetro ajustado, a métrica lida e a prova. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é alto: é preciso seguir cada métrica até os seus leitores e cada parâmetro até as suas entradas, atravessando estado salvo e tabelas de dados. Com o GDD, o custo é baixo quando o documento descreve as regras de adaptação, o que é raro. O vídeo não é fonte deste indicador. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D34 — Adaptação às ações
 
@@ -2405,9 +2348,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de primeiro desafio, de ação anterior do jogador e de parâmetro do desafio estão neste arquivo. Escolhas declaradas: o primeiro desafio não entra na conta; um parâmetro ajustado basta para o desafio contar; a diferença só de enredo não conta; o vídeo só prova que o desafio conta, por par de ocorrências, e nunca que não conta. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, sem contar o primeiro, tantos mudam conforme o que o jogador escolheu ou fez antes». O relatório lista, por desafio, o parâmetro ajustado, a ação lida e a prova. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é alto: é preciso seguir cada escolha guardada até os seus leitores e cada parâmetro até as suas entradas. Com o GDD, o custo é baixo quando o documento descreve as consequências das escolhas, o que é raro. Com o vídeo, o custo é alto e a cobertura é baixa: é preciso gravar duas vezes o mesmo ponto de decisão, com ações diferentes, para cada desafio. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D35 — Criação de desafios
 
@@ -2473,9 +2414,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | Os dois componentes, a justificativa da forma e as definições de desafio criado e de outro jogador estão neste arquivo. Escolhas declaradas: o desafio que só o autor joga vale metade; um elemento de conteúdo definido pelo jogador basta; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência. |
 | Comunicabilidade ao público | Lê-se como «o jogo tem tantos dos 2 componentes da criação de desafios»: 0% é sem criação, 50% é desafio que só o autor joga, 100% é desafio criado que outro jogador joga. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo: basta procurar o editor e o carregador de desafios criados, e a ausência deles decide os dois componentes. Com o GDD, basta a descrição das mecânicas. Com o vídeo, é preciso gravação da criação e gravação de outro jogador abrindo o desafio, e ele não decide ausência. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D36 — Organização de informações
 
@@ -2542,9 +2481,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de operação de organização, de estado organizado e de consulta posterior estão neste arquivo, e a de informação coletável, em catalog/definicoes.yaml. Escolhas declaradas: a informação conta pela operação que o jogo oferece, e não pelo que o jogador gravado fez; sem persistência ou sem consulta posterior, a informação não conta, sem meio-termo; o preenchimento automático e o texto livre sem estrutura não contam; toda informação pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 informações que o jogador coleta, tantas são organizadas por ele, ficam guardadas assim e voltam a ser consultadas». O relatório lista as informações que contam e as que não contam, com a prova de cada uma. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: é preciso listar as informações coletáveis e seguir, em cada mecânica de inventário ou diário, quem escolhe a estrutura, onde ela é guardada e quem a lê depois. Com o GDD, depende de o documento descrever a mecânica de organização. Com o vídeo, só se observa a informação que o jogador gravado organiza e reabre, e o total continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por informação coletável e, agrupando-as, por mecânica de organização (diário, mapa, quadro) e por objetivo de aprendizagem. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D37 — Situação-problema explícita
 
@@ -2607,9 +2544,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição de abertura do desafio estão neste arquivo, e as de missão, minijogo, desafio e situação-problema, em catalog/definicoes.yaml. Escolhas declaradas: a abertura precisa declarar os dois, estado inicial e objetivo, sem meio-termo; a declaração só vale em texto ou fala, e não em imagem; o objetivo declarado depois da primeira ação do objetivo não conta; todo desafio pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 missões e minijogos, tantos começam dizendo ao jogador qual é a situação e o que ele deve alcançar». O relatório lista os desafios que contam e os que não contam, com o texto da abertura de cada um. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é baixo quando as aberturas são texto; a fala sem transcrição não se lê. Com o GDD ou o roteiro, o custo é baixo quando o documento traz o texto de abertura de cada missão. Com o vídeo, o custo é baixo por desafio, porque a abertura está no começo, mas é preciso que cada desafio tenha sido gravado desde o início. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, separando os tipos, por missões e por minijogos. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D38 — Informação escrita
 
@@ -2671,9 +2606,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e a definição de forma escrita estão neste arquivo, e a de conteúdo fornecido, em catalog/definicoes.yaml. Escolhas declaradas: instruções, diálogos e descrições entram em uma só razão, com peso igual por conteúdo, e não em três razões; a missão sem instrução conta contra o jogo, e o diálogo ou a descrição ausente não conta; a legenda ativável vale como forma escrita; o texto que omite ações, nomes ou números do áudio não vale. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 instruções, diálogos e descrições que o jogo fornece, tantos estão por escrito na tela». O relatório lista os conteúdos sem forma escrita, com a prova de cada um. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: os textos se listam por busca, mas é preciso parear cada áudio com o seu texto. Com o GDD, depende de o documento dizer o meio de cada conteúdo. Com o vídeo, só se observam os diálogos e as descrições que o jogador gravado acionou, o total continua desconhecido, e a gravação com a legenda desativada pode esconder a forma escrita. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por conteúdo fornecido e, agrupando, por tipo (instrução, diálogo, descrição) e por missão. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D39 — Percepção de detalhes
 
@@ -2737,9 +2670,7 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula e as definições de detalhe, de exigência e de sinalização explícita estão neste arquivo. Escolhas declaradas: um detalhe não sinalizado basta para o desafio contar; a informação fornecida por outro meio anula a exigência; o realce que só aparece sob o cursor não é sinalização; com vídeo, a falta de sinal visto vale como não sinalizado, com a ressalva anotada na prova; todo desafio pesa igual. |
 | Comunicabilidade ao público | Lê-se como «de cada 100 desafios do jogo, tantos só se resolvem notando algo que o jogo não aponta». O relatório lista, por desafio, o detalhe exigido e a prova, e os desafios em que todo detalhe é sinalizado. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio a alto: é preciso ler a condição de conclusão de cada desafio e procurar, para cada elemento exigido, marcadores, destaques e textos que o citem. Com o GDD, depende de o documento descrever como cada desafio se resolve. Com o vídeo, é preciso gravação de cada desafio do início à conclusão, e a falta de sinalização fica com ressalva. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por desafio e, agrupando, por missões, por minijogos e por cenário jogável. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |
 
 ### D40 — Aprender com o erro
 
@@ -2810,6 +2741,4 @@ Definições compartilhadas, referenciadas pelos indicadores em `definicoes.glos
 | Transparência metodológica na sua construção | A fórmula, os três componentes, a condição e as definições estão neste arquivo e em catalog/definicoes.yaml. Escolhas declaradas: a resposta que só sinaliza a falha vale 0, com qualquer número de modalidades; as três modalidades pesam igual; basta uma modalidade carregar a informação; conta-se uma resposta por tipo de erro, e não por ocorrência. |
 | Comunicabilidade ao público | Lê-se como «em média, cada resposta a erro do jogo usa tantos por cento das três modalidades (texto, som, animação), contando só as respostas que dizem o que estava incorreto ou o que fazer». O relatório mostra, por resposta, as modalidades usadas e se ela informa. |
 | Factibilidade operacional para sua obtenção | Com o código, o custo é médio: os ramos de erro são localizáveis, mas é preciso seguir cada um até o que exibe, toca e anima, e a fala sem transcrição não se lê. Com o GDD, depende de o documento especificar a resposta a cada tipo de erro, o que é raro. Com o vídeo, é preciso áudio e que o jogador gravado erre, e o total de respostas continua desconhecido. |
-| Periodicidade na sua atualização | O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue. |
 | Desagregabilidade populacional e territorial | O valor se decompõe por resposta a erro, por modalidade e, agrupando as respostas, por missão ou minijogo. Não se decompõe por jogador nem por turma: o vygolint avalia o jogo, e não quem joga. |
-| Comparabilidade da série histórica | Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas. |

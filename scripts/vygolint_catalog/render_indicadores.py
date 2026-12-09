@@ -167,7 +167,24 @@ def _secao_glossario(glossario):
     return linhas + [""]
 
 
-def render_markdown(diretrizes, categorias, glossario, vocabulario=None):
+def _secao_metodo(ficha_metodo):
+    if not ficha_metodo:
+        return []
+    linhas = [
+        "## Propriedades do método",
+        "",
+        "Duas das 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140) têm a mesma avaliação para todo "
+        "indicador, porque decorrem do método, e não de cada indicador. Elas são declaradas aqui, uma vez, "
+        "e não entram na ficha de cada indicador.",
+        "",
+        "| Propriedade | Avaliação |",
+        "|---|---|",
+    ]
+    linhas += [f"| {PROPRIEDADES[nome]} | {texto} |" for nome, texto in ficha_metodo.items()]
+    return linhas + [""]
+
+
+def render_markdown(diretrizes, categorias, glossario, vocabulario=None, ficha_metodo=None):
     linhas = [
         GENERATED_MD,
         "# Catálogo vygolint — indicadores",
@@ -183,9 +200,11 @@ def render_markdown(diretrizes, categorias, glossario, vocabulario=None):
         "> " + categorias["ressalva"].strip().replace("\n", " "),
         "",
         "Regras de cálculo, cobertura e leitura: `docs/regras.md`. A ficha de cada indicador traz a avaliação "
-        "dele nas 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140).",
+        "dele em dez das 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140); as outras duas valem para o "
+        "método e estão na seção Propriedades do método.",
         "",
     ]
+    linhas += _secao_metodo(ficha_metodo)
     linhas += _secao_vocabulario(vocabulario)
     linhas += _secao_glossario(glossario)
     linhas += ["## Resumo", "", "| ID | Categoria | Indicador | Cálculo |", "|---|---|---|---|"]

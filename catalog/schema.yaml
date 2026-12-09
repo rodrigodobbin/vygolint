@@ -39,7 +39,8 @@ indicador:
   definicoes:
     chaves: [glossario, locais, termos_comuns]
   ficha:
-    # As 12 propriedades do Quadro 1 de Jannuzzi (2005, p. 140), nesta ordem.
+    # Propriedades do Quadro 1 de Jannuzzi (2005, p. 140), na ordem do quadro.
+    # Dez são avaliadas em cada indicador; duas valem para o método e são declaradas aqui, uma vez.
     propriedades:
       - relevancia                   # Relevância para a agenda política
       - validade                     # Validade de representação do conceito
@@ -50,7 +51,9 @@ indicador:
       - transparencia_metodologica   # Transparência metodológica na sua construção
       - comunicabilidade             # Comunicabilidade ao público
       - factibilidade                # Factibilidade operacional para sua obtenção
-      - periodicidade                # Periodicidade na sua atualização
       - desagregabilidade            # Desagregabilidade populacional e territorial
-      - comparabilidade              # Comparabilidade da série histórica
-    comuns: [periodicidade, comparabilidade]   # texto idêntico em todos os arquivos
+    do_metodo:
+      # Periodicidade na sua atualização
+      periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
+      # Comparabilidade da série histórica
+      comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."
