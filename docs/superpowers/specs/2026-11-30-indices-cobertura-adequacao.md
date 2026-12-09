@@ -664,7 +664,7 @@ O autor recebeu a lista do que ficou pendente depois da 0.5.0 e decidiu quatro p
    - **Remoção de unidade pobre (D08, D09, D17, D38, D40).** O cálculo não muda. `vygolint_diff.py` ganha a seção "Valor subiu com menos unidades", que aponta o indicador, ou a parte, cujo valor subiu enquanto o total de unidades existentes caiu (ou, com total desconhecido, as unidades observadas). A comparação continua sem dizer por que o número mudou.
    - **Efeito no piloto.** As duas execuções do piloto foram feitas com D13 e D19 na forma anterior. A entrada de D19 nesses `avaliacao.yaml` não é mais aceita, e D13 e D19 precisam ser refeitos para o piloto valer no catálogo atual.
 10. **Terceira execução do piloto e "função exigida" em D19.** Em 2026-12-08, D13 e D19 foram refeitos na Corrida Antártica, em `vygolint-out-indicadores-3/` (`docs/experimentos/2026-12-02-piloto-indicadores.md`, seção 9): D13 segue em 0% com cobertura de 100%; D19 passou de sem evidência a 75% (3 de 4), com cobertura de 80%; o índice de Mediação foi de 17% a 27%. O piloto mostrou que a definição local de função exigida (o desafio não pode ser concluído sem a operação) e o procedimento de vídeo (o elemento que atende ao teste aparece no desafio) davam leituras diferentes para memória e linguagem. O autor decidiu pela leitura do elemento presente: a função é exigida por um desafio quando ele contém um elemento que atende ao teste do componente, sem prova de que o desafio não possa ser concluído sem a operação. Isso revê a definição aprovada no item 9; a sugestão foi apresentada com esse aviso. A definição local, a recomendação de design e a ficha de D19 foram reescritas; o cálculo e o resultado da terceira execução não mudam.
-11. **Versão 0.6.0.** As mudanças dos itens 1 a 10 saem como 0.6.0, por decisão do autor em 2026-12-08. O número sobe no segundo dígito porque duas delas tornam inválidas avaliações escritas na 0.5.0: a entrada de D19 em `avaliacao.yaml` (item 9) e o total de objetivos de aprendizagem só por documentação (item 2). Os indicadores continuam validados contra o catálogo vigente, e não contra o da 0.4.0 (item 7). As fontes da seção 8 foram revistas na mesma data: Lazarsfeld (1958) foi lido e passou a 8.3; as duas normas ISO saíram da base (8.4).
+11. **Versão 0.6.0.** As mudanças dos itens 1 a 10 saem como 0.6.0, por decisão do autor em 2026-12-08. O número sobe no segundo dígito porque duas delas tornam inválidas avaliações escritas na 0.5.0: a entrada de D19 em `avaliacao.yaml` (item 9) e o total de objetivos de aprendizagem só por documentação (item 2). Os indicadores continuam validados contra o catálogo vigente, e não contra o da 0.4.0 (item 7). As fontes da seção 8 foram revistas na mesma data: as duas normas ISO saíram da base (8.3).
 
 ## 6. Ordem sugerida
 
@@ -736,25 +736,7 @@ Escolhas que o manual pede para declarar e justificar, e que as regras (4.1) e o
 - **Média aritmética (passo 6).** É compensatória: um indicador alto compensa um baixo na mesma categoria. A média geométrica reduz essa compensação e pune o desequilíbrio. A escolha pela aritmética deve ser dita e testada na análise de sensibilidade.
 - **Pesos iguais (passo 6).** O manual observa que peso igual não é ausência de peso e que, com indicadores agrupados em dimensões, peso igual em um nível gera peso desigual no outro. É o efeito descrito em 5.6. O Delphi previsto corresponde aos métodos de peso por opinião de especialistas que o manual descreve.
 
-### 8.3 Lazarsfeld: do conceito ao índice
-
-LAZARSFELD, Paul F. Evidence and Inference in Social Research. *Daedalus*, Cambridge, v. 87, n. 4, p. 99-130, 1958. Disponível em acesso aberto em https://www.jstor.org/stable/20026465. Lido por inteiro em 2026-12-08; até então constava aqui como fonte a conferir.
-
-O que o artigo fornece:
-
-- **Do conceito ao índice (seção I, p. 100-105).** A passagem do conceito ao índice empírico tem quatro passos: a imagem inicial do conceito, a especificação do conceito em dimensões, a escolha de indicadores observáveis para cada dimensão e a combinação dos indicadores em índices. Sustenta a cadeia diretriz, indicador, índice e perfil, ao lado de Jannuzzi (8.1) e do manual (8.2).
-- **Relação de probabilidade (p. 102-104).** Cada indicador tem só uma relação de probabilidade com o conceito, e nenhum o representa por inteiro. Sustenta a cláusula: o resultado mede a aderência aos indicadores, e não classifica o jogo.
-- **Intercambialidade dos índices (seção II, p. 105-109).** Dois índices razoáveis do mesmo conceito não classificam os casos do mesmo modo, mas levam a relações parecidas com uma variável externa. O preço é que a classificação nunca é pura, e o pesquisador não deve iludir o leitor sobre a incerteza que resta. Sustenta a análise de sensibilidade (passo 7 do manual) e a leitura do valor sempre com a cobertura e as provas.
-- **Propriedades de coletivos (seção III, p. 109-117).** O artigo distingue a propriedade analítica, obtida por operação sobre uma propriedade de cada membro (uma média, uma proporção), da propriedade global, que não depende de informação sobre os membros. Leitura do vygolint, e não do artigo: o indicador de unidades (missões que atendem ÷ missões) é do primeiro tipo, com o jogo como coletivo e as unidades como membros; o indicador de componentes (o jogo tem canal de comunicação) é do segundo.
-
-Ressalvas:
-
-- O artigo trata de pesquisa por levantamento, com pessoas e atitudes, e não de avaliação de artefato. Serve como fundamento da cadeia do conceito ao índice, e não como método do vygolint.
-- O artigo defende muitos indicadores para cada dimensão, justamente porque cada um é falho. O vygolint tem um indicador por diretriz. O texto final deve dizer isso; o que o vygolint tem a oferecer em troca é a ficha de cada indicador (8.1), com a validade e a especificidade declaradas.
-- O artigo admite um índice geral único quando a decisão o exige. Ele não sustenta a recusa de nota única, que vem das ressalvas de Jannuzzi e do manual.
-- As seções IV (análise de relações estatísticas) e V (modelos matemáticos) não tocam no vygolint.
-
-### 8.4 Fora da base
+### 8.3 Fora da base
 
 O relatório do W3C sobre métricas de acessibilidade (Vigo, Brajnik e O Connor, 2012), levantado como precedente por tratar da passagem de níveis para métrica contínua, não é usado (decisão 5.9, item 4): o vygolint deixa de se apoiar nas WCAG.
 
