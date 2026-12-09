@@ -2,6 +2,12 @@
 
 Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/). A versão vale para o catálogo, os scripts, as skills e os manifestos de todos os harnesses (`tests/test_manifests.py` falha se divergirem).
 
+## [Não lançado]
+
+### Alterado
+
+- **Fichas de D17, D18, D33 e D40** (campos `relevancia` e `validade`) e descrição da categoria Mediação. O texto deixa de dizer que o jogo faz o papel do outro mais experiente, de tratar a zona de desenvolvimento proximal como propriedade da tarefa ou como algo que se observa no jogo, e de usar o behaviorismo como contraponto. A mediação de que Vigotski trata é a de pessoas; a mensagem, a resposta ao erro e o ajuste do desafio são descritos como apoio do próprio jogo. D18 cita Wood, Bruner e Ross (1976) e Puntambekar e Hübscher (2005) para o conceito de andaime, e D33 cita Chaiklin (2011). Fórmulas, procedimentos e sinais não mudam, e as avaliações escritas na 0.6.0 continuam válidas.
+
 ## [0.6.0] — 2026-12-08
 
 Decisões do autor depois da 0.5.0 sobre pontos que ela deixou abertos. **Duas mudanças tornam inválidas avaliações escritas na 0.5.0**: a entrada de D19 em `avaliacao.yaml` muda de formato, e o total de objetivos de aprendizagem só é aceito com a documentação como fonte. O valor de D13 e de D19 não é comparável com o da 0.5.0.
