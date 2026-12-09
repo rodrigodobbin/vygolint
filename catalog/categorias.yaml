@@ -11,7 +11,7 @@ categorias:
     descricao: Ação do jogador sobre objetos, mecanismos e outros jogadores; base da aprendizagem como atividade.
   - chave: mediacao
     nome: Mediação
-    descricao: Apoio que aproxima o jogador do que ainda não faz sozinho (zona de desenvolvimento proximal), por feedback, pistas, pares ou professor.
+    descricao: Ajuda para o jogador realizar o que ainda não realiza sozinho, vinda de pares e do professor, e apoio do próprio jogo, por feedback, pistas e simulações.
   - chave: autonomia
     nome: Autonomia
     descricao: Decisões do jogador sobre recursos e conteúdos; jogador no centro do processo.
