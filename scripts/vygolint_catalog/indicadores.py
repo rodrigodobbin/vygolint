@@ -325,13 +325,16 @@ def validate_conjunto(diretrizes, schema):
     for no in grafo:
         if no not in estado:
             visitar(no, [])
-    for nome in schema["indicador"]["ficha"]["comuns"]:
-        textos = {}
-        for d in diretrizes:
-            textos.setdefault(d["indicador"]["ficha"][nome], []).append(d["id"])
-        if len(textos) > 1:
-            grupos = "; ".join(", ".join(v) for v in textos.values())
-            errors.append(f"ficha.{nome} é propriedade comum e tem textos diferentes: {grupos}")
+    ficha = schema["indicador"]["ficha"]
+    do_metodo = ficha.get("do_metodo")
+    if not isinstance(do_metodo, dict) or not do_metodo:
+        errors.append("schema.yaml: ficha.do_metodo deve ser mapa com as propriedades que valem para o método")
+        return errors
+    for nome, texto in do_metodo.items():
+        if nome in ficha["propriedades"]:
+            errors.append(f"schema.yaml: ficha.do_metodo.{nome} também está em ficha.propriedades")
+        if not _is_text(texto):
+            errors.append(f"schema.yaml: ficha.do_metodo.{nome} vazio")
     return errors
 
 

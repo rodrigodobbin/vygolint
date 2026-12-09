@@ -53,6 +53,4 @@ indicador:
     transparencia_metodologica: "Os dois componentes e a justificativa da forma estão neste arquivo. Escolhas declaradas: o canal limitado a mensagens prontas vale metade; o recurso é avaliado no jogo inteiro, sem contagem por missão; o vídeo sozinho não prova ausência."
     comunicabilidade: "Lê-se como «o jogo tem tantos dos 2 componentes da comunicação síncrona»: 0% é sem canal, 50% é canal só de mensagens prontas, 100% é canal de conteúdo livre."
     factibilidade: "Com o código, o custo é baixo: basta procurar o módulo de rede ou de chat, e a ausência dele decide os dois componentes. Com o GDD, basta a seção de multijogador. Com o vídeo, é preciso gravação de sessão com dois ou mais jogadores, e ele não decide ausência."
-    periodicidade: "O indicador é recalculado a cada avaliação; não há série periódica. Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue."
     desagregabilidade: "O valor se decompõe nos dois componentes, cada um com a sua prova. Não se decompõe por missão, por jogador nem por turma."
-    comparabilidade: "Duas avaliações do mesmo jogo são comparáveis quando usam a mesma versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável quando as coberturas são altas."

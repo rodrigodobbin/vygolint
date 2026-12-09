@@ -190,9 +190,24 @@ definição impressa no indicador, igual para código, documentação e vídeo. 
 
 ## 6. Ficha e recomendações
 
-**Ficha.** Todo indicador traz, no catálogo, a avaliação dele em cada uma das propriedades
-desejáveis de um indicador (Jannuzzi, 2005), entre elas a validade, que diz por que o
-indicador mede a diretriz. A ficha é escrita inteira em cada arquivo do catálogo.
+**Ficha.** Todo indicador traz, no catálogo, a avaliação dele em dez das 12 propriedades
+desejáveis de um indicador (Jannuzzi, 2005, Quadro 1), entre elas a validade, que diz por
+que o indicador mede a diretriz. As outras duas, periodicidade e comparabilidade, decorrem
+do método e têm a mesma avaliação para todo indicador; por isso são declaradas uma vez, em
+`catalog/schema.yaml` (`ficha.do_metodo`), e impressas na seção "Propriedades do método" de
+`docs/catalogo.md`:
+
+- **Periodicidade.** O indicador é recalculado a cada avaliação; não há série periódica.
+  Cabe nova avaliação a cada versão do jogo e sempre que uma fonte nova é entregue.
+- **Comparabilidade.** Duas avaliações do mesmo jogo são comparáveis quando usam a mesma
+  versão do catálogo; a diferença de fontes aparece na cobertura, e o script de comparação
+  mostra a diferença de valor e de cobertura. Entre jogos diferentes, o valor é comparável
+  quando as coberturas são altas.
+
+O quadro de Jannuzzi serve para escolher entre indicadores candidatos, marcando as
+propriedades a que cada um adere. O vygolint tem um indicador por diretriz e usa as
+propriedades como roteiro de declaração: cada uma recebe um texto que diz em que medida o
+indicador a atende e onde ele falha.
 
 **Recomendações.** Todo indicador traz, no catálogo, uma recomendação por via
 (`documentacao`, `design`, `codigo`): o que fazer para o valor chegar a 1, nos termos dos
