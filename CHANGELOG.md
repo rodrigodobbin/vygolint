@@ -4,6 +4,10 @@ Formato de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões
 
 ## [Não lançado]
 
+## [0.6.1] — 2026-12-23
+
+Revisão do texto das fichas e da forma de declarar duas propriedades. Fórmulas, procedimentos, sinais e regras não mudam: `avaliacao.yaml` e `resultado.yaml` escritos na 0.6.0 continuam válidos, e os valores são comparáveis com os da 0.6.0.
+
 ### Alterado
 
 - **Fichas de D17, D18, D33 e D40** (campos `relevancia` e `validade`) e descrição da categoria Mediação. O texto deixa de dizer que o jogo faz o papel do outro mais experiente, de tratar a zona de desenvolvimento iminente como propriedade da tarefa ou como algo que se observa no jogo, e de usar o behaviorismo como contraponto. A mediação de que Vigotski trata é a de pessoas; a mensagem, a resposta ao erro e o ajuste do desafio são descritos como apoio do próprio jogo. D18 cita Wood, Bruner e Ross (1976) e Puntambekar e Hübscher (2005) para o conceito de andaime, e D33 cita Chaiklin (2011). Fórmulas, procedimentos e sinais não mudam, e as avaliações escritas na 0.6.0 continuam válidas.
@@ -115,6 +119,7 @@ Sem tag; corresponde ao commit `98b78bb`.
 
 - Catálogo: 40 diretrizes de Carvalho (2020) em 43 critérios com nível A, AA ou AAA derivado de essencialidade e viabilidade; glossário `definicoes.yaml`; 12 categorias; validação cruzada e `docs/catalogo.md` e `docs/catalogo.tex` gerados por `scripts/build_catalog.py`.
 
+[0.6.1]: https://github.com/rodrigodobbin/vygolint/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/rodrigodobbin/vygolint/compare/v0.3.0...v0.4.0

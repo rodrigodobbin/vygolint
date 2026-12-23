@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Fellows
     given-names: Rodrigo Dobbin
-version: 0.6.0
-date-released: "2026-12-08"
+version: 0.6.1
+date-released: "2026-12-23"
 repository-code: "https://github.com/rodrigodobbin/vygolint"
 url: "https://github.com/rodrigodobbin/vygolint"
 license:
